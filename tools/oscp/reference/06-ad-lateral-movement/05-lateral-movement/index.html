@@ -35,7 +35,7 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-astro-cid-wpvy4v7s><nav class="site-nav" aria-label="Primary navigation" data-astro-cid-wpvy4v7s><a class="brand" href="/" aria-label="leg3nd home" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>leg3nd</span><small data-astro-cid-wpvy4v7s>Projects &amp; tools</small></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>MENU</span><span class="nav-toggle__glyph" aria-hidden="true" data-astro-cid-wpvy4v7s>[+]</span></button><div class="nav-links" id="nav-links" data-astro-cid-wpvy4v7s><a href="/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>01</span>Home</a><a href="/projects/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>02</span>Projects</a><a href="/tools/" class="active" aria-current="page" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>03</span>Tools</a><a href="/oscp/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>04</span>Notes</a></div><div class="system-state" aria-label="Timezone" data-astro-cid-wpvy4v7s>GMT+8</div></nav></header><script type="module">var e=()=>{let e=document.querySelector(`.nav-toggle`),t=document.querySelector(`.nav-links`);if(!e||!t||e.dataset.bound===`true`)return;e.dataset.bound=`true`;let n=()=>{e.setAttribute(`aria-expanded`,`false`),t.dataset.open=`false`;let n=e.querySelector(`.nav-toggle__glyph`);n&&(n.textContent=`[+]`)};e.addEventListener(`click`,()=>{let n=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!n)),t.dataset.open=String(!n);let r=e.querySelector(`.nav-toggle__glyph`);r&&(r.textContent=n?`[+]`:`[-]`)}),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&n()}),e.closest(`nav`)?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(n(),e.focus())})};document.addEventListener(`astro:page-load`,e),e();</script><div data-astro-transition-scope="astro-nfpogox7-1" id="main-content"><div class="tools-surface"><main class="full-reference"><p><a href="/tools/oscp/reference/">← Complete task index</a> · <a href="/tools/oscp/">Workspace</a></p><div class="reference-reading"><nav aria-label="On this page"><strong>On this page</strong><ul><li class="level-2"><a href="#1-choose-by-credential-and-service">1. Choose by credential and service</a></li><li class="level-2"><a href="#2-preflight-from-the-actual-source">2. Preflight from the actual source</a></li><li class="level-2"><a href="#3-validate-authentication-separately-from-execution">3. Validate authentication separately from execution</a></li><li class="level-2"><a href="#4-smb-and-service-control-execution">4. SMB and service-control execution</a></li><li class="level-3"><a href="#impacket-psexec">Impacket PsExec</a></li><li class="level-3"><a href="#sysinternals-psexec-from-windows">Sysinternals PsExec from Windows</a></li><li class="level-3"><a href="#smbexec">SMBExec</a></li><li class="level-3"><a href="#atexec">ATExec</a></li><li class="level-2"><a href="#5-wmi-and-dcom-execution">5. WMI and DCOM execution</a></li><li class="level-3"><a href="#impacket-wmiexec">Impacket WMIExec</a></li><li class="level-3"><a href="#native-powershell-cim-over-dcom">Native PowerShell CIM over DCOM</a></li><li class="level-3"><a href="#dcom-mmc-method">DCOM MMC method</a></li><li class="level-2"><a href="#6-winrm-winrs-and-powershell-remoting">6. WinRM, WinRS and PowerShell remoting</a></li><li class="level-3"><a href="#evil-winrm">Evil-WinRM</a></li><li class="level-3"><a href="#native-winrs">Native WinRS</a></li><li class="level-3"><a href="#powershell-remoting">PowerShell remoting</a></li><li class="level-2"><a href="#7-rdp">7. RDP</a></li><li class="level-2"><a href="#8-pass-the-hash-overpass-the-hash-and-pass-the-ticket">8. Pass-the-Hash, Overpass-the-Hash and Pass-the-Ticket</a></li><li class="level-3"><a href="#pass-the-hash">Pass-the-Hash</a></li><li class="level-3"><a href="#overpass-the-hash--key-to-ticket">Overpass-the-Hash / key-to-ticket</a></li><li class="level-3"><a href="#pass-the-ticket">Pass-the-Ticket</a></li><li class="level-2"><a href="#9-local-versus-domain-identity-and-remote-uac">9. Local versus domain identity and remote UAC</a></li><li class="level-2"><a href="#10-output-channels-session-0-and-double-hop">10. Output channels, session 0 and double hop</a></li><li class="level-2"><a href="#11-failure-router">11. Failure router</a></li><li class="level-2"><a href="#12-after-movement">12. After movement</a></li><li class="level-2"><a href="#tooling-for-this-section">Tooling for this section</a></li><li class="level-2"><a href="#winexe--samba-side-service-execution-alternative">winexe — Samba-side service execution alternative</a></li><li class="level-2"><a href="#sources">Sources</a></li></ul></nav><article class="reference-prose"><h1 id="lateral-movement">Lateral Movement</h1>
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-astro-cid-wpvy4v7s><nav class="site-nav" aria-label="Primary navigation" data-astro-cid-wpvy4v7s><a class="brand" href="/" aria-label="leg3nd home" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>leg3nd</span><small data-astro-cid-wpvy4v7s>Projects &amp; tools</small></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>MENU</span><span class="nav-toggle__glyph" aria-hidden="true" data-astro-cid-wpvy4v7s>[+]</span></button><div class="nav-links" id="nav-links" data-astro-cid-wpvy4v7s><a href="/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>01</span>Home</a><a href="/projects/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>02</span>Projects</a><a href="/tools/" class="active" aria-current="page" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>03</span>Tools</a><a href="/oscp/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>04</span>Notes</a></div><div class="system-state" aria-label="Timezone" data-astro-cid-wpvy4v7s>GMT+8</div></nav></header><script type="module">var e=()=>{let e=document.querySelector(`.nav-toggle`),t=document.querySelector(`.nav-links`);if(!e||!t||e.dataset.bound===`true`)return;e.dataset.bound=`true`;let n=()=>{e.setAttribute(`aria-expanded`,`false`),t.dataset.open=`false`;let n=e.querySelector(`.nav-toggle__glyph`);n&&(n.textContent=`[+]`)};e.addEventListener(`click`,()=>{let n=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!n)),t.dataset.open=String(!n);let r=e.querySelector(`.nav-toggle__glyph`);r&&(r.textContent=n?`[+]`:`[-]`)}),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&n()}),e.closest(`nav`)?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(n(),e.focus())})};document.addEventListener(`astro:page-load`,e),e();</script><div data-astro-transition-scope="astro-nfpogox7-1" id="main-content"><div class="tools-surface"><main class="full-reference"><p><a href="/tools/oscp/reference/">← Complete task index</a> · <a href="/tools/oscp/">Workspace</a></p><div class="reference-reading"><nav aria-label="On this page"><strong>On this page</strong><ul><li class="level-2"><a href="#1-choose-by-credential-and-service">1. Choose by credential and service</a></li><li class="level-2"><a href="#2-preflight-from-the-actual-source">2. Preflight from the actual source</a></li><li class="level-2"><a href="#3-validate-authentication-separately-from-execution">3. Validate authentication separately from execution</a></li><li class="level-3"><a href="#auth-boundary--one-credential-one-service-one-host">AUTH boundary — one credential, one service, one host</a></li><li class="level-3"><a href="#conditional-mssql-metadata-under-the-current-windows-token">Conditional: MSSQL metadata under the current Windows token</a></li><li class="level-2"><a href="#4-smb-and-service-control-execution">4. SMB and service-control execution</a></li><li class="level-3"><a href="#impacket-psexec">Impacket PsExec</a></li><li class="level-3"><a href="#sysinternals-psexec-from-windows">Sysinternals PsExec from Windows</a></li><li class="level-3"><a href="#smbexec">SMBExec</a></li><li class="level-3"><a href="#atexec">ATExec</a></li><li class="level-2"><a href="#5-wmi-and-dcom-execution">5. WMI and DCOM execution</a></li><li class="level-3"><a href="#impacket-wmiexec">Impacket WMIExec</a></li><li class="level-3"><a href="#native-powershell-cim-over-dcom">Native PowerShell CIM over DCOM</a></li><li class="level-3"><a href="#dcom-mmc-method">DCOM MMC method</a></li><li class="level-2"><a href="#6-winrm-winrs-and-powershell-remoting">6. WinRM, WinRS and PowerShell remoting</a></li><li class="level-3"><a href="#evil-winrm">Evil-WinRM</a></li><li class="level-3"><a href="#native-winrs">Native WinRS</a></li><li class="level-3"><a href="#powershell-remoting">PowerShell remoting</a></li><li class="level-2"><a href="#7-rdp">7. RDP</a></li><li class="level-2"><a href="#8-pass-the-hash-overpass-the-hash-and-pass-the-ticket">8. Pass-the-Hash, Overpass-the-Hash and Pass-the-Ticket</a></li><li class="level-3"><a href="#pass-the-hash">Pass-the-Hash</a></li><li class="level-3"><a href="#overpass-the-hash--key-to-ticket">Overpass-the-Hash / key-to-ticket</a></li><li class="level-3"><a href="#pass-the-ticket">Pass-the-Ticket</a></li><li class="level-2"><a href="#9-local-versus-domain-identity-and-remote-uac">9. Local versus domain identity and remote UAC</a></li><li class="level-2"><a href="#10-output-channels-session-0-and-double-hop">10. Output channels, session 0 and double hop</a></li><li class="level-2"><a href="#11-failure-router">11. Failure router</a></li><li class="level-2"><a href="#12-after-movement">12. After movement</a></li><li class="level-2"><a href="#tooling-for-this-section">Tooling for this section</a></li><li class="level-2"><a href="#winexe--samba-side-service-execution-alternative">winexe — Samba-side service execution alternative</a></li><li class="level-2"><a href="#sources">Sources</a></li></ul></nav><article class="reference-prose"><h1 id="lateral-movement">Lateral Movement</h1>
 <p><a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/reference/06-ad-lateral-movement/README.md">← Stage index</a> | <a href="/tools/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/">Identity transitions</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/reference/07-pivoting-tunneling/README.md">Pivoting</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/cheatsheets/active-directory.md">AD cheatsheet</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/notes/Attack_Strategy_Map.md">Strategy map</a> | Study methods: <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/notes/methods/lateral-movement.md">Move to another host</a></p>
 <blockquote>
 <p><strong>Selection rule:</strong> credential type → accepted authentication protocol → reachable service → service-specific authorization → execution/session effect.</p>
@@ -119,6 +119,61 @@
 
 
 <table><thead><tr><th>Reachable service</th><th>Common execution/access mechanisms</th><th>Usual authorization</th></tr></thead><tbody><tr><td>SMB 445 + SCM/RPC</td><td>PsExec, SMBExec, service creation</td><td>Administrative share plus SCM/service rights</td></tr><tr><td>RPC endpoint mapper 135 + dynamic RPC; often SMB for output</td><td>WMIExec, native CIM/WMI, DCOM</td><td>Remote WMI/DCOM rights, commonly an effective administrator token</td></tr><tr><td>Task Scheduler RPC plus SMB output</td><td>ATExec</td><td>Remote task creation and administrative output access</td></tr><tr><td>WinRM 5985/5986</td><td>WinRS, PowerShell remoting, Evil-WinRM</td><td>Enabled endpoint and endpoint/session authorization</td></tr><tr><td>RDP 3389</td><td>FreeRDP, MSTSC</td><td>Remote-interactive logon right; Restricted Admin requires administrator access</td></tr></tbody></table>
+<p>Use this decision table before selecting a client. Each row needs one exact destination; do not merge evidence from different hosts.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Observed candidate</th><th>Still required before AUTH</th><th>What a successful AUTH proves</th><th>What remains before movement</th></tr></thead><tbody><tr><td>TCP/445 open</td><td>Compatible local/domain identity and SMB authentication material</td><td>That identity authenticated to SMB on <code>TARGET_HOST</code></td><td>Exact share/object or SCM/service-control authorization</td></tr><tr><td><code>Administrators</code> membership on <code>TARGET_HOST</code></td><td>Fresh effective token, remote-UAC/account context and chosen protocol</td><td>Protocol-specific authentication only</td><td>Effective remote admin token and method-specific rights</td></tr><tr><td><code>Remote Management Users</code> membership</td><td>WinRM listener plus endpoint/session authorization and no deny override</td><td>WSMan accepted the identity for the tested endpoint</td><td>A created runspace/shell and landed token</td></tr><tr><td><code>Remote Desktop Users</code> membership</td><td>RDP/NLA path and remote-interactive logon right without a deny override</td><td>The RDP endpoint accepted the selected logon attempt</td><td>An interactive session and represented token</td></tr><tr><td>Session for a valuable user</td><td>Current host control plus an applicable, authorized credential/ticket source</td><td>Nothing by itself; no credential is tested</td><td>Accessible material and compatible destination authorization</td></tr><tr><td>Readable share</td><td>Relevant object read under the selected identity</td><td>Read of that exact object</td><td>Write, execution and other shares remain separate</td></tr><tr><td>TGT/TGS/cache</td><td>Correct realm, lifetime, SPN/FQDN, KDC/DNS/time and service</td><td>The selected service accepted that ticket</td><td>Operation-specific authorization and returned effect</td></tr></tbody></table>
 <h2 id="2-preflight-from-the-actual-source">2. Preflight from the actual source</h2>
 <p>Directly routed source:</p>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">nmap -Pn -sT -sV -p 135,139,445,3389,5985,5986 TARGET -oN movement-preflight.txt
@@ -138,7 +193,21 @@ w32tm /query /status
 -> CREDENTIAL TYPE -> LOCAL/DOMAIN IDENTITY -> EXPECTED RIGHT
 -> CHOSEN METHOD -> EXPECTED EFFECT
 </code></pre>
+<p>Read host clues without turning them into access claims:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell"># Current Windows network-logon context; failures can be permissions/firewall/API limits.
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName Administrators
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Desktop Users'
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Management Users'
+Get-NetSession -ComputerName TARGET_HOST
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Exact destination only. XML preserves host/port state for later attribution.
+nmap -Pn -sT -sV -p 135,139,445,3389,5985,5986 TARGET_IP \
+  -oA TARGET_HOST-movement-preflight
+</code></pre>
+<p>Denied/empty local-group or session queries are <strong>inconclusive</strong> unless the API, identity and query completion are known. A local group can contain a nested domain group; resolve the exact SID/path and confirm the current token. A session can disappear between collection and use.</p>
 <h2 id="3-validate-authentication-separately-from-execution">3. Validate authentication separately from execution</h2>
+<h3 id="auth-boundary--one-credential-one-service-one-host">AUTH boundary — one credential, one service, one host</h3>
+<p><code>AUTH</code> is deliberately separate from the preceding <code>READ</code> inventory. Select one known credential or ticket, one exact <code>TARGET_HOST</code>, and one service supported by the evidence. Record the source host, identity/material type, destination FQDN/IP, protocol, timestamp and complete result. Stop after one decisive result; do not fan a discovered credential across the domain.</p>
 <p>NetExec can classify a selected SMB credential:</p>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Domain password
 nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD'
@@ -155,10 +224,67 @@ nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' --shares
 <blockquote>
 <p>A successful login proves SMB authentication. <code>(Pwn3d!)</code> is NetExec's SMB administrative-context indicator, not proof that WinRM, RDP, WMI or every SMB execution method will succeed.</p>
 </blockquote>
+<p>Choose a different service only when its listener and authorization clue are the evidence-backed path:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell"># WinRM/WSMan authentication and endpoint response; prompts for the selected secret.
+$Cred = Get-Credential -UserName 'DOMAIN\USER'
+Test-WSMan -ComputerName TARGET_HOST -Authentication Negotiate -Credential $Cred
+
+# WMI/CIM read over DCOM; this proves only the permitted query.
+$Dcom = New-CimSessionOption -Protocol Dcom
+$Session = New-CimSession -ComputerName TARGET_HOST -Credential $Cred -SessionOption $Dcom
+Get-CimInstance -CimSession $Session -ClassName Win32_OperatingSystem |
+  Select-Object CSName,Caption,Version
+Remove-CimSession $Session
+</code></pre>
+<p>For RDP, the decisive validation is an authorized interactive logon and landed identity, not a port check or group listing. Use the selected <a href="#7-rdp">RDP procedure</a> rather than adding a second credential test here. If SMB authentication succeeds but the intended service denies access, retain <code>credential accepted for SMB; authorization/protocol unresolved</code> rather than calling the credential invalid.</p>
 <p>For one justified execution proof:</p>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' -x "hostname &#x26; whoami" --exec-method wmiexec
 </code></pre>
 <p>Current NetExec can select <code>wmiexec</code>, <code>atexec</code> or <code>smbexec</code>; without an explicit method it may fail over between them. Use a forced method when diagnosing prerequisites so the result remains attributable.</p>
+<h3 id="conditional-mssql-metadata-under-the-current-windows-token">Conditional: MSSQL metadata under the current Windows token</h3>
+<p>Use this Windows/.NET fallback for one exact <code>TARGET_HOST</code> FQDN and <code>PORT</code> when an MSSQL SPN or TCP/1433 lead justifies a metadata check. It connects under the current Windows token with integrated authentication. Keep the FQDN that matches the SQL TLS certificate; a route, Kerberos, certificate, permission or login failure is inconclusive. The code runs only these two fixed <code>SELECT</code> statements; the linked-server query reads local <code>sys.servers</code> metadata and does not contact a linked server. The 65th row is a truncation sentinel, so 65 rows means incomplete results.</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">$Builder = [System.Data.SqlClient.SqlConnectionStringBuilder]::new()
+$Builder['Data Source'] = 'tcp:TARGET_HOST,PORT'
+$Builder['Initial Catalog'] = 'master'
+$Builder['Integrated Security'] = $true
+$Builder['Encrypt'] = $true
+$Builder['TrustServerCertificate'] = $false
+$Builder['Connect Timeout'] = 5
+$Builder['Pooling'] = $false
+$Connection = [System.Data.SqlClient.SqlConnection]::new($Builder.ConnectionString)
+try {
+  $Connection.Open()
+  $IdentityCommand = $Connection.CreateCommand()
+  $IdentityCommand.CommandTimeout = 10
+  $IdentityCommand.CommandText = "SELECT ORIGINAL_LOGIN() AS original_login, SYSTEM_USER AS system_user, IS_SRVROLEMEMBER('sysadmin') AS is_sysadmin"
+  $IdentityReader = $null
+  try {
+    $IdentityReader = $IdentityCommand.ExecuteReader()
+    $IdentityTable = [System.Data.DataTable]::new()
+    $IdentityTable.Load($IdentityReader)
+  } finally { if ($IdentityReader) { $IdentityReader.Dispose() }; $IdentityCommand.Dispose() }
+  $LinkCommand = $Connection.CreateCommand()
+  $LinkCommand.CommandTimeout = 10
+  $LinkCommand.CommandText = 'SELECT TOP (65) name, data_source, is_linked FROM sys.servers WHERE server_id > 0 AND is_linked = 1 ORDER BY name'
+  $LinkReader = $null
+  try {
+    $LinkReader = $LinkCommand.ExecuteReader()
+    $LinkTable = [System.Data.DataTable]::new()
+    $LinkTable.Load($LinkReader)
+  } finally { if ($LinkReader) { $LinkReader.Dispose() }; $LinkCommand.Dispose() }
+  if ($IdentityTable.Rows.Count -ne 1 -or $LinkTable.Rows.Count -ge 65) { throw 'SQL metadata result is incomplete or ambiguous.' }
+  [pscustomobject]@{
+    OriginalLogin = $IdentityTable.Rows[0]['original_login']
+    SystemUser = $IdentityTable.Rows[0]['system_user']
+    IsSysadmin = $IdentityTable.Rows[0]['is_sysadmin']
+    LinkedServersVisible = $LinkTable.Rows.Count
+  }
+  foreach ($row in $LinkTable.Rows) {
+    [pscustomobject]@{ Name = $row['name']; DataSource = $row['data_source']; IsLinked = $row['is_linked'] }
+  }
+} finally { $Connection.Dispose() }
+</code></pre>
+<p><code>ORIGINAL_LOGIN()</code> reports the login that first connected; <code>SYSTEM_USER</code> reports the current SQL execution identity. <code>IsSysadmin=1</code> is a server-role observation for that execution context. <code>0</code> does not rule out permissions granted outside that role, and <code>NULL</code> needs identity/context review. Visible <code>sys.servers</code> rows are metadata, not proof that the current login can use a link or that a remote query would work; metadata visibility can hide rows. Recheck the exact Windows token, SQL login, TLS name/chain, route and selected endpoint before a manual transition. This procedure does not query remote servers, read data from them, enable <code>xp_cmdshell</code>, impersonate a login, execute OS commands or change SQL configuration.</p>
 <h2 id="4-smb-and-service-control-execution">4. SMB and service-control execution</h2>
 <h3 id="impacket-psexec">Impacket PsExec</h3>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Password
@@ -596,7 +722,15 @@ klist
 
 
 
-<table><thead><tr><th>Tool</th><th>Choose it for</th><th>Needs</th><th>Baseline</th><th>Decisive output</th><th>Failure cue</th></tr></thead><tbody><tr><td>Nmap/Test-NetConnection</td><td>Service reachability</td><td>Actual source route</td><td>Section 2</td><td>Reachable named service</td><td>Direct test bypasses/ignores the pivot</td></tr><tr><td>NetExec</td><td>Selected credential/admin-context validation</td><td>Supported protocol and credential</td><td>Section 3</td><td>Exact identity plus method-specific admin cue</td><td>Auth success without execution right</td></tr><tr><td>Impacket PsExec</td><td>Interactive SMB/SCM execution</td><td>Admin share + SCM</td><td>Section 4</td><td>Remote shell/verified identity</td><td>Share/service creation denied</td></tr><tr><td>Impacket SMBExec</td><td>Command shell without RemCom upload</td><td>SCM + output route</td><td>Section 4</td><td>Command output</td><td>Service/output share failure</td></tr><tr><td>Impacket ATExec</td><td>One-shot scheduled task</td><td>Task RPC + ADMIN$ output</td><td>Section 4</td><td>Retrieved command output</td><td>Task created but output unavailable</td></tr><tr><td>Impacket WMIExec</td><td>WMI process creation with password/hash/ticket</td><td>RPC/DCOM; SMB unless no-output</td><td>Section 5</td><td>Shell/output or verified effect</td><td>RPC works but share/output fails</td></tr><tr><td>Impacket DCOMExec</td><td>NTLM password/hash DCOM objects</td><td>RPC/DCOM and supported object</td><td>Section 5</td><td>Verified command effect</td><td>Kerberos deliberately unsupported</td></tr><tr><td>Evil-WinRM</td><td>Interactive WinRM/PSRP</td><td>Endpoint authorization</td><td>Section 6</td><td>Remote PowerShell prompt</td><td>Listener present but endpoint rejects</td></tr><tr><td>WinRS/PowerShell remoting</td><td>Built-in Windows management</td><td>WinRM and token/credential</td><td>Section 6</td><td>Remote hostname/identity</td><td>IP trust or double-hop issue</td></tr><tr><td>FreeRDP/MSTSC</td><td>GUI/remote-interactive session</td><td>RDP right/NLA; admin for Restricted Admin</td><td>Section 7</td><td>Usable desktop with verified identity</td><td>Auth accepted but logon type denied</td></tr><tr><td>Rubeus/Mimikatz/klist</td><td>Key/ticket context</td><td>Correct key/ticket/logon session</td><td>Section 8</td><td>Expected TGT/TGS client and service</td><td>Local token confused with network identity</td></tr></tbody></table>
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool</th><th>Choose it for</th><th>Needs</th><th>Baseline</th><th>Decisive output</th><th>Failure cue</th></tr></thead><tbody><tr><td>Nmap/Test-NetConnection</td><td>Service reachability</td><td>Actual source route</td><td>Section 2</td><td>Reachable named service</td><td>Direct test bypasses/ignores the pivot</td></tr><tr><td>NetExec</td><td>Selected credential/admin-context validation</td><td>Supported protocol and credential</td><td>Section 3</td><td>Exact identity plus method-specific admin cue</td><td>Auth success without execution right</td></tr><tr><td>Impacket PsExec</td><td>Interactive SMB/SCM execution</td><td>Admin share + SCM</td><td>Section 4</td><td>Remote shell/verified identity</td><td>Share/service creation denied</td></tr><tr><td>Impacket SMBExec</td><td>Command shell without RemCom upload</td><td>SCM + output route</td><td>Section 4</td><td>Command output</td><td>Service/output share failure</td></tr><tr><td>Impacket ATExec</td><td>One-shot scheduled task</td><td>Task RPC + ADMIN$ output</td><td>Section 4</td><td>Retrieved command output</td><td>Task created but output unavailable</td></tr><tr><td>Impacket WMIExec</td><td>WMI process creation with password/hash/ticket</td><td>RPC/DCOM; SMB unless no-output</td><td>Section 5</td><td>Shell/output or verified effect</td><td>RPC works but share/output fails</td></tr><tr><td>Impacket DCOMExec</td><td>NTLM password/hash DCOM objects</td><td>RPC/DCOM and supported object</td><td>Section 5</td><td>Verified command effect</td><td>Kerberos deliberately unsupported</td></tr><tr><td>Evil-WinRM</td><td>Interactive WinRM/PSRP</td><td>Endpoint authorization</td><td>Section 6</td><td>Remote PowerShell prompt</td><td>Listener present but endpoint rejects</td></tr><tr><td>WinRS/PowerShell remoting</td><td>Built-in Windows management</td><td>WinRM and token/credential</td><td>Section 6</td><td>Remote hostname/identity</td><td>IP trust or double-hop issue</td></tr><tr><td>FreeRDP/MSTSC</td><td>GUI/remote-interactive session</td><td>RDP right/NLA; admin for Restricted Admin</td><td>Section 7</td><td>Usable desktop with verified identity</td><td>Auth accepted but logon type denied</td></tr><tr><td>Rubeus/Mimikatz/klist</td><td>Key/ticket context</td><td>Correct key/ticket/logon session</td><td>Section 8</td><td>Expected TGT/TGS client and service</td><td>Local token confused with network identity</td></tr><tr><td>Built-in System.Data.SqlClient</td><td>One MSSQL metadata check under the current Windows token</td><td>Exact FQDN/port, trusted SQL TLS certificate, route and Windows integrated-auth context</td><td>Section 3</td><td>Original/current SQL identity, role observation, visible linked-server metadata</td><td>Login/TLS/Kerberos/route failure is inconclusive; 65 rows is capped</td></tr></tbody></table>
 <p>Package names vary: current Kali-style Impacket commands commonly use the <code>impacket-</code> prefix, and FreeRDP 3 packages may expose <code>xfreerdp3</code> while older packages use <code>xfreerdp</code>. Inspect local <code>-h</code> output before use.</p>
 <h2 id="winexe--samba-side-service-execution-alternative">winexe — Samba-side service execution alternative</h2>
 <p>Use when the chosen account has working SMB authentication and effective remote service-control/administrative rights. This is a service-execution transport, not a credential bypass.</p>
@@ -611,9 +745,11 @@ winexe -U 'DOMAIN/USER' //TARGET 'cmd.exe /c whoami'
 <li><a href="https://help.offsec.com/hc/en-us/articles/38543335188756-OSCP-Body-of-knowledge">OffSec OSCP+ Body of Knowledge</a></li>
 <li><a href="https://github.com/fortra/impacket/blob/master/examples/psexec.py">Impacket psexec</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/smbexec.py">smbexec</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/wmiexec.py">wmiexec</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/atexec.py">atexec</a> and <a href="https://github.com/fortra/impacket/blob/master/examples/dcomexec.py">dcomexec</a></li>
 <li><a href="https://www.netexec.wiki/smb-protocol/command-execution/execute-remote-command">NetExec command execution</a> and <a href="https://www.netexec.wiki/smb-protocol/authentication/checking-credentials-local">local authentication</a></li>
-<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/winrs">Microsoft WinRS</a>, <a href="https://learn.microsoft.com/powershell/scripting/learn/remoting/running-remote-commands">PowerShell remoting</a>, <a href="https://learn.microsoft.com/powershell/module/cimcmdlets/new-cimsessionoption">CIM DCOM options</a></li>
+<li><a href="https://nmap.org/book/output-formats-xml-output.html">Nmap XML/programmatic output</a></li>
+<li><a href="https://learn.microsoft.com/windows-server/administration/windows-commands/winrs">Microsoft WinRS</a>, <a href="https://learn.microsoft.com/powershell/scripting/learn/remoting/running-remote-commands">PowerShell remoting</a>, <a href="https://learn.microsoft.com/powershell/module/microsoft.wsman.management/test-wsman">Test-WSMan</a> and <a href="https://learn.microsoft.com/powershell/module/cimcmdlets/new-cimsessionoption">CIM DCOM options</a></li>
 <li><a href="https://learn.microsoft.com/troubleshoot/windows-server/windows-security/user-account-control-and-remote-restriction">Microsoft remote UAC behavior</a>, <a href="https://learn.microsoft.com/windows/security/application-security/application-control/administrator-protection/">Administrator Protection</a> and <a href="https://learn.microsoft.com/windows/security/identity-protection/remote-credential-guard">Remote Credential Guard/Restricted Admin</a></li>
 <li><a href="https://github.com/Hackplayers/evil-winrm">Evil-WinRM</a> and <a href="https://github.com/FreeRDP/FreeRDP/blob/master/client/common/cmdline.h">FreeRDP command-line source</a></li>
+<li><a href="https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/connection-string-syntax">System.Data.SqlClient connection strings</a>, <a href="https://learn.microsoft.com/en-us/dotnet/framework/data/adonet/executing-a-command">SqlClient command execution</a>, <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/original-login-transact-sql">ORIGINAL_LOGIN</a>, <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/system-user-transact-sql">SYSTEM_USER</a>, <a href="https://learn.microsoft.com/en-us/sql/t-sql/functions/is-srvrolemember-transact-sql">IS_SRVROLEMEMBER</a>, <a href="https://learn.microsoft.com/en-us/sql/relational-databases/system-catalog-views/sys-servers-transact-sql">sys.servers</a> and <a href="https://learn.microsoft.com/en-us/sql/relational-databases/security/metadata-visibility-configuration">SQL Server metadata visibility</a> and <a href="https://learn.microsoft.com/en-us/sql/t-sql/queries/top-transact-sql">TOP row limits</a></li>
 <li><a href="https://lizajose.github.io/getSH/ad">getSH Active Directory route</a>, source snapshot <a href="https://github.com/lizajose/getSH/commit/e1f62dd351bd061b59e2573beea741f6c5bb4f98"><code>e1f62dd</code></a></li>
 <li><a href="https://github.com/LeonardoE95/OSCP/tree/main/modules/active-directory">Hexdump Active Directory module</a> and <a href="https://github.com/LeonardoE95/OSCP/blob/main/cheatsheet.org">consolidated cheatsheet</a>. The live AD module remains a TODO; only its concise RDP/SMB cues were used and independently checked.</li>
 </ul></article></div></main></div></div><footer class="site-footer" data-astro-cid-jo6i4kqk><div class="footer-inner" data-astro-cid-jo6i4kqk><nav class="footer-links" aria-label="Footer navigation" data-astro-cid-jo6i4kqk><a href="/" data-astro-cid-jo6i4kqk>Home</a><a href="/projects/" data-astro-cid-jo6i4kqk>Projects</a><a href="/tools/" aria-current="page" data-astro-cid-jo6i4kqk>Tools</a><a href="/oscp/" data-astro-cid-jo6i4kqk>Notes</a></nav><nav class="footer-tools" aria-label="Interactive tools" data-astro-cid-jo6i4kqk><span data-astro-cid-jo6i4kqk>Interactive tools</span><a href="/oscp/" data-astro-cid-jo6i4kqk>OSCP notes <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a><a href="/tools/oscp/" aria-current="page" data-astro-cid-jo6i4kqk>Extended OSCP workspace <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a><a href="/tools/attack-path/" data-astro-cid-jo6i4kqk>Attack-path visualizer <span aria-hidden="true" data-astro-cid-jo6i4kqk>↗</span></a></nav><div class="footer-meta" data-astro-cid-jo6i4kqk><p data-astro-cid-jo6i4kqk>© 2026 Armaan. Built with curiosity.</p><div data-astro-cid-jo6i4kqk><a href="https://github.com/ArmaanLeg3nd" target="_blank" rel="noreferrer" data-astro-cid-jo6i4kqk>GitHub ↗</a><span data-astro-cid-jo6i4kqk>GMT+8</span></div></div></div></footer><script type="module" src="/_assets/MotionController.astro_astro_type_script_index_0_lang.BuT1diwy.js"></script></body></html><script type="module">function e(){document.querySelectorAll(`[data-reference-copy]`).forEach(e=>{e.dataset.ready||(e.dataset.ready=`true`,e.addEventListener(`click`,async()=>{let t=e.parentElement?.querySelector(`code`);if(t){try{await navigator.clipboard.writeText(t.textContent||``),e.textContent=`Copied`}catch{e.textContent=`Select and copy`}window.setTimeout(()=>e.textContent=`Copy`,1600)}}))})}e(),document.addEventListener(`astro:page-load`,e);</script>

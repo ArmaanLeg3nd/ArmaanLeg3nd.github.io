@@ -35,7 +35,7 @@
 	animation-duration: 180ms;
 	animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 	animation-fill-mode: both;
-	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-astro-cid-wpvy4v7s><nav class="site-nav" aria-label="Primary navigation" data-astro-cid-wpvy4v7s><a class="brand" href="/" aria-label="leg3nd home" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>leg3nd</span><small data-astro-cid-wpvy4v7s>Projects &amp; tools</small></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>MENU</span><span class="nav-toggle__glyph" aria-hidden="true" data-astro-cid-wpvy4v7s>[+]</span></button><div class="nav-links" id="nav-links" data-astro-cid-wpvy4v7s><a href="/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>01</span>Home</a><a href="/projects/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>02</span>Projects</a><a href="/tools/" class="active" aria-current="page" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>03</span>Tools</a><a href="/oscp/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>04</span>Notes</a></div><div class="system-state" aria-label="Timezone" data-astro-cid-wpvy4v7s>GMT+8</div></nav></header><script type="module">var e=()=>{let e=document.querySelector(`.nav-toggle`),t=document.querySelector(`.nav-links`);if(!e||!t||e.dataset.bound===`true`)return;e.dataset.bound=`true`;let n=()=>{e.setAttribute(`aria-expanded`,`false`),t.dataset.open=`false`;let n=e.querySelector(`.nav-toggle__glyph`);n&&(n.textContent=`[+]`)};e.addEventListener(`click`,()=>{let n=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!n)),t.dataset.open=String(!n);let r=e.querySelector(`.nav-toggle__glyph`);r&&(r.textContent=n?`[+]`:`[-]`)}),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&n()}),e.closest(`nav`)?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(n(),e.focus())})};document.addEventListener(`astro:page-load`,e),e();</script><div data-astro-transition-scope="astro-nfpogox7-1" id="main-content"><div class="tools-surface"><main class="full-reference"><p><a href="/tools/oscp/reference/">← Complete task index</a> · <a href="/tools/oscp/">Workspace</a></p><div class="reference-reading"><nav aria-label="On this page"><strong>On this page</strong><ul><li class="level-2"><a href="#ad-capability-transitions">AD capability transitions</a></li><li class="level-2"><a href="#1-keep-four-maps-not-one-tool-output">1. Keep four maps, not one tool output</a></li><li class="level-2"><a href="#2-establish-identity-domain-dc-dns-and-time">2. Establish identity, domain, DC, DNS and time</a></li><li class="level-3"><a href="#domain-joined-windows-source">Domain-joined Windows source</a></li><li class="level-3"><a href="#kalioff-domain-source">Kali/off-domain source</a></li><li class="level-2"><a href="#3-native-windows-baseline">3. Native Windows baseline</a></li><li class="level-2"><a href="#4-built-in-adsidirectorysearcher-fallback">4. Built-in ADSI/DirectorySearcher fallback</a></li><li class="level-2"><a href="#5-authenticated-ldap-from-kali">5. Authenticated LDAP from Kali</a></li><li class="level-3"><a href="#discover-the-naming-context">Discover the naming context</a></li><li class="level-3"><a href="#users-groups-and-computers">Users, groups and computers</a></li><li class="level-3"><a href="#ldap-failure-router">LDAP failure router</a></li><li class="level-2"><a href="#6-powerview-convenient-manual-breadth">6. PowerView: convenient manual breadth</a></li><li class="level-2"><a href="#7-shares-sysvol-and-netlogon">7. Shares, SYSVOL and NETLOGON</a></li><li class="level-3"><a href="#inventory-then-test-the-object">Inventory, then test the object</a></li><li class="level-2"><a href="#8-service-accounts-and-spns">8. Service accounts and SPNs</a></li><li class="level-2"><a href="#9-directory-acls-and-effective-control">9. Directory ACLs and effective control</a></li><li class="level-2"><a href="#10-host-access-candidates">10. Host-access candidates</a></li><li class="level-2"><a href="#11-sessions-are-volatile-hints">11. Sessions are volatile hints</a></li><li class="level-2"><a href="#12-bloodhound-collect-narrowly-rank-then-validate">12. BloodHound: collect narrowly, rank, then validate</a></li><li class="level-3"><a href="#current-sharphound-ce">Current SharpHound CE</a></li><li class="level-3"><a href="#noninteractive-kali-first-pass">Noninteractive Kali first pass</a></li><li class="level-3"><a href="#analyze-in-this-order">Analyze in this order</a></li><li class="level-2"><a href="#13-candidate-ledger-and-path-ranking">13. Candidate ledger and path ranking</a></li><li class="level-2"><a href="#14-failure-routing">14. Failure routing</a></li><li class="level-2"><a href="#15-handoffs">15. Handoffs</a></li><li class="level-2"><a href="#tooling-for-this-section">Tooling for this section</a></li><li class="level-2"><a href="#kerbrute--confirm-candidate-names-before-password-testing">Kerbrute — confirm candidate names before password testing</a></li><li class="level-2"><a href="#rusthound-ce--a-cross-platform-bloodhound-collector">RustHound-CE — a cross-platform BloodHound collector</a></li><li class="level-2"><a href="#gpp-cpassword--recover-a-candidate-from-readable-sysvol-xml">GPP cpassword — recover a candidate from readable SYSVOL XML</a></li><li class="level-2"><a href="#kerberos-clock-skew--compare-utc-and-use-a-working-time-source">Kerberos clock skew — compare UTC and use a working time source</a></li><li class="level-2"><a href="#sources">Sources</a></li></ul></nav><article class="reference-prose"><h1 id="active-directory-domain-mapping">Active Directory Domain Mapping</h1>
+	animation-name: astroFadeIn; }</style></head><body><a class="skip-link" href="#main-content">Skip to content</a><header class="site-header" data-astro-cid-wpvy4v7s><nav class="site-nav" aria-label="Primary navigation" data-astro-cid-wpvy4v7s><a class="brand" href="/" aria-label="leg3nd home" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>leg3nd</span><small data-astro-cid-wpvy4v7s>Projects &amp; tools</small></a><button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" data-astro-cid-wpvy4v7s><span data-astro-cid-wpvy4v7s>MENU</span><span class="nav-toggle__glyph" aria-hidden="true" data-astro-cid-wpvy4v7s>[+]</span></button><div class="nav-links" id="nav-links" data-astro-cid-wpvy4v7s><a href="/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>01</span>Home</a><a href="/projects/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>02</span>Projects</a><a href="/tools/" class="active" aria-current="page" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>03</span>Tools</a><a href="/oscp/" data-astro-cid-wpvy4v7s><span class="nav-index" data-astro-cid-wpvy4v7s>04</span>Notes</a></div><div class="system-state" aria-label="Timezone" data-astro-cid-wpvy4v7s>GMT+8</div></nav></header><script type="module">var e=()=>{let e=document.querySelector(`.nav-toggle`),t=document.querySelector(`.nav-links`);if(!e||!t||e.dataset.bound===`true`)return;e.dataset.bound=`true`;let n=()=>{e.setAttribute(`aria-expanded`,`false`),t.dataset.open=`false`;let n=e.querySelector(`.nav-toggle__glyph`);n&&(n.textContent=`[+]`)};e.addEventListener(`click`,()=>{let n=e.getAttribute(`aria-expanded`)===`true`;e.setAttribute(`aria-expanded`,String(!n)),t.dataset.open=String(!n);let r=e.querySelector(`.nav-toggle__glyph`);r&&(r.textContent=n?`[+]`:`[-]`)}),t.addEventListener(`click`,e=>{e.target.closest(`a`)&&n()}),e.closest(`nav`)?.addEventListener(`keydown`,t=>{t.key===`Escape`&&(n(),e.focus())})};document.addEventListener(`astro:page-load`,e),e();</script><div data-astro-transition-scope="astro-nfpogox7-1" id="main-content"><div class="tools-surface"><main class="full-reference"><p><a href="/tools/oscp/reference/">← Complete task index</a> · <a href="/tools/oscp/">Workspace</a></p><div class="reference-reading"><nav aria-label="On this page"><strong>On this page</strong><ul><li class="level-2"><a href="#ad-capability-transitions">AD capability transitions</a></li><li class="level-2"><a href="#1-keep-four-maps-not-one-tool-output">1. Keep four maps, not one tool output</a></li><li class="level-2"><a href="#2-establish-identity-domain-dc-dns-and-time">2. Establish identity, domain, DC, DNS and time</a></li><li class="level-3"><a href="#domain-joined-windows-source">Domain-joined Windows source</a></li><li class="level-3"><a href="#kalioff-domain-source">Kali/off-domain source</a></li><li class="level-3"><a href="#establish-the-exact-account-state-and-token-context">Establish the exact account state and token context</a></li><li class="level-3"><a href="#enumerate-kerberos-account-candidates-without-requesting-tickets">Enumerate Kerberos account candidates without requesting tickets</a></li><li class="level-2"><a href="#3-native-windows-baseline">3. Native Windows baseline</a></li><li class="level-3"><a href="#query-completeness-gate">Query-completeness gate</a></li><li class="level-2"><a href="#4-built-in-adsidirectorysearcher-fallback">4. Built-in ADSI/DirectorySearcher fallback</a></li><li class="level-2"><a href="#5-authenticated-ldap-from-kali">5. Authenticated LDAP from Kali</a></li><li class="level-3"><a href="#discover-the-naming-context">Discover the naming context</a></li><li class="level-3"><a href="#users-groups-and-computers">Users, groups and computers</a></li><li class="level-3"><a href="#domain-forest-dc-trust-site-subnet-and-policy-topology">Domain, forest, DC, trust, site, subnet and policy topology</a></li><li class="level-3"><a href="#ldap-failure-router">LDAP failure router</a></li><li class="level-2"><a href="#6-powerview-convenient-manual-breadth">6. PowerView: convenient manual breadth</a></li><li class="level-2"><a href="#7-shares-sysvol-and-netlogon">7. Shares, SYSVOL and NETLOGON</a></li><li class="level-3"><a href="#inventory-then-test-the-object">Inventory, then test the object</a></li><li class="level-2"><a href="#8-service-accounts-and-spns">8. Service accounts and SPNs</a></li><li class="level-2"><a href="#9-directory-acls-and-effective-control">9. Directory ACLs and effective control</a></li><li class="level-2"><a href="#10-host-access-candidates">10. Host-access candidates</a></li><li class="level-2"><a href="#11-sessions-are-volatile-hints">11. Sessions are volatile hints</a></li><li class="level-2"><a href="#12-bloodhound-collect-narrowly-rank-then-validate">12. BloodHound: collect narrowly, rank, then validate</a></li><li class="level-3"><a href="#current-sharphound-ce">Current SharpHound CE</a></li><li class="level-3"><a href="#noninteractive-kali-first-pass">Noninteractive Kali first pass</a></li><li class="level-3"><a href="#analyze-in-this-order">Analyze in this order</a></li><li class="level-2"><a href="#13-candidate-ledger-and-path-ranking">13. Candidate ledger and path ranking</a></li><li class="level-2"><a href="#14-failure-routing">14. Failure routing</a></li><li class="level-2"><a href="#15-handoffs">15. Handoffs</a></li><li class="level-2"><a href="#tooling-for-this-section">Tooling for this section</a></li><li class="level-2"><a href="#kerbrute--confirm-candidate-names-before-password-testing">Kerbrute — confirm candidate names before password testing</a></li><li class="level-2"><a href="#rusthound-ce--a-cross-platform-bloodhound-collector">RustHound-CE — a cross-platform BloodHound collector</a></li><li class="level-2"><a href="#gpp-cpassword--recover-a-candidate-from-readable-sysvol-xml">GPP cpassword — recover a candidate from readable SYSVOL XML</a></li><li class="level-2"><a href="#kerberos-clock-skew--compare-utc-and-use-a-working-time-source">Kerberos clock skew — compare UTC and use a working time source</a></li><li class="level-2"><a href="#sources">Sources</a></li></ul></nav><article class="reference-prose"><h1 id="active-directory-domain-mapping">Active Directory Domain Mapping</h1>
 <p><a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/reference/06-ad-lateral-movement/README.md">← Stage index</a> | <a href="/tools/oscp/reference/02-service-enumeration/11-ldap-kerberos/">LDAP/Kerberos baseline</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/cheatsheets/active-directory.md">AD cheatsheet</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/notes/Master_Notes.md#active-directory-attack-reasoning">Master Notes</a> | <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/notes/Attack_Strategy_Map.md">Strategy map</a> | Study methods: <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/notes/methods/ad-mapping.md">Map Active Directory attack paths</a></p>
 <blockquote>
 <p><strong>Prerequisite:</strong> one authorized domain identity and a route to the required DC/hosts. Record the source host, exact identity, domain FQDN, DNS server, DC FQDN/IP and time state before interpreting failures.</p>
@@ -79,6 +79,30 @@ ldapsearch -x -LLL -H ldap://DC_HOST:389 -s base -b '' \
 <blockquote>
 <p>RootDSE is a directory-server metadata object. Reading it can reveal naming contexts even when anonymous subtree searches are denied. Convert <code>corp.example</code> to <code>DC=corp,DC=example</code>; do not guess the base DN when RootDSE can supply it.</p>
 </blockquote>
+<p>Expanded RootDSE capture for the complete naming-context ledger:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -s base -b '' \
+  defaultNamingContext rootDomainNamingContext configurationNamingContext \
+  schemaNamingContext namingContexts dnsHostName supportedLDAPVersion supportedControl
+</code></pre>
+<p>Record the same server-side values from a domain-joined Windows source before deriving any search base:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">$RootDSE = [ADSI]'LDAP://DC_HOST/RootDSE'
+[pscustomobject]@{
+  Server         = [string]$RootDSE.dnsHostName
+  DomainNC       = [string]$RootDSE.defaultNamingContext
+  ForestRootNC   = [string]$RootDSE.rootDomainNamingContext
+  ConfigNC       = [string]$RootDSE.configurationNamingContext
+  SchemaNC       = [string]$RootDSE.schemaNamingContext
+  NamingContexts = @($RootDSE.namingContexts)
+}
+</code></pre>
+<p><code>defaultNamingContext</code> is the current domain partition; <code>rootDomainNamingContext</code> identifies the forest-root domain and can differ in a child domain; configuration and schema are forest-wide partitions. A RootDSE response proves only that server metadata was readable. It does not prove an authenticated subtree search or complete forest visibility.</p>
+<p>Map DNS service locations instead of assuming the first DC is the only one:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">dig +short SRV _ldap._tcp.dc._msdcs.DOMAIN @DC_IP
+dig +short SRV _kerberos._tcp.DOMAIN @DC_IP
+dig +short SRV _gc._tcp.DOMAIN @DC_IP
+dig +short SRV _ldap._tcp.pdc._msdcs.DOMAIN @DC_IP
+</code></pre>
+<p>Retain the answering DNS server, priority/weight/port and every returned hostname. An SRV record is a service-location clue; the named host still needs resolution and reachability from the actual source.</p>
 <details>
 <summary><strong>Remote Windows session and double-hop caveat</strong></summary>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">whoami /all
@@ -87,6 +111,160 @@ dir \\DC_HOST\SYSVOL
 </code></pre>
 <p>A supplied credential may create the remote session without being delegated onward to the DC. If local identity commands work but access to a second host fails, distinguish a WinRM/PowerShell remoting credential-delegation problem from invalid credentials. An interactive RDP session, explicit credentials, <code>/netonly</code> network credentials or an off-domain LDAP client may create a different context; always record which identity is used locally and over the network.</p>
 </details>
+<h3 id="establish-the-exact-account-state-and-token-context">Establish the exact account state and token context</h3>
+<blockquote>
+<p><strong>Task:</strong> distinguish the requested credential label, authenticated directory principal, current Windows token and account-object state before using any group, ACL, SPN or Kerberos conclusion.</p>
+</blockquote>
+<p>Built-in Windows context (current logon token):</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">whoami /user
+whoami /groups
+whoami /priv
+klist
+</code></pre>
+<p>PowerView (directory object; use the credential context established for the module):</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-DomainUser -Identity USER -Properties samaccountname,userprincipalname,distinguishedname,objectsid,memberof,useraccountcontrol,msds-user-account-control-computed,accountexpires,lockouttime,pwdlastset,admincount,iscriticalsystemobject,serviceprincipalname,msds-supportedencryptiontypes
+</code></pre>
+<p>RSAT ActiveDirectory module:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-ADUser -Identity USER -Server DC_HOST -Properties UserPrincipalName,DistinguishedName,SID,MemberOf,UserAccountControl,msDS-User-Account-Control-Computed,AccountExpirationDate,LockedOut,PasswordExpired,PasswordLastSet,adminCount,isCriticalSystemObject,ServicePrincipalName,msDS-SupportedEncryptionTypes |
+  Select-Object SamAccountName,UserPrincipalName,DistinguishedName,SID,Enabled,LockedOut,AccountExpirationDate,PasswordExpired,PasswordLastSet,adminCount,isCriticalSystemObject,UserAccountControl,msDS-User-Account-Control-Computed,ServicePrincipalName,msDS-SupportedEncryptionTypes
+</code></pre>
+<p>Built-in ADSI/DirectorySearcher:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">$Sam = (([Security.Principal.WindowsIdentity]::GetCurrent().Name -split '\\')[-1])
+$Root = [ADSI]'LDAP://RootDSE'
+$Base = [ADSI]("LDAP://" + [string]$Root.defaultNamingContext)
+$Q = New-Object System.DirectoryServices.DirectorySearcher($Base)
+$Q.Filter = "(&#x26;(objectCategory=person)(objectClass=user)(sAMAccountName=$Sam))"
+$Q.PropertiesToLoad.AddRange(@('samaccountname','userprincipalname','distinguishedname','objectsid','tokengroups','memberof','primarygroupid','useraccountcontrol','msds-user-account-control-computed','accountexpires','lockouttime','pwdlastset','admincount','iscriticalsystemobject','serviceprincipalname','msds-supportedencryptiontypes'))
+$Q.FindOne().Properties
+</code></pre>
+<p>Authenticated LDAP from Kali (password is prompted, not placed in shell history):</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapwhoami -x -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -b 'BASE_DN' \
+  '(&#x26;(objectCategory=person)(objectClass=user)(sAMAccountName=USER))' \
+  sAMAccountName userPrincipalName distinguishedName objectSid tokenGroups \
+  memberOf primaryGroupID userAccountControl msDS-User-Account-Control-Computed \
+  accountExpires lockoutTime pwdLastSet adminCount isCriticalSystemObject \
+  servicePrincipalName msDS-SupportedEncryptionTypes
+</code></pre>
+<blockquote>
+<p><strong>Decisive identity evidence:</strong> <code>ldapwhoami</code>, the returned UPN/DN/SID and the expected target-domain object all identify the same principal. If they disagree or the lookup is non-unique, mark every identity-dependent ACL/membership/authorization conclusion <strong>inconclusive</strong>. <code>memberOf</code> is direct membership; <code>tokenGroups</code> is transitive directory security-group context; neither lists local privileges on a Windows host. Refresh the logon token after a group change.</p>
+</blockquote>
+<p>Interpret account flags conservatively:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Evidence</th><th>Interpretation</th><th>Decision</th></tr></thead><tbody><tr><td><code>userAccountControl &#x26; 0x2</code></td><td>account disabled</td><td>Exclude it from enabled SPN/no-preauth candidates</td></tr><tr><td>computed UAC <code>&#x26; 0x10</code> or RSAT <code>LockedOut=True</code></td><td>current locked context</td><td>Do not infer a bad password; resolve state/policy first</td></tr><tr><td>nonzero raw <code>lockoutTime</code> without the computed lockout bit</td><td>historical/current lockout clue</td><td>Recheck computed state and policy; do not call it currently locked from this value alone</td></tr><tr><td>finite <code>accountExpires</code> in the past</td><td>account expired</td><td>Record the stale account clue, not a usable identity</td></tr><tr><td>UAC/computed UAC <code>&#x26; 0x800000</code> or <code>pwdLastSet=0</code></td><td>password-expired/change-required context</td><td>Authentication behavior remains protocol/policy dependent</td></tr><tr><td>UAC <code>&#x26; 0x100000</code></td><td><code>NOT_DELEGATED</code></td><td>Treat delegation paths involving this identity as constrained</td></tr><tr><td><code>adminCount=1</code> / <code>isCriticalSystemObject=TRUE</code></td><td>protected/critical clue</td><td>Validate current membership; <code>adminCount</code> can remain after membership changes</td></tr><tr><td>UAC <code>&#x26; 0x400000</code> on an enabled user</td><td>no-preauthentication candidate</td><td>Continue only to the separate selected AS-REP transition if justified</td></tr></tbody></table>
+<h3 id="enumerate-kerberos-account-candidates-without-requesting-tickets">Enumerate Kerberos account candidates without requesting tickets</h3>
+<p>Built-in Windows SPN inventory and ADSI filters:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">setspn -Q */*
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">$Auth = [DirectoryServices.AuthenticationTypes]::Secure -bor [DirectoryServices.AuthenticationTypes]::ServerBind
+$Root = [DirectoryServices.DirectoryEntry]::new('LDAP://DC_HOST/RootDSE', $null, $null, $Auth)
+$Base = $null
+try {
+  $BaseDN = [string]$Root.Properties['defaultNamingContext'][0]
+  if (-not $BaseDN) { throw 'RootDSE did not return defaultNamingContext.' }
+  $Base = [DirectoryServices.DirectoryEntry]::new("LDAP://DC_HOST/$BaseDN", $null, $null, $Auth)
+foreach ($Filter in @(
+  '(&#x26;(objectCategory=person)(objectClass=user)(servicePrincipalName=*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))',
+  '(&#x26;(objectCategory=person)(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))'
+)) {
+  $Q = [DirectoryServices.DirectorySearcher]::new($Base, $Filter)
+  $Results = $null
+  try {
+    $Q.ReferralChasing = [DirectoryServices.ReferralChasingOption]::None
+    $Q.PageSize = 0
+    $Q.SizeLimit = 201
+    $Q.ClientTimeout = [TimeSpan]::FromSeconds(20)
+    $Q.ServerTimeLimit = [TimeSpan]::FromSeconds(15)
+    foreach ($Property in @('samaccountname','distinguishedname','serviceprincipalname','memberof','useraccountcontrol','msds-user-account-control-computed','accountexpires','lockouttime','pwdlastset','admincount','iscriticalsystemobject','msds-supportedencryptiontypes')) { [void]$Q.PropertiesToLoad.Add($Property) }
+    $Results = $Q.FindAll()
+    if ($Results.Count -ge 201) {
+      [pscustomobject]@{ Filter = $Filter; Status = 'Inconclusive: 201-result cap reached; results omitted.' }
+      continue
+    }
+    $Results | Select-Object -First 200 | ForEach-Object { $_.Properties }
+  } finally {
+    if ($Results) { $Results.Dispose() }
+    $Q.Dispose()
+  }
+}
+} finally {
+  if ($Base) { $Base.Dispose() }
+  $Root.Dispose()
+}
+</code></pre>
+<p><code>DC_HOST</code> is the selected domain controller FQDN. Both RootDSE and the domain base use that server with secure authentication and server binding; the search disables referrals and is unpaged. Each filter has its own 201-entry sentinel: at the cap, it emits an inconclusive status for that filter and continues to the other filter without displaying capped results. The client timeout aborts a nonresponsive search; the server time limit applies per <code>FindAll()</code> and Microsoft documents that it can return entries found before the limit, so a result below the cap can still be partial. Treat timeout, error, referral/scope mismatch, missing attributes, or an empty/negative result without confirmed query completeness as inconclusive; absence from this bounded view does not prove no candidate exists. <code>FindAll()</code> results and directory objects are disposed. See Microsoft’s <a href="https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.directorysearcher?view=netframework-4.8">DirectorySearcher limits and timeout properties</a> and <a href="https://learn.microsoft.com/en-us/dotnet/api/system.directoryservices.directorysearcher.findall?view=netframework-4.8">FindAll resource-disposal requirement</a>. <code>setspn</code> returns service registrations across account types; keep computer accounts ending in <code>$</code> separate from ordinary user-service candidates. The ADSI filters intentionally select enabled user objects and do not request tickets.</p>
+<p>PowerView:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-DomainUser -LDAPFilter '(&#x26;(objectCategory=person)(objectClass=user)(servicePrincipalName=*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' -Properties samaccountname,userprincipalname,distinguishedname,serviceprincipalname,memberof,useraccountcontrol,msds-user-account-control-computed,accountexpires,lockouttime,pwdlastset,admincount,iscriticalsystemobject,msds-supportedencryptiontypes
+Get-DomainUser -LDAPFilter '(&#x26;(objectCategory=person)(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' -Properties samaccountname,userprincipalname,distinguishedname,memberof,useraccountcontrol,msds-user-account-control-computed,accountexpires,lockouttime,pwdlastset,admincount,iscriticalsystemobject,msds-supportedencryptiontypes
+</code></pre>
+<p>RSAT:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-ADUser -LDAPFilter '(&#x26;(servicePrincipalName=*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' -Server DC_HOST -Properties ServicePrincipalName,MemberOf,UserAccountControl,msDS-User-Account-Control-Computed,AccountExpirationDate,LockedOut,PasswordLastSet,adminCount,isCriticalSystemObject,msDS-SupportedEncryptionTypes
+Get-ADUser -LDAPFilter '(&#x26;(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' -Server DC_HOST -Properties MemberOf,UserAccountControl,msDS-User-Account-Control-Computed,AccountExpirationDate,LockedOut,PasswordLastSet,adminCount,isCriticalSystemObject,msDS-SupportedEncryptionTypes
+</code></pre>
+<p>LDAP from Kali:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W -b 'BASE_DN' \
+  '(&#x26;(objectCategory=person)(objectClass=user)(servicePrincipalName=*)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' \
+  sAMAccountName distinguishedName servicePrincipalName memberOf userAccountControl \
+  msDS-User-Account-Control-Computed accountExpires lockoutTime pwdLastSet \
+  adminCount isCriticalSystemObject msDS-SupportedEncryptionTypes
+
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W -b 'BASE_DN' \
+  '(&#x26;(objectCategory=person)(objectClass=user)(userAccountControl:1.2.840.113556.1.4.803:=4194304)(!(userAccountControl:1.2.840.113556.1.4.803:=2)))' \
+  sAMAccountName distinguishedName memberOf userAccountControl \
+  msDS-User-Account-Control-Computed accountExpires lockoutTime pwdLastSet \
+  adminCount isCriticalSystemObject msDS-SupportedEncryptionTypes
+</code></pre>
+<p>Keep <code>msDS-SupportedEncryptionTypes</code> states distinct: missing is not explicit zero. For an explicit integer, <code>0x4=RC4</code>, <code>0x8=AES128</code>, <code>0x10=AES256</code>; preserve unknown bits. This is advertised account metadata, not proof of the encryption type a KDC will issue. A user SPN/no-preauth flag is a candidate only; service reachability, account state, value of the resulting identity, ticket acquisition and offline recoverability remain separate. If one candidate is justified, continue to the physically separate <a href="/tools/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#3-as-rep-roasting">Kerberos and identity transition procedure</a> rather than embedding a ticket request in enumeration.</p>
 <h2 id="3-native-windows-baseline">3. Native Windows baseline</h2>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">net user /domain
 net user USER /domain
@@ -99,6 +277,31 @@ net view /domain
 net view \\DC_HOST
 </code></pre>
 <p>These commands are broadly available but provide partial views. Expand interesting users and groups individually, trace nested groups rather than assuming <code>memberOf</code> is complete, and retain SIDs when names can collide across domains.</p>
+<p>Default policy is useful context, but it does not override a user's resultant fine-grained policy:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">net accounts /domain
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell"># RSAT ActiveDirectory module; pin the DC and credential context where applicable.
+Get-ADDomain -Server DC_HOST
+Get-ADForest -Server DC_HOST
+Get-ADDomainController -Filter * -Server DC_HOST
+Get-ADTrust -Filter * -Server DC_HOST
+Get-ADReplicationSite -Filter * -Server DC_HOST
+Get-ADReplicationSubnet -Filter * -Server DC_HOST -Properties Site,Location
+Get-ADDefaultDomainPasswordPolicy -Server DC_HOST
+Get-ADFineGrainedPasswordPolicy -Filter * -Server DC_HOST
+Get-ADUserResultantPasswordPolicy -Identity USER -Server DC_HOST
+
+Get-ADUser -Filter * -Server DC_HOST -ResultPageSize 1000 -ResultSetSize $null `
+  -Properties Enabled,Description,MemberOf,PrimaryGroupID,ServicePrincipalName,UserPrincipalName,PasswordLastSet,LastLogonDate,AdminCount
+Get-ADGroup -Filter * -Server DC_HOST -ResultPageSize 1000 -ResultSetSize $null `
+  -Properties GroupScope,GroupCategory,Members,Description,objectSid
+Get-ADComputer -Filter * -Server DC_HOST -ResultPageSize 1000 -ResultSetSize $null `
+  -Properties DNSHostName,OperatingSystem,OperatingSystemVersion,ServicePrincipalName,TrustedForDelegation,LastLogonDate,PrimaryGroupID
+</code></pre>
+<p><code>Get-ADGroupMember -Recursive</code> returns leaf members through the hierarchy; it does not preserve every intervening child-group edge. Save direct <code>Members</code>/<code>MemberOf</code>, recursive expansion, primary-group IDs and foreign SIDs separately when the path matters.</p>
+<blockquote>
+<p><strong>Read → next:</strong> domain/forest/DC/site/subnet/trust data establishes topology, not transit or authorization. Default and fine-grained policies establish account-policy context, not permission to guess passwords.</p>
+</blockquote>
 <details>
 <summary><strong>RSAT ActiveDirectory module, only when installed</strong></summary>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-Command -Module ActiveDirectory
@@ -111,8 +314,86 @@ Get-ADGroupMember -Identity 'GROUP' -Recursive
 Get-ADComputer -Filter * -Properties DNSHostName,OperatingSystem,OperatingSystemVersion,ServicePrincipalName,TrustedForDelegation,LastLogonDate
 Get-ADTrust -Filter *
 </code></pre>
-<p><code>Get-AD*</code> cmdlets require the RSAT ActiveDirectory module. Its absence on a client is normal; use ADSI, LDAP, PowerView or an off-domain client.</p>
+<p><code>Get-AD*</code> cmdlets require the RSAT ActiveDirectory module. Its absence on a client is normal. Most module cmdlets use Active Directory Web Services (ADWS); for this Windows baseline check that TCP 9389 reaches the selected DC. The module and <code>-Server</code> syntax are documented by <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/">Microsoft Learn</a>, Microsoft's <a href="https://learn.microsoft.com/en-us/troubleshoot/windows-server/active-directory/specify-server-port-active-directory-powershell-cmdlet">ADWS port guidance</a>, and <a href="https://learn.microsoft.com/en-us/powershell/module/nettcpip/test-netconnection"><code>Test-NetConnection</code></a>.</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-Module -ListAvailable ActiveDirectory
+Import-Module ActiveDirectory
+Test-NetConnection -ComputerName DC_HOST -Port 9389 -InformationLevel Detailed
+Get-ADDomain -Server DC_HOST
+</code></pre>
+<blockquote>
+<p><strong>Read:</strong> the module list confirms client-side RSAT availability; <code>TcpTestSucceeded : True</code> confirms only a TCP connection; a returned domain object confirms this query worked. <code>-Server</code> pins the directory server but does not establish that ADWS is reachable. Some cmdlets can use other endpoints, so check that cmdlet's Microsoft Learn Notes when transport behavior matters.</p>
+</blockquote>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Symptom</th><th>Interpretation</th><th>Next action</th></tr></thead><tbody><tr><td>Module absent or <code>Import-Module</code> fails</td><td>This Windows source does not have RSAT ActiveDirectory</td><td>On an owned management host, use the existing RSAT setup block; otherwise continue with <a href="#4-built-in-adsidirectorysearcher-fallback">ADSI</a>, <a href="#6-powerview-convenient-manual-breadth">PowerView</a> or <a href="#5-authenticated-ldap-from-kali">LDAP</a>.</td></tr><tr><td>TCP 9389 test fails</td><td>Name resolution, route/firewall, selected DC, or ADWS listener is unavailable</td><td>Verify <code>DC_HOST</code> and the exact authorized path; try another already-known DC. If authorized to administer the DC, check its ADWS service/listener there. Do not treat this as an LDAP failure or scan for alternatives.</td></tr><tr><td>TCP 9389 succeeds but <code>Get-ADDomain</code> fails</td><td>TCP reachability alone does not establish ADWS, authentication, correct domain context, or directory permission</td><td>Read the cmdlet error; verify the DC/domain, current identity and permission. Then use a compatible existing ADSI/LDAP path if needed.</td></tr><tr><td>Query runs but expected objects are missing</td><td>The selected query may be incomplete, filtered, against the wrong partition, or ACL-limited</td><td>Apply the <a href="#query-completeness-gate">query-completeness gate</a>; retain the error and verify a known object.</td></tr></tbody></table>
 </details>
+<h3 id="query-completeness-gate">Query-completeness gate</h3>
+<p>Do not turn an empty or short result into <code>none observed</code> until the query completed against the intended partition.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Method</th><th>Completeness control</th><th>Incomplete/failure cue</th></tr></thead><tbody><tr><td>Built-in <code>net</code>/<code>nltest</code></td><td>Focused follow-up on named objects; no general full-directory guarantee</td><td>Truncated memberships, localized output, inaccessible domain/DC</td></tr><tr><td>ADSI <code>DirectorySearcher</code></td><td>Set <code>PageSize</code>; retain the base DN/filter; dispose the result collection</td><td>Exception, server size/time limit, missing expected known object, or unpaged round count</td></tr><tr><td>LDAP CLI</td><td><code>-E '!pr=500/noprompt'</code>; the critical RFC 2696 control must succeed; retain RootDSE base, bind identity and stderr</td><td><code>sizeLimitExceeded</code>, referral/partial result, control rejection, transport/bind error</td></tr><tr><td>PowerView</td><td>Inspect the loaded function's <code>Get-Help</code>; use its supported result-page/server/domain parameters</td><td>Copied alias/parameter absent, partial host/API access, or a search exception</td></tr><tr><td>RSAT</td><td>Pin <code>-Server</code>; use <code>-ResultPageSize</code> and explicit unlimited <code>-ResultSetSize $null</code> where supported</td><td>module absent, wrong ADWS/DC, terminating/nonterminating error, or known object missing</td></tr></tbody></table>
+<p>For large inventories, save the raw object count and a deterministic control query for one known DN/SID. A successful paged search can still be ACL-filtered; it proves completion of the visible query, not global visibility.</p>
 <h2 id="4-built-in-adsidirectorysearcher-fallback">4. Built-in ADSI/DirectorySearcher fallback</h2>
 <p>For automatic, explicitly scoped inventory, run the <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/scripts/ad-map/README.md">AD surface helpers</a> with an explicit DC/domain. Collection runs by default, prints a bounded findings summary and saves a unique private evidence directory; <code>-Preview</code> displays checks without connecting. The helper preserves query failures, candidate clues, account-context limits and linked manual-validation handoffs without requesting roast material or changing directory objects.</p>
 <p>For repeated queries, <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/blob/main/cheatsheets/active-directory.md#define-ldapsearch-once-in-this-powershell-session">define LDAPSearch once inline</a>, then use its purpose-labelled calls. The transparent one-off procedure below remains useful when no helper is loaded.</p>
@@ -124,6 +405,33 @@ $searcher.PropertiesToLoad.AddRange(@('samaccountname','userprincipalname','obje
 $searcher.Filter = '(&#x26;(objectCategory=person)(objectClass=user))'
 $searcher.FindAll() | ForEach-Object { $_.Properties }
 </code></pre>
+<p>Use RootDSE to query topology and policy from their actual partitions:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">$RootDSE = [ADSI]'LDAP://DC_HOST/RootDSE'
+$DomainBase = [ADSI]("LDAP://DC_HOST/" + [string]$RootDSE.defaultNamingContext)
+$ConfigBase = [ADSI]("LDAP://DC_HOST/" + [string]$RootDSE.configurationNamingContext)
+
+# Domain policy and default-domain identity.
+$DomainBase | Select-Object name,objectSid,minPwdLength,pwdHistoryLength,
+  maxPwdAge,minPwdAge,lockoutThreshold,lockoutDuration,lockoutObservationWindow
+
+# Forest domains/trusts, DCs, sites, subnets, and fine-grained password policies.
+$Queries = @(
+  @{ Base=$DomainBase; Filter='(objectClass=trustedDomain)'; Props=@('cn','securityidentifier','trustdirection','trusttype','trustattributes') },
+  @{ Base=$DomainBase; Filter='(&#x26;(objectCategory=computer)(userAccountControl:1.2.840.113556.1.4.803:=8192))'; Props=@('dnshostname','operatingsystem','serverreferencebl') },
+  @{ Base=$DomainBase; Filter='(objectClass=msDS-PasswordSettings)'; Props=@('name','msds-passwordsettingsprecedence','msds-lockoutthreshold','msds-minimumpasswordlength','msds-psoappliesto') },
+  @{ Base=$ConfigBase; Filter='(objectClass=site)'; Props=@('name','distinguishedname') },
+  @{ Base=$ConfigBase; Filter='(objectClass=subnet)'; Props=@('name','siteobject','location') },
+  @{ Base=$ConfigBase; Filter='(&#x26;(objectClass=crossRef)(dnsRoot=*))'; Props=@('dnsroot','ncname','netbiosname','systemflags') }
+)
+foreach ($Spec in $Queries) {
+  $Q = New-Object System.DirectoryServices.DirectorySearcher($Spec.Base, $Spec.Filter)
+  $Q.PageSize = 1000
+  $Q.PropertiesToLoad.AddRange($Spec.Props)
+  $Results = $Q.FindAll()
+  try { $Results | ForEach-Object { $_.Properties } } finally { $Results.Dispose() }
+}
+</code></pre>
+<p>The configuration naming context contains forest-wide sites, subnets and partition cross-references. Querying only the default domain partition cannot establish those inventories.</p>
 <p>Change only the filter and requested attributes for another object class:</p>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell"># Groups
 $searcher.Filter = '(objectCategory=group)'
@@ -145,35 +453,68 @@ $searcher.FindAll() | ForEach-Object { $_.Properties }
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -s base -b '' \
   defaultNamingContext configurationNamingContext rootDomainNamingContext dnsHostName
 </code></pre>
+<p>Save those returned DNs as <code>BASE_DN</code>, <code>ROOT_DOMAIN_DN</code> and <code>CONFIG_DN</code>; do not construct a child-domain or configuration base by string substitution.</p>
 <h3 id="users-groups-and-computers">Users, groups and computers</h3>
-<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
   '(&#x26;(objectCategory=person)(objectClass=user))' \
   sAMAccountName userPrincipalName objectSid userAccountControl memberOf description servicePrincipalName pwdLastSet lastLogonTimestamp adminCount
 </code></pre>
-<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
   '(objectCategory=group)' sAMAccountName objectSid member groupType description
 </code></pre>
-<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
   '(objectCategory=computer)' dNSHostName operatingSystem operatingSystemVersion servicePrincipalName userAccountControl lastLogonTimestamp
 </code></pre>
+<h3 id="domain-forest-dc-trust-site-subnet-and-policy-topology">Domain, forest, DC, trust, site, subnet and policy topology</h3>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Domain object and default password/lockout policy.
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -s base -b 'BASE_DN' '(objectClass=domainDNS)' \
+  dnsRoot objectSid minPwdLength pwdHistoryLength maxPwdAge minPwdAge \
+  lockoutThreshold lockoutDuration lockoutObservationWindow
+
+# DC computer objects in this domain.
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'BASE_DN' \
+  '(&#x26;(objectCategory=computer)(userAccountControl:1.2.840.113556.1.4.803:=8192))' \
+  dNSHostName operatingSystem operatingSystemVersion serverReferenceBL
+
+# Trusts and fine-grained password policies in this domain.
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'BASE_DN' '(objectClass=trustedDomain)' \
+  cn securityIdentifier trustDirection trustType trustAttributes
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'BASE_DN' '(objectClass=msDS-PasswordSettings)' \
+  name msDS-PasswordSettingsPrecedence msDS-MinimumPasswordLength \
+  msDS-LockoutThreshold msDS-PSOAppliesTo
+
+# Forest partitions/domains, sites and subnets live under CONFIG_DN.
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'CN=Partitions,CONFIG_DN' \
+  '(&#x26;(objectClass=crossRef)(dnsRoot=*))' dnsRoot nCName nETBIOSName systemFlags
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'CN=Sites,CONFIG_DN' '(objectClass=site)' name distinguishedName
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'CN=Sites,CONFIG_DN' '(objectClass=subnet)' name siteObject location
+</code></pre>
+<p><code>CONFIG_DN</code> is the entire DN returned by RootDSE, for example <code>CN=Configuration,DC=corp,DC=example</code>; <code>CN=Partitions,CONFIG_DN</code> means prepend <code>CN=Partitions,</code> to that exact value. Preserve generalized-time and large-integer policy values as raw evidence until converted deliberately.</p>
 <details>
 <summary><strong>SPNs, trusts and GPO/OU context</strong></summary>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># SPN-bearing accounts: mapping only; do not request tickets in this block.
-ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
   '(&#x26;(objectCategory=person)(objectClass=user)(servicePrincipalName=*))' \
   sAMAccountName servicePrincipalName memberOf userAccountControl pwdLastSet
 </code></pre>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Trusted-domain objects
-ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -b 'DC=DOMAIN,DC=TLD' '(objectClass=trustedDomain)' \
   cn securityIdentifier trustDirection trustType trustAttributes
 </code></pre>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># OUs and GPO containers; correlate links before inferring host effect.
-ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
   -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
   '(|(objectClass=organizationalUnit)(objectClass=groupPolicyContainer))' \
   distinguishedName displayName name gPLink gPOptions
@@ -221,6 +562,72 @@ ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
 
 
 <table><thead><tr><th>Result</th><th>Interpretation</th><th>Next action</th></tr></thead><tbody><tr><td><code>Invalid credentials (49)</code></td><td>Bind identity/secret/context failed; subcodes may refine the cause</td><td>Recheck UPN vs <code>DOMAIN\USER</code>, account state and exact secret; do not infer authorization</td></tr><tr><td><code>Strong(er) authentication required</code> / confidentiality required</td><td>Server policy rejects that bind/transport</td><td>Use the permitted LDAPS/StartTLS or Kerberos/SASL path; do not disable protections</td></tr><tr><td><code>Size limit exceeded</code> or suspiciously round count</td><td>Search is incomplete</td><td>Add paged results and narrow the base/filter</td></tr><tr><td>Referral/partial results</td><td>Search crossed a naming-context boundary</td><td>Query the referred domain/partition or compatible Global Catalog deliberately</td></tr><tr><td>Bind succeeds, search empty</td><td>Wrong base/filter, ACL filtering or genuinely no matches</td><td>Verify RootDSE base, test a known object and request fewer attributes</td></tr><tr><td>Works by IP, Kerberos fails</td><td>Route exists but name/SPN/DNS/time path is wrong</td><td>Use DC FQDN, AD DNS, correct realm and synchronized time</td></tr></tbody></table>
+<p>Additional protected-transport routing:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Result</th><th>Interpretation</th><th>Next action</th></tr></thead><tbody><tr><td><code>ldap_start_tls: Connect error</code>, certificate verify failure, or hostname mismatch</td><td>TCP/389 may work while StartTLS certificate validation fails</td><td>Use <code>DC_HOST</code> matching the certificate SAN, inspect the chain, and trust the actual issuing CA; do not set <code>LDAPTLS_REQCERT=never</code> as a routine fix</td></tr><tr><td>StartTLS protocol/control unavailable</td><td>That listener or intermediary did not complete StartTLS</td><td>Verify direct TCP/389 and proxy behavior; use <code>ldaps://DC_HOST:636</code> only when LDAPS is configured and its certificate validates</td></tr><tr><td><code>Can't contact LDAP server</code> only with <code>-ZZ</code>/LDAPS</td><td>TLS negotiation, certificate trust/name, route, or proxy path failed before bind</td><td>Test the exact FQDN/port, inspect TLS negotiation and fix CA/name/routing; authentication is inconclusive</td></tr><tr><td>Signing/channel-binding policy failure</td><td>The selected bind/client does not satisfy domain-controller protection</td><td>Keep signing/channel binding enabled and use a compatible StartTLS, LDAPS, or Kerberos/SASL client; do not weaken DC policy</td></tr></tbody></table>
+<details>
+<summary><strong>Last-resort plaintext simple bind — isolated disposable lab only</strong></summary>
+<p>The following retained legacy forms expose the simple-bind credential to anyone able to observe the connection. They are <strong>not</strong> a baseline. Use them only in an explicitly authorized, isolated disposable lab where TLS/SASL is genuinely unavailable, the server intentionally permits plaintext LDAP, and the credential is non-reusable. Never use them across an untrusted LAN, VPN, pivot, shared host or exam network.</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
+  '(&#x26;(objectCategory=person)(objectClass=user))' \
+  sAMAccountName userPrincipalName objectSid userAccountControl memberOf description servicePrincipalName pwdLastSet lastLogonTimestamp adminCount
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
+  '(objectCategory=group)' sAMAccountName objectSid member groupType description
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
+  '(objectCategory=computer)' dNSHostName operatingSystem operatingSystemVersion servicePrincipalName userAccountControl lastLogonTimestamp
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># SPN-bearing accounts: mapping only; do not request tickets in this block.
+ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
+  '(&#x26;(objectCategory=person)(objectClass=user)(servicePrincipalName=*))' \
+  sAMAccountName servicePrincipalName memberOf userAccountControl pwdLastSet
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># Trusted-domain objects
+ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -b 'DC=DOMAIN,DC=TLD' '(objectClass=trustedDomain)' \
+  cn securityIdentifier trustDirection trustType trustAttributes
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># OUs and GPO containers; correlate links before inferring host effect.
+ldapsearch -x -LLL -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E pr=1000/noprompt -b 'DC=DOMAIN,DC=TLD' \
+  '(|(objectClass=organizationalUnit)(objectClass=groupPolicyContainer))' \
+  distinguishedName displayName name gPLink gPOptions
+</code></pre>
+</details>
 <h2 id="6-powerview-convenient-manual-breadth">6. PowerView: convenient manual breadth</h2>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Import-Module .\PowerView.ps1
 Get-Command -Module PowerView
@@ -233,7 +640,17 @@ Get-DomainGroupMember -Identity 'GROUP' -Recurse
 Get-DomainComputer | Select-Object dnshostname,operatingsystem,operatingsystemversion
 Get-DomainUser -SPN | Select-Object samaccountname,serviceprincipalname,memberof
 </code></pre>
-<p>The original PowerSploit repository is archived. Course examples and forks may use legacy aliases such as <code>Get-NetUser</code>, <code>Get-NetGroup</code>, <code>Get-NetComputer</code> or <code>Get-NetDomainTrust</code>. Inspect <code>Get-Command</code>/<code>Get-Help</code> for the exact copy present rather than mixing generations.</p>
+<p>Topology/policy variants:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-DomainPolicyData
+Get-Forest
+Get-DomainTrust
+Get-ForestTrust
+Get-DomainSite
+Get-DomainSubnet
+Get-DomainOU | Select-Object name,distinguishedname,gplink
+Get-DomainGPO | Select-Object displayname,name,gpcfilesyspath,whenchanged
+</code></pre>
+<p>The original PowerSploit repository is archived. Course examples and forks may use legacy aliases such as <code>Get-NetUser</code>, <code>Get-NetGroup</code>, <code>Get-NetComputer</code> or <code>Get-NetDomainTrust</code>. Inspect <code>Get-Command</code>/<code>Get-Help -Full</code> for the exact copy present rather than mixing generations. Pin <code>-Domain</code>, <code>-Server</code> and <code>-Credential</code> only where that loaded function documents them. A missing command or rejected parameter is a tool-version failure, not evidence that the directory object is absent.</p>
 <h2 id="7-shares-sysvol-and-netlogon">7. Shares, SYSVOL and NETLOGON</h2>
 <h3 id="inventory-then-test-the-object">Inventory, then test the object</h3>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">net view \\DC_HOST
@@ -246,7 +663,36 @@ smbclient //DC_IP/SYSVOL -U 'DOMAIN/USER' -c 'recurse ON; ls'
 smbclient //DC_IP/SHARE -U 'DOMAIN/USER'
 </code></pre>
 <p>Inside <code>smbclient</code>, use <code>ls</code>, <code>cd</code>, <code>get FILE</code> and a harmless approved <code>put</code> only when write validation is needed. Share listing, share connection, file read and file write are separate permissions.</p>
+<p>For attributable/parseable host-specific listing, preserve the service hostname and pin its connection address:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">smbclient -L DC_HOST -I DC_IP -g -U 'DOMAIN/USER'
+</code></pre>
 <p>Inspect authorized readable policy/logon/deployment paths for scripts, configurations, backups, connection strings and legacy Group Policy Preferences XML containing <code>cpassword</code>. Selectively retrieve relevant files; do not bulk-copy a share merely because it is readable. A discovered secret returns to the credential-classification procedure.</p>
+<p>DFS is a namespace/referral map, not proof that every target behind it is reachable or readable:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell"># RSAT DFS Management module, when installed.
+Get-DfsnRoot -Path '\\\\DOMAIN\\*'
+Get-DfsnFolder -Path '\\DOMAIN\DFS_ROOT\*'
+Get-DfsnFolderTarget -Path '\\DOMAIN\DFS_ROOT\PATH'
+
+# PowerView fallback where the loaded version provides it.
+Get-DomainDFSShare
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash"># LDAP namespace/link metadata; query exact objects before following a target.
+ldapsearch -x -LLL -ZZ -H ldap://DC_HOST:389 -D 'USER@DOMAIN' -W \
+  -E '!pr=500/noprompt' -b 'BASE_DN' \
+  '(|(objectClass=msDFS-Namespacev2)(objectClass=msDFS-Linkv2))' \
+  name distinguishedName msDFS-LinkPathv2 msDFS-TargetListv2
+</code></pre>
+<p>Review one selected file only after its directory is proven readable:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">smbclient //TARGET_HOST/SHARE -U 'DOMAIN/USER' \
+  -c 'cd SELECTED_PATH; ls; get FILE selected-FILE'
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-ChildItem '\\DC_HOST\SYSVOL' -File -Recurse -ErrorAction SilentlyContinue |
+  Where-Object Extension -in '.ps1','.bat','.cmd','.vbs','.xml','.config','.ini','.txt' |
+  Select-Object FullName,Length,LastWriteTime
+
+Get-Content '\\DC_HOST\NETLOGON\SELECTED_PATH\FILE' -Raw
+</code></pre>
+<p>Store the share, UNC path, file size/time, reading identity and the surrounding lines that make a match meaningful. A share name, filename or keyword hit alone is not a credential or access path.</p>
 <h2 id="8-service-accounts-and-spns">8. Service accounts and SPNs</h2>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-cmd">setspn -Q */*
 setspn -L ACCOUNT
@@ -323,6 +769,35 @@ setspn -L ACCOUNT
 nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' --shares
 </code></pre>
 <p><code>Find-LocalAdminAccess</code> is a broad candidate generator and can be noisy or blocked by firewall/RPC controls. Validate a selected host with the service you may actually use. NetExec's <code>(Pwn3d!)</code> indicates administrative SMB context according to that tool; it does not establish RDP, WinRM, WMI/DCOM or directory rights. RDP, WinRM, SMB/service control and WMI/DCOM each have different ports, services, policies and authorization.</p>
+<p>For one exact host, keep service reachability, group membership, authentication and authorization as separate rows:</p>
+<p>When already running locally on <code>TARGET_HOST</code>, prefer built-ins for its own state:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">hostname
+Get-LocalGroupMember -Group Administrators
+Get-LocalGroupMember -Group 'Remote Desktop Users'
+Get-LocalGroupMember -Group 'Remote Management Users'
+Get-SmbSession | Select-Object ClientComputerName,ClientUserName,Dialect,NumOpens
+Get-Service LanmanServer,WinRM,TermService | Select-Object Name,Status,StartType
+</code></pre>
+<p><code>Get-SmbSession</code> describes this SMB server's current sessions and normally needs local administrative rights. It is volatile evidence, not proof that session credentials are present or accessible.</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Resolve-DnsName TARGET_HOST
+Test-NetConnection TARGET_HOST -Port 445
+Test-NetConnection TARGET_HOST -Port 135
+Test-NetConnection TARGET_HOST -Port 3389
+Test-NetConnection TARGET_HOST -Port 5985
+Test-NetConnection TARGET_HOST -Port 5986
+
+# PowerView host/API reads in the current network logon context.
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName Administrators
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Desktop Users'
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Management Users'
+Get-NetSession -ComputerName TARGET_HOST
+</code></pre>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">nmap -Pn -sT -sV -p 135,139,445,3389,5985,5986 TARGET_IP -oN TARGET_HOST-services.txt
+nxc smb TARGET_HOST -d DOMAIN -u USER -p 'PASSWORD' --shares --no-admin-check
+</code></pre>
+<blockquote>
+<p><strong>Interpretation boundary:</strong> an open listener is only reachability; local-group membership is only an authorization clue and can be filtered by deny rights/UAC; a session is volatile; an SMB login or readable share proves only that operation. Move to the separate <a href="/tools/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#3-validate-authentication-separately-from-execution">lateral-movement AUTH boundary</a> for one selected credential/service test.</p>
+</blockquote>
 <h2 id="11-sessions-are-volatile-hints">11. Sessions are volatile hints</h2>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-powershell">Get-NetSession -ComputerName COMPUTER -Verbose
 Get-NetLoggedon -ComputerName COMPUTER
@@ -363,10 +838,22 @@ Invoke-BloodHound -CollectionMethod All -OutputDirectory .\bh -ZipFileName legac
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">mkdir -p ~/oscp/work/TARGET/evidence/ad-first-pass
 cd ~/oscp/work/TARGET/evidence/ad-first-pass
 bloodhound-ce-python -d DOMAIN -u USER -p 'PASSWORD' -dc DC_HOST -ns DC_IP -c DCOnly --disable-autogc --zip
+ldapdomaindump -u 'DOMAIN_NETBIOS\USER' -p 'PASSWORD' -o ldap-inventory ldaps://DC_HOST:636
+bloodyAD --host DC_HOST --dc-ip DC_IP -d DOMAIN -u USER -p 'PASSWORD' get writable --detail --partition DOMAIN > writable.txt
+nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' --shares --no-admin-check --log shares.log
+</code></pre>
+<p>Use the DC FQDN for LDAPS so certificate hostname validation can succeed. If the LDAPS connection fails, fix the CA chain, SAN/FQDN, listener or route; do not silently fall back to plaintext LDAP.</p>
+<details>
+<summary>Last-resort legacy LDAPDomainDump transport — isolated disposable lab only</summary>
+<p>This retained legacy block contains plaintext <code>ldap://</code> authentication and is not a normal first pass. Use it only in an explicitly authorized isolated disposable lab with a non-reusable credential after protected LDAP and Kerberos/SASL have been proven unavailable. The other commands in the block do not make the LDAP transport safe.</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">mkdir -p ~/oscp/work/TARGET/evidence/ad-first-pass
+cd ~/oscp/work/TARGET/evidence/ad-first-pass
+bloodhound-ce-python -d DOMAIN -u USER -p 'PASSWORD' -dc DC_HOST -ns DC_IP -c DCOnly --disable-autogc --zip
 ldapdomaindump -u 'DOMAIN_NETBIOS\USER' -p 'PASSWORD' -o ldap-inventory ldap://DC_IP
 bloodyAD --host DC_HOST --dc-ip DC_IP -d DOMAIN -u USER -p 'PASSWORD' get writable --detail --partition DOMAIN > writable.txt
 nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' --shares --no-admin-check --log shares.log
 </code></pre>
+</details>
 <blockquote>
 <p><strong>Choose:</strong> the graph covers groups, trusts, object properties, ACLs and containers; ldapdomaindump adds readable inventory; bloodyAD reports domain-partition effective writable attributes/security descriptors/child classes; NetExec checks the selected host's shares. Skip redundant inventory when the graph already answers the question.</p>
 <p><strong>Version gate:</strong> the NetExec line requires help documenting <code>--file-write-check</code> (leave it off) and <code>--no-admin-check</code>. Its default opens existing share roots with access masks, without creating files. The latter skips SCM administration probing. The bloodyAD line requires <code>--partition</code> support. Local tool databases, arguments and output contain private information.</p>
@@ -611,9 +1098,12 @@ date -u
 <li><a href="https://help.offsec.com/hc/en-us/articles/4412170923924-OSCP-Exam-FAQ">OffSec OSCP Exam FAQ</a></li>
 <li><a href="https://bloodhound.specterops.io/collect-data/ce-collection/sharphound">SpecterOps SharpHound CE</a> and <a href="https://bloodhound.specterops.io/collect-data/ce-collection/sharphound-flags">collection flags</a></li>
 <li><a href="https://learn.microsoft.com/windows/win32/adsi/rootdse">Microsoft RootDSE</a> and <a href="https://learn.microsoft.com/dotnet/api/system.directoryservices.directorysearcher">DirectorySearcher</a></li>
+<li>Microsoft ActiveDirectory cmdlets: <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-aduser">Get-ADUser</a>, <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-adgroupmember">Get-ADGroupMember</a>, <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-adtrust">Get-ADTrust</a>, <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-adreplicationsite">Get-ADReplicationSite</a>, <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-adreplicationsubnet">Get-ADReplicationSubnet</a>, <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-addefaultdomainpasswordpolicy">default domain policy</a> and <a href="https://learn.microsoft.com/powershell/module/activedirectory/get-adfinegrainedpasswordpolicy">fine-grained policy</a></li>
+<li><a href="https://learn.microsoft.com/powershell/module/dfsn/">Microsoft DFSN PowerShell</a> and <a href="https://www.samba.org/samba/docs/current/man-html/smbclient.1.html">Samba <code>smbclient</code> manual</a></li>
+<li><a href="https://learn.microsoft.com/powershell/module/smbshare/get-smbsession">Microsoft Get-SmbSession</a> and <a href="https://learn.microsoft.com/powershell/module/microsoft.powershell.localaccounts/get-localgroupmember">Get-LocalGroupMember</a></li>
 <li><a href="https://learn.microsoft.com/sysinternals/downloads/psloggedon">Microsoft PsLoggedOn</a></li>
 <li><a href="https://www.netexec.wiki/smb-protocol/enumeration/enumerate-shares-and-access">NetExec share enumeration</a> and <a href="https://www.netexec.wiki/ldap-protocol/query-ldap">LDAP query</a></li>
-<li><a href="https://www.openldap.org/doc/admin24/guide.pdf">OpenLDAP Administrator's Guide</a></li>
+<li><a href="https://github.com/openldap/openldap/blob/master/doc/man/man1/ldapsearch.1">OpenLDAP <code>ldapsearch</code></a>, <a href="https://github.com/openldap/openldap/blob/master/doc/man/man1/ldapwhoami.1"><code>ldapwhoami</code></a>, and <a href="https://www.openldap.org/doc/admin24/guide.pdf">Administrator's Guide</a></li>
 <li><a href="https://github.com/PowerShellMafia/PowerSploit/tree/master/Recon">PowerSploit PowerView (archived)</a></li>
 <li><a href="https://lizajose.github.io/getSH/ad">getSH Active Directory route</a>, source snapshot <a href="https://github.com/lizajose/getSH/commit/e1f62dd351bd061b59e2573beea741f6c5bb4f98"><code>e1f62dd</code></a></li>
 <li><a href="https://github.com/LeonardoE95/OSCP/tree/main/modules/active-directory">Hexdump Active Directory module</a> and <a href="https://github.com/LeonardoE95/OSCP/blob/main/cheatsheet.org">consolidated cheatsheet</a>. The live AD module was still a <code>TODO</code> when checked; its minimal legacy collection cues were independently updated against current SharpHound documentation.</li>

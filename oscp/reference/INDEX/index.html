@@ -493,14 +493,21 @@
 <ul>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#domain-joined-windows-source">Domain-joined Windows source</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#kalioff-domain-source">Kali/off-domain source</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#establish-the-exact-account-state-and-token-context">Establish the exact account state and token context</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#enumerate-kerberos-account-candidates-without-requesting-tickets">Enumerate Kerberos account candidates without requesting tickets</a></li>
 </ul>
 </li>
-<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#3-native-windows-baseline">3. Find domain identities and relationships with built-in utilities</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#3-native-windows-baseline">3. Find domain identities and relationships with built-in utilities</a>
+<ul>
+<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#query-completeness-gate">Query-completeness gate</a></li>
+</ul>
+</li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#4-built-in-adsidirectorysearcher-fallback">4. Query domain objects when the RSAT module is unavailable</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#5-authenticated-ldap-from-kali">5. Find useful directory objects using your domain credentials</a>
 <ul>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#discover-the-naming-context">Discover the naming context</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#users-groups-and-computers">Identify domain principals and their memberships</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#domain-forest-dc-trust-site-subnet-and-policy-topology">Domain, forest, DC, trust, site, subnet and policy topology</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#ldap-failure-router">LDAP failure router</a></li>
 </ul>
 </li>
@@ -572,6 +579,7 @@
 <li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#3-as-rep-roasting">3. Check for accounts whose AS-REP responses support offline password recovery</a>
 <ul>
 <li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#why-as-rep-roasting-works">Why AS-REP roasting works</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#candidate-gate--enumeration-only">Candidate gate — enumeration only</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#one-known-user-no-password">Request an AS-REP for a known user without preauthentication</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#supplied-user-list-no-password">Check supplied account names for AS-REP recovery conditions</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/03-kerberos-and-identity-transitions/#authenticated-directory-backed-discovery">Find AS-REP candidates through authenticated directory queries</a></li>
@@ -615,7 +623,11 @@
 <li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#resource-based-constrained-delegation">Validate and use a resource-based delegation relationship</a></li>
 </ul>
 </li>
-<li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#conditional-ad-cs-enumeration">Check whether certificate enrollment can enable another identity</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#conditional-ad-cs-enumeration">Check whether certificate enrollment can enable another identity</a>
+<ul>
+<li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#read-only-windows-adsi-publication-map">Read-only Windows ADSI publication map</a></li>
+</ul>
+</li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#conditional-certificate-request-and-authentication">Request and use a certificate through a validated enrollment path</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#conditional-esc4template-write-boundary">Check whether template-write rights enable a usable certificate path</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/04-object-control-adcs-and-domain-compromise/#dcsync-replication-rights">Retrieve domain credential material through verified replication rights</a></li>
@@ -633,7 +645,12 @@
 <ul>
 <li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#1-choose-by-credential-and-service">1. Choose by credential and service</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#2-preflight-from-the-actual-source">2. Verify the remote service is reachable from your actual source</a></li>
-<li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#3-validate-authentication-separately-from-execution">3. Validate authentication separately from execution</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#3-validate-authentication-separately-from-execution">3. Validate authentication separately from execution</a>
+<ul>
+<li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#auth-boundary--one-credential-one-service-one-host">AUTH boundary — one credential, one service, one host</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#conditional-mssql-metadata-under-the-current-windows-token">Conditional: MSSQL metadata under the current Windows token</a></li>
+</ul>
+</li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#4-smb-and-service-control-execution">4. Execute on a reachable host through verified SMB and service rights</a>
 <ul>
 <li><a href="/oscp/reference/06-ad-lateral-movement/05-lateral-movement/#impacket-psexec">Execute through a reachable service-control interface with administrative rights</a></li>
@@ -679,6 +696,14 @@
 <li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#wsus-identify-the-update-authority-from-the-current-client">WSUS: identify the update authority from the current client</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#configuration-manager--sccm-recognize-the-client-before-choosing-a-server-side-path">Configuration Manager / SCCM: recognize the client before choosing a server-side path</a></li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#trusts-inspect-the-boundary-before-treating-another-domain-as-reachable-privilege">Trusts: inspect the boundary before treating another domain as reachable privilege</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#windows-foothold-smb-ldap-ntlm-and-time-posture-ad-20">Windows foothold: SMB, LDAP, NTLM and time posture (AD-20)</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#windows-foothold-selected-trust-crossref-and-sidhistory-ad-21">Windows foothold: selected trust, crossRef and SIDHistory (AD-21)</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#windows-foothold-selected-printer-web-and-service-metadata-ad-22">Windows foothold: selected printer, web and service metadata (AD-22)</a></li>
+<li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#dmsa-check-feature-support-migration-state-and-exact-object-control">dMSA: check feature support, migration state and exact object control</a>
+<ul>
+<li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#windows-powershell-51-no-rsat-manual-procedure">Windows PowerShell 5.1 no-RSAT manual procedure</a></li>
+</ul>
+</li>
 <li><a href="/oscp/reference/06-ad-lateral-movement/06-conditional-infrastructure-and-trusts/#sources">Sources</a></li>
 </ul>
 <a id="s-9-0-41"></a><h2 id="tunneling-and-port-forwarding">9.0.41 Tunneling and Port Forwarding</h2>
@@ -723,7 +748,11 @@
 <li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#104-callback-or-file-server-listener-on-the-agent">10.4 Callback or file-server listener on the agent</a></li>
 </ul>
 </li>
-<li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#11-dns-and-kerberos-across-pivots">11. Preserve name resolution and Kerberos prerequisites through the pivot</a></li>
+<li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#11-dns-and-kerberos-across-pivots">11. Preserve name resolution and Kerberos prerequisites through the pivot</a>
+<ul>
+<li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#111-ad-enumeration-handoff-direct-windows-only-or-pivoted">11.1 AD enumeration handoff: direct, Windows-only, or pivoted</a></li>
+</ul>
+</li>
 <li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#12-callback-and-delivery-routing">12. Verify payload delivery and callback paths separately</a></li>
 <li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#13-multi-hop-routes">13. Compose multiple pivots and verify every connection leg</a></li>
 <li><a href="/oscp/reference/07-pivoting-tunneling/01-tunneling-and-port-forwarding/#14-dns-tunneling-with-dnscat2">14. Reach a controlled endpoint through a permitted DNS tunnel</a></li>

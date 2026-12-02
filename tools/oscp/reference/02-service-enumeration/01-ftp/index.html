@@ -62,6 +62,16 @@ quit
 <p>Enter <code>USER</code> and the password when prompted. Enumerate from the authenticated root again; it may expose a different namespace than anonymous access.</p>
 </details>
 <details>
+<summary><strong>Variant — known-user password list</strong></summary>
+<p>Use only for a scoped account with understood lockout/attempt constraints; first test any already recovered credential normally. With <a href="https://github.com/vanhauser-thc/thc-hydra">Hydra</a>:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">hydra -l USER -P /PATH/passwords.txt -t 1 -f -o ftp-found.txt TARGET ftp
+</code></pre>
+<p>For a nonstandard FTP port:</p>
+<pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">hydra -l USER -P /PATH/passwords.txt -t 1 -f -s PORT -o ftp-found.txt TARGET ftp
+</code></pre>
+<p>One task limits concurrency, not lockout risk. Stop on lockout or repeated transport errors. Confirm an accepted pair with the authenticated FTP client above, then enumerate permissions again. FTP, FTPS and SSH/SFTP require the correct protocol context. <a href="https://armaanleg3nd.github.io/oscp/nstsec/brute-forcing/#ftp">Working-note FTP entry</a>.</p>
+</details>
+<details>
 <summary><strong>Variant — curl listing, download and bounded write test</strong></summary>
 <pre><button type="button" data-reference-copy aria-label="Copy command">Copy</button><code class="language-bash">curl --list-only ftp://TARGET/
 curl -o FILE ftp://TARGET/path/FILE
