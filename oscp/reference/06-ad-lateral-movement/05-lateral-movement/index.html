@@ -156,7 +156,13 @@ w32tm /query /status
 -> CREDENTIAL TYPE -> LOCAL/DOMAIN IDENTITY -> EXPECTED RIGHT
 -> CHOSEN METHOD -> EXPECTED EFFECT
 </code></pre>
-<p>Read host clues without turning them into access claims. Use the single selected-host remote local-group check in the <a href="/oscp/playbook/active-directory/host-access-and-sessions/#2-inspect-one-host-authorization-candidate">AD playbook host-access §2</a>; use <a href="/oscp/reference/06-ad-lateral-movement/01-domain-mapping/#11-sessions-are-volatile-hints">domain mapping §11</a> for remote session enumeration. These queries can be limited by permissions, firewall or API coverage and do not themselves prove service authorization or create a remote session.</p>
+<p>Read host clues without turning them into access claims:</p>
+<pre><code class="language-powershell"># Current Windows network-logon context; failures can be permissions/firewall/API limits.
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName Administrators
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Desktop Users'
+Get-NetLocalGroupMember -ComputerName TARGET_HOST -GroupName 'Remote Management Users'
+Get-NetSession -ComputerName TARGET_HOST
+</code></pre>
 <pre><code class="language-bash"># Exact destination only. XML preserves host/port state for later attribution.
 nmap -Pn -sT -sV -p 135,139,445,3389,5985,5986 TARGET_IP \
   -oA TARGET_HOST-movement-preflight
