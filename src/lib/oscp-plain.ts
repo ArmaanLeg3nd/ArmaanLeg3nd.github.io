@@ -14,6 +14,7 @@ export type PlainPage=typeof plainPages[number];
 export interface Heading {depth:number;slug:string;text:string;number?:string}
 interface IndexNode {key:string;title:string;url?:string;children:IndexNode[];depth?:number}
 const byPath=new Map(plainPages.map(page=>[page.path,page]));
+const playbookByPath=new Map<string,{path:string;slug:string}>((snapshot.playbookPages as {path:string;slug:string}[]).map(page=>[page.path,page]));
 const processor=createMarkdownProcessor({syntaxHighlight:false,smartypants:false,rehypePlugins:[glossaryLinks]});
 const plainProcessor=createMarkdownProcessor({syntaxHighlight:false,smartypants:false});
 const cache=new Map<string,Promise<{html:string;headings:Heading[]}>>();
@@ -27,6 +28,8 @@ export function localTarget(target:string,sourcePath:string) {
  const resolved=new URL(relative,publicRoot?'https://reference.invalid/':'https://reference.invalid/'+sourcePath);
  const path=decodeURIComponent(resolved.pathname.slice(1));const page=byPath.get(path);
  if(page)return plainURL(page)+resolved.search+resolved.hash;
+ const playbook=playbookByPath.get(path);
+ if(playbook)return '/oscp/playbook/'+(playbook.slug?playbook.slug+'/':'')+resolved.search+resolved.hash;
  if(snapshot.assets.includes(path))return '/oscp/'+path+resolved.hash;
  return publicRoots[0]+path+resolved.hash;
 }

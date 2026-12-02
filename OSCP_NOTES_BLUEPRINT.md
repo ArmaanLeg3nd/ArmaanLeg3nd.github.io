@@ -8,13 +8,15 @@ The owner's priority is a clean, direct-use reference: find the current task, re
 
 Reviewed against the live site and local source on 2026-11-10, deployed revision `3f96c82ac75485079ed6eb16fe821bba0f992c0f`. All 44 document routes below returned successfully and matched the local built HTML byte for byte: one generated overview, 42 authored topic/index pages and one generated tools index. The snapshot also contains 20 assets and 37 extra-tool entries. These are a dated baseline, not permanent quotas or completeness claims.
 
-The default `/oscp/` entry leads to `/oscp/nstsec/`. The older, larger collection is secondary at `/oscp/library/`; its detailed URLs still work. Do not copy the extended library wholesale into these concise notes. Its numbering, paired-command renderer and reviewed disclosure system are separate implementations, not features automatically present in this collection.
+The default `/oscp/` entry leads to `/oscp/nstsec/`. The older `/oscp/library/` routes are historical compatibility routes; do not expand, copy or treat that collection as an active note destination.
+
+The manual exploitation playbook is the other active note collection at `/oscp/playbook/`, outside the eight NSTSec tracks. Its public Markdown source lives under `OSCP-Exploitation-Reference/playbook/` as one index and one complete page for each of Windows privilege escalation, Linux privilege escalation, Active Directory and web applications. Each technique gives only essential prerequisites, direct commands, decisive output and the next action. `scripts/sync-oscp-plain.mjs` pins committed source bytes into `src/content/oscp-plain.snapshot.json`; `src/pages/oscp/playbook/[...slug].astro` renders the local searchable layout. Keep target data and private review evidence out of the public source.
 
 ## 2. Navigation and page hierarchy
 
-Owner-requested standalone supplement: `/oscp/manual-exploitation/`, authored in `src/pages/oscp/manual-exploitation.astro`, is linked from Misc and lives outside the eight core tracks. It provides compact finding-to-method checks and manually selected execution blocks, with links back to the full owning procedures. Keep this deliberately selected quick-use collection separate from core NSTSec editing; it does not replace the owning procedures, tool setup aggregation, or concept/practice distinction. Review shared command changes against the corresponding owner to avoid drift. Its search is local to this page; it does not join the core notes search index.
+The former `/oscp/manual-exploitation/` supplement is retired. Its useful methods belong in the standalone playbook; retain the old URL only as a compatibility redirect.
 
-The standalone `/oscp/nstsec/ad-enumeration-manual/` page, authored in `src/pages/oscp/nstsec/ad-enumeration-manual.astro` and linked from Misc, is an owner-requested manual AD enumeration playbook. It is separate from the Active Directory track and the general finding-to-method page because it presents a complete read-only identity, directory, host and rights workflow. The detailed AD track and reference procedures remain canonical for deeper variants; keep their coverage aligned and avoid copying target-specific evidence into this public page.
+The `/oscp/nstsec/ad-enumeration-manual/` page, authored in `src/pages/oscp/nstsec/ad-enumeration-manual.astro` and linked from Misc, is a manual AD enumeration page within the NSTSec collection. Keep its read-only identity, directory, host and rights workflow aligned with the AD track and the standalone playbook where their tasks overlap. Do not copy target-specific evidence into the public page.
 
 There are eight tracks in the existing order. A track can have a useful landing procedure plus focused service/technique pages; this is not literally one file per track. Keep a complete procedure together. The overview lists tracks, not every subsection or tool. Extra tools to obtain, Public exploit finder and Misc are utility links outside the eight tracks. Misc at `/oscp/nstsec/misc/` links supplied standalone HTML study guides in `public/oscp/nstsec/misc/`; those guides retain their independent presentation. The owner-requested linWinPwn quick-use supplement is authored at `public/oscp/nstsec/misc/linwinpwn-quick-use.html` and linked from Misc. It now presents four direct noninteractive collectors in place of the wrapper menu workflow; its legacy URL remains stable. Canonical AD/SMB procedures own the commands, setup and version boundaries, and this deliberately selected quick-use extract stays synchronized with them. It is outside the core search index.
 
@@ -72,7 +74,7 @@ The manual-enumeration subdirectory is physically nested but its three entries c
 
 ### Presentation contract
 
-- Fixed header: brand, centered notes search, secondary Extended library link.
+- Fixed header: brand, centered notes search, Playbook link.
 - Desktop left: Overview, Extra tools to obtain, Public exploit finder, Misc, eight tracks. Only the current track's child branch starts expanded; branches use native disclosures.
 - Center: breadcrumb, page title and the actual procedure. Avoid dashboards, repeated chooser panels and maintenance commentary in this area.
 - Right on wide screens: the current page's H2/H3 contents, with H3 indentation. It disappears at widths of 1150px or less.
@@ -167,7 +169,7 @@ Keep mandatory sequential checks, prerequisites and decisive interpretation visi
 | A useful missing check | Insert it at the point where its result changes the next action. Avoid appending an unrelated catch-all section. |
 | Setup or download link | Keep it beside the tool's use. An actual source hyperlink makes it eligible for the generated extras aggregation if it is classified as an extra dependency. |
 | Material already explained elsewhere | Link the canonical section; retain only a short local cue necessary to make the current step usable. |
-| Long background, exhaustive variants or teaching examples | Keep them in the extended resources and link only where they help the current decision. |
+| Long background, exhaustive variants or teaching examples | Omit from the direct-use page; teach separately when needed. |
 | New page, navigation layer or track | First show why an existing owner cannot hold the coherent procedure without harming lookup. Do not create a page just to announce or compare additions. |
 | Retirement or rename | Consolidate useful unique content first, fix receiving links, and preserve a redirect or anchor where practical. |
 
@@ -205,7 +207,7 @@ The tool directory retains qualifying source links grouped by track below its or
 
 ## 6. Required workflow for future changes
 
-1. Read this blueprint and the owning source page; inspect adjacent sections and any existing canonical procedure before editing.
+1. Read this blueprint and the owning source page; inspect adjacent sections in the active NSTSec collection before editing.
 2. Identify the reader's task, existing owner, overlap and unique addition. Prefer a small in-place revision or consolidation. For broader consolidation, compare the parent/source capabilities: preserve useful focused modes and verify labelled links reach the precise owning section. A command existing somewhere else does not make it discoverable; retain parent anchors where the corresponding task remains. Keep the comparison/evidence private.
 3. Source-check changed commands/policy as applicable. Keep private research and execution evidence outside the published content.
 4. Edit the reviewed Markdown. Update `SUMMARY.md` only for intentional membership/order changes. Add tool source links at the usage location; update classification only if needed.
