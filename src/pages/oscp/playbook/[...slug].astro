@@ -70,5 +70,27 @@ for (const heading of rendered.headings) {
   <aside aria-label="On this page"><strong>On this page</strong>{tocGroups.map(group => <details class="toc-group"><summary>{group.heading.text}</summary><a href={'#' + group.heading.slug}>Overview<span class="sr-only">: {group.heading.text}</span></a>{group.children.map(child => <a class="toc-child" href={'#' + child.slug}>{child.text}</a>)}</details>)}</aside>
   <script is:inline id="notes-search-data" type="application/json" set:html={serializeSearchIndex(searchIndex)}></script>
   <script>import '../../../scripts/nstsec-search.ts';</script>
+  <script is:inline>
+    for (const block of document.querySelectorAll('article pre')) {
+      const code = block.querySelector('code');
+      if (!code) continue;
+      const button = document.createElement('button');
+      button.className = 'copy-command';
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.setAttribute('aria-label', 'Copy command block');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          button.textContent = 'Copied';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+        } catch {
+          button.textContent = 'Select text';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+        }
+      });
+      block.append(button);
+    }
+  </script>
 </body>
 </html>
