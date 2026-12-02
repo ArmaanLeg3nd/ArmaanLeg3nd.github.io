@@ -4,31 +4,24 @@
 <p><strong>Entry:</strong> authorized Windows shell. <strong>Exit:</strong> verified Administrator/high-integrity or SYSTEM process. <strong>Proof chain:</strong> current <a href="/oscp/notes/ad-investigation/glossary/#term-token" title="A process/logon security context. Group attributes, privileges, integrity and network credentials affect different operations." class="glossary-term">token</a> → controlled input → effective right → privileged consumer → run-as identity → trigger → verified effect.</p>
 </blockquote>
 <blockquote>
-<p><strong>First pass:</strong> check whoami /all and architecture, then run the reviewed winPEAS baseline in the <a href="#11-automated-candidate-generation">collector section</a>. Read out.txt and follow the exact service/task, token or credential finding; use native checks if the collector is unavailable.</p>
+<p><strong>First pass:</strong> establish current identity/token, shell versus OS bitness, host/build, and local routes in the <a href="/oscp/playbook/windows/identity-and-privileges/">Windows identity and privileges playbook</a>. This procedure owns the deeper Windows inventory and validation below; its unique inventory commands remain here. Treat automated output as candidates and check the current exam rules and tool feature before use.</p>
 </blockquote>
 <a id="s-9-5-2-1"></a><h2 id="1-establish-token-and-host-state">9.5.2.1 Establish token and host state</h2>
-<pre><code class="language-cmd">hostname
-whoami /all
-systeminfo
-ipconfig /all
-route print
-netstat -ano
+<p>The focused identity/token, architecture, build, and route checks live in the <a href="/oscp/playbook/windows/identity-and-privileges/">Windows first-pass playbook</a>. Continue here for supplementary process, service, session, local-account, and driver inventory; these checks do not replace effective-token evidence.</p>
+<pre><code class="language-cmd">netstat -ano
 tasklist /svc
 query user
 net user
 net localgroup Administrators
-driverquery /v
 </code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-powershell">Get-ComputerInfo | Select-Object WindowsProductName,WindowsVersion,OsBuildNumber,OsArchitecture
-Get-HotFix | Sort-Object InstalledOn -Descending
+<div class="command-pair"><div class="command-action"><pre><code class="language-powershell">Get-HotFix | Sort-Object InstalledOn -Descending
 Get-CimInstance Win32_Process | Select-Object ProcessId,Name,ExecutablePath,CommandLine
-Get-CimInstance Win32_Service | Select-Object Name,StartName,State,StartMode,PathName
-Get-CimInstance Win32_SystemDriver | Select-Object Name,State,StartMode,PathName
 Get-LocalUser
 Get-LocalGroupMember Administrators
 </code></pre></div><div class="command-reading"><blockquote>
-<p><strong>Interpret:</strong> record user <a href="/oscp/notes/ad-investigation/glossary/#term-sid" title="A security identifier names a principal. Resolve the account/domain and controlled group membership before treating an ACE as usable." class="glossary-term">SID</a>, integrity label, enabled/deny-only groups and present/enabled privileges. Administrator membership with Medium integrity is a filtered token, not a high-integrity process. <code>Get-HotFix</code> does not list every update; use build/KB output only to form a version hypothesis.</p>
+<p><strong>Interpret:</strong> process/task/session/account rows are inventory leads. Recheck the effective token in the actual process using the <a href="/oscp/playbook/windows/identity-and-privileges/">first-pass playbook</a>. <code>Get-HotFix</code> does not list every update; use observed KB/build information only to form a version hypothesis. The read-only service configuration and object-right inventory is owned by <a href="/oscp/playbook/windows/services-and-tasks/#1-service-configuration-and-service-object-rights">Windows services and tasks §1</a>; driver and installed-application discovery is maintained in the <a href="/oscp/playbook/windows/software-and-kernel/">software-and-kernel playbook</a>.</p>
 </blockquote></div></div>
+<p>The focused driver and installed-software inventory belongs to the <a href="/oscp/playbook/windows/software-and-kernel/">Windows software and kernel playbook</a>; continue there for exact candidate version and vendor-prerequisite checks.</p>
 <details>
 <summary id="variant-9-5-2-1-1">9.5.2.1.1 WMIC compatibility fallbacks</summary>
 <div class="command-pair"><div class="command-action"><pre><code class="language-cmd">wmic qfe get HotFixID,InstalledOn
@@ -50,14 +43,8 @@ accesschk.exe -accepteula -nobanner -v -w -c "USER" SERVICE
 </blockquote>
 <a id="s-9-5-2-3"></a><h2 id="3-hunt-credentials-and-configuration">9.5.2.3 Hunt credentials and configuration</h2>
 <a id="s-9-5-2-3-1"></a><h3 id="stored-credentials-and-powershell-trails">9.5.2.3.1 Find usable credentials in accessible Windows artifacts <span class="method-label">Stored credentials and PowerShell trails</span></h3>
-<pre><code class="language-cmd">cmdkey /list
-vaultcmd /list
-vaultcmd /listcreds:"Windows Credentials" /all
-</code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-powershell">$history = (Get-PSReadLineOption).HistorySavePath
-$history
-Get-Content -LiteralPath $history -ErrorAction SilentlyContinue
-Get-ItemProperty 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\Transcription' -ErrorAction SilentlyContinue
+<p>The read-only current-user credential-store and history checks belong to <a href="/oscp/playbook/windows/files-and-credentials/#1-check-current-user-credential-stores-and-history">files and credentials §1</a>. Keep any actual values private; this procedure retains deeper interpretation and recovery context.</p>
+<div class="command-pair"><div class="command-action"><pre><code class="language-powershell">Get-ItemProperty 'HKLM:\Software\Policies\Microsoft\Windows\PowerShell\Transcription' -ErrorAction SilentlyContinue
 Get-ItemProperty 'HKCU:\Software\Policies\Microsoft\Windows\PowerShell\Transcription' -ErrorAction SilentlyContinue
 Get-WinEvent -LogName 'Microsoft-Windows-PowerShell/Operational' -ErrorAction SilentlyContinue |
   Where-Object Id -in 4103,4104 | Select-Object -First 50 TimeCreated,Id,Message
@@ -66,18 +53,7 @@ Get-WinEvent -LogName 'Microsoft-Windows-PowerShell/Operational' -ErrorAction Si
 </blockquote></div></div>
 <details>
 <summary id="variant-9-5-2-3-1-1">9.5.2.3.1.1 Targeted application/file/registry search</summary>
-<pre><code class="language-cmd">reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultUserName
-reg query "HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion\Winlogon" /v DefaultPassword
-reg query "HKCU\Software\SimonTatham\PuTTY\Sessions" /s
-dir /s /b C:\Windows\Panther\*unattend*.xml C:\Windows\System32\Sysprep\*.xml 2>nul
-dir /s /b C:\Users\*.kdbx C:\Users\*.rdp C:\Users\id_rsa C:\Users\*.ppk 2>nul
-</code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-powershell">Get-ChildItem C:\inetpub,C:\ProgramData,C:\Users -Recurse -File -ErrorAction SilentlyContinue |
-  Where-Object { $_.Extension -in '.config','.xml','.ini','.txt','.ps1','.bat','.cmd','.yml','.yaml','.json' } |
-  Select-String -Pattern 'password|passwd|secret|token|connectionString|user id=' -CaseSensitive:$false
-</code></pre></div><div class="command-reading"><blockquote>
-<p>Search from observed applications first. Classify every value by identity, format, scope and compatible service, then use the credential procedure.</p>
-</blockquote></div></div>
+<p>The read-only file/config discovery baseline belongs to <a href="/oscp/playbook/windows/files-and-credentials/#2-find-relevant-configuration-and-deployment-files">files and credentials §2</a>. Search from an observed application, keep sensitive output private, and classify any lead by identity, format, scope and compatible service before using the credential procedure.</p>
 </details>
 <details>
 <summary id="variant-9-5-2-3-1-2">9.5.2.3.1.2 Saved credential consumer</summary>
@@ -100,17 +76,10 @@ laZagne.exe all -oN
 </details><details data-method-fold><summary><h2 id="4-service-control-and-executed-objects">9.5.2.4 Check whether you control a privileged service or its executable <span class="method-label">Service control and executed objects</span></h2><span class="method-choice-cue">Verify the selected service identity, effective control and required trigger; reachability alone is insufficient.</span></summary>
 <a id="s-9-5-2-4"></a>
 <a id="s-9-5-2-4-1"></a><h3 id="inventory-and-inspect">9.5.2.4.1 Inventory and inspect</h3>
-<pre><code class="language-powershell">Get-CimInstance Win32_Service | Select-Object Name,StartName,State,StartMode,PathName
-</code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">sc.exe qc SERVICE
-sc.exe sdshow SERVICE
-icacls "C:\Path\To\service.exe"
-icacls "C:\Path\To"
-accesschk.exe -accepteula -nobanner -v -w -c "USER" SERVICE
-accesschk.exe -accepteula -nobanner -v -w "USER" "C:\Path\To\service.exe"
-</code></pre></div><div class="command-reading"><blockquote>
+<p>Use the <a href="/oscp/playbook/windows/services-and-tasks/#1-service-configuration-and-service-object-rights">services and tasks first-pass checks</a> to inspect service configuration, service-object rights, the executable, and its parent ACLs. Continue below for the distinct modification/replacement procedure.</p>
+<blockquote>
 <p><strong><span class="reference-cue cue-condition">Need:</span></strong> control of service config, exact binary/script, searched prefix, DLL/config/plugin, or relevant <a href="/oscp/notes/ad-investigation/glossary/#term-dacl" title="The discretionary ACL describing access rules on an object. Evaluate the relevant complete rules and trustee context." class="glossary-term">DACL</a>; higher <code>SERVICE_START_NAME</code>; and a start/restart/boot trigger. In PowerShell use <code>sc.exe</code>, because bare <code>sc</code> can resolve to <code>Set-Content</code>.</p>
-</blockquote></div></div>
+</blockquote>
 <a id="s-9-5-2-4-2"></a><h3 id="modifiable-service-configuration">9.5.2.4.2 Modifiable service configuration</h3>
 <p>Preserve <code>BINARY_PATH_NAME</code>, account and start mode first:</p>
 <pre><code class="language-cmd">sc.exe qc SERVICE
@@ -137,79 +106,39 @@ sc.exe start SERVICE
 </blockquote></div></div>
 </details></details><details data-method-fold><summary><h2 id="5-unquoted-service-paths">9.5.2.5 Check whether an unquoted service path reaches a location you can write <span class="method-label">Unquoted service paths</span></h2><span class="method-choice-cue">Verify the selected service identity, effective control and required trigger; reachability alone is insufficient.</span></summary>
 <a id="s-9-5-2-5"></a>
-<pre><code class="language-powershell">Get-CimInstance Win32_Service |
-  Where-Object { $_.PathName -match '\s' -and $_.PathName -notmatch '^\s*"' } |
-  Select-Object Name,StartName,State,StartMode,PathName
-</code></pre>
-<p>For <code>C:\Program Files\Vendor App\service.exe -d</code>, check every attempted prefix:</p>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">icacls C:\
-icacls "C:\Program Files"
-icacls "C:\Program Files\Vendor App"
-sc.exe qc SERVICE
-</code></pre></div><div class="command-reading"><blockquote>
-<p><strong>Confirmed only if:</strong> path contains spaces and is unquoted; an earlier attempted executable such as <code>C:\Program.exe</code> or <code>C:\Program Files\Vendor.exe</code> is absent and creatable; service runs higher; trigger exists. A listed unquoted path alone is a false positive.</p>
-</blockquote></div></div></details><details data-method-fold><summary><h2 id="6-dllconfighelper-search-hijacking">9.5.2.6 Check whether privileged software loads a file you control <span class="method-label">DLL/config/helper search hijacking</span></h2></summary>
+<p>An unquoted image path is only a candidate when the exact Windows path resolution reaches an earlier controllable executable. Confirm the live token's create/replace rights on the candidate path, the service's higher run-as identity, and an existing trigger before continuing with the distinct service-control procedure in <a href="#4-service-control-and-executed-objects">§4</a>. An unquoted path or scanner label alone is not a finding.</p></details><details data-method-fold><summary><h2 id="6-dllconfighelper-search-hijacking">9.5.2.6 Check whether privileged software loads a file you control <span class="method-label">DLL/config/helper search hijacking</span></h2></summary>
 <a id="s-9-5-2-6"></a>
-<p>Confirm:</p>
-<ol>
-<li>exact DLL/helper/config name and architecture;</li>
-<li>privileged process actually requests it;</li>
-<li>selected attacker-writable location precedes the legitimate resolution;</li>
-<li>payload preserves required exports/behavior where necessary;</li>
-<li>reliable trigger exists.</li>
-</ol>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">icacls "C:\Path\To\Application"
-sc.exe qc SERVICE
-reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager\KnownDLLs"
-reg query "HKLM\SYSTEM\CurrentControlSet\Control\Session Manager" /v SafeDllSearchMode
-</code></pre></div><div class="command-reading"><blockquote>
+<p>Use the <a href="/oscp/playbook/windows/services-and-tasks/#4-dll-helper-and-configuration-search-paths">DLL/helper first-pass check</a> for the exact service, requested module, search location, and effective directory rights.</p>
+<blockquote>
 <p>Modern DLL resolution can apply redirection, API sets, side-by-side manifests, loaded modules, KnownDLLs, package dependencies and application-specific search flags before ordinary directories. Safe DLL search mode is enabled by default. In a suitable lab, Procmon filters for the process, <code>CreateFile</code>, <code>.dll</code>, and <code>NAME NOT FOUND</code> provide decisive runtime evidence; low-privilege remote use may be unavailable.</p>
-</blockquote></div></div></details><details data-method-fold><summary><h2 id="7-scheduled-tasks-and-autostarts">9.5.2.7 Find privileged tasks or startup consumers you can influence <span class="method-label">Scheduled tasks and autostarts</span></h2><span class="method-choice-cue">Check the privileged consumer, controlled input and actual schedule or trigger.</span></summary>
+</blockquote></details><details data-method-fold><summary><h2 id="7-scheduled-tasks-and-autostarts">9.5.2.7 Find privileged tasks or startup consumers you can influence <span class="method-label">Scheduled tasks and autostarts</span></h2><span class="method-choice-cue">Check the privileged consumer, controlled input and actual schedule or trigger.</span></summary>
 <a id="s-9-5-2-7"></a>
 <a id="s-9-5-2-7-1"></a><h3 id="scheduled-tasks">9.5.2.7.1 Find privileged tasks or startup consumers you can influence <span class="method-label">Scheduled tasks</span></h3>
-<pre><code class="language-cmd">schtasks /query /fo LIST /v
-schtasks /query /tn "\FOLDER\TASK" /xml
-</code></pre>
-<pre><code class="language-powershell">Get-ScheduledTask | ForEach-Object {
-  $t = $_
-  [pscustomobject]@{
-    TaskPath=$t.TaskPath; TaskName=$t.TaskName
-    UserId=$t.Principal.UserId; RunLevel=$t.Principal.RunLevel
-    Actions=($t.Actions | ForEach-Object { "$($_.Execute) $($_.Arguments) [wd=$($_.WorkingDirectory)]" }) -join '; '
-  }
-}
-</code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">icacls "C:\Path\To\task-script.ps1"
-icacls "C:\Path\To"
-schtasks /run /tn "\FOLDER\TASK"
+<p>The scheduled-task first pass must establish the exact principal, effective task token, consumed-object ACLs, and trigger before using the execution procedure below. A task's <code>RunLevel</code> does not by itself identify a SYSTEM or Administrator token.</p>
+<p>After the privileged consumer, effective right, and authorized trigger are independently established, this is the canonical explicit task trigger:</p>
+<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">schtasks /run /tn "\FOLDER\TASK"
 </code></pre></div><div class="command-reading"><blockquote>
 <p>Prove action, arguments, working directory, principal, actual trigger and effective ACL. <code>RunLevel Highest</code> means the configured principal's highest available token, not SYSTEM. <code>/run</code> success means the request was accepted; verify process/effect and last-run result.</p>
 </blockquote></div></div>
 <details>
 <summary id="variant-9-5-2-7-1-1">9.5.2.7.1.1 Run keys and startup consumers</summary>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Run
-reg query HKCU\Software\Microsoft\Windows\CurrentVersion\Run
-dir "C:\ProgramData\Microsoft\Windows\Start Menu\Programs\StartUp"
-dir "%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup"
-</code></pre></div><div class="command-reading"><blockquote>
+<p><a id="runrunonce-and-startup-handoff"></a></p>
+<p>After the first-pass evidence establishes a higher-privileged logon consumer and controlled input, verify an already-authorized, realistic logon trigger and that the exact value/path will be consumed under that logon token. There is no generic task-run command for a logon key or Startup folder. If the needed higher-privilege logon is unavailable or unauthorized, stop and record the route as <a href="/oscp/notes/ad-investigation/glossary/#term-inconclusive" title="The available observation cannot establish or rule out the hypothesis. Name the missing evidence and the check that could resolve it." class="glossary-term">inconclusive</a>; do not create a logon event or modify an autostart to test it.</p>
+<blockquote>
 <p>Need a modifiable consumed value/file plus a higher-privileged boot/logon/application trigger. A writable PATH directory matters only when a privileged consumer invokes an unqualified executable through that effective PATH.</p>
-</blockquote></div></div>
+</blockquote>
 </details></details><details data-method-fold><summary><h2 id="8-alwaysinstallelevated-and-uac-context">9.5.2.8 Check installer policy and the elevation limits of your token <span class="method-label">AlwaysInstallElevated and UAC context</span></h2></summary>
 <a id="s-9-5-2-8"></a>
-<pre><code class="language-cmd">reg query HKLM\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
-reg query HKCU\Software\Policies\Microsoft\Windows\Installer /v AlwaysInstallElevated
-</code></pre>
+<p>Use the <a href="/oscp/playbook/windows/registry-and-policy/#1-check-alwaysinstallelevated-policy">registry and policy first-pass checks</a> to query both AlwaysInstallElevated locations and interpret the exact user context.</p>
 <p>Both values must be <code>0x1</code>:</p>
 <div class="command-pair"><div class="command-action"><pre><code class="language-cmd">msiexec.exe /quiet /qn /i C:\Path\To\PAYLOAD.msi
 </code></pre></div><div class="command-reading"><blockquote>
-<p>One key or a zero value disproves the route. This is an unsafe installer policy, not a universal UAC bypass.</p>
+<p>A successfully read pair with either value <code>0</code> or absent disproves the currently effective paired AlwaysInstallElevated route for this user/machine. A denied or unknown query is inconclusive. <code>HKLM=1</code> with the user value absent is still a machine-side policy risk, and managed/advertised package behavior is separate; do not change policy to test it. This is not a universal UAC bypass.</p>
 </blockquote></div></div>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">whoami /groups
-reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System /v EnableLUA
-reg query HKLM\Software\Microsoft\Windows\CurrentVersion\Policies\System /v ConsentPromptBehaviorAdmin
-</code></pre></div><div class="command-reading"><blockquote>
+<p>Use the <a href="/oscp/playbook/windows/registry-and-policy/#2-read-uac-policy-as-context-not-as-an-elevation-route">registry and policy UAC context check</a> with the current token evidence before selecting any separately validated method.</p>
+<blockquote>
 <p>A UAC bypass normally elevates an already-administrative filtered token. Build/policy-specific bypasses are not a baseline path for a standard user.</p>
-</blockquote></div></div></details><details data-method-fold><summary><h2 id="9-token-privilege-routes">9.5.2.9 Check whether your token privileges support an escalation route <span class="method-label">Token privilege routes</span></h2></summary>
+</blockquote></details><details data-method-fold><summary><h2 id="9-token-privilege-routes">9.5.2.9 Check whether your token privileges support an escalation route <span class="method-label">Token privilege routes</span></h2></summary>
 <a id="s-9-5-2-9"></a>
 <pre><code class="language-cmd">whoami /priv
 </code></pre>
@@ -271,15 +200,35 @@ reg save HKLM\SYSTEM C:\Windows\Temp\SYSTEM.hive
 </blockquote></div></div>
 </details></details><details data-method-fold><summary><h2 id="10-application-driver-and-kernel-candidates">9.5.2.10 Assess software and driver candidates against the exact host build <span class="method-label">Application, driver and kernel candidates</span></h2><span class="method-choice-cue">Use a matching affected build/configuration only after stronger permission-backed candidates have been assessed.</span></summary>
 <a id="s-9-5-2-10"></a>
-<pre><code class="language-powershell">Get-ItemProperty 'HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*',
-                 'HKLM:\Software\Wow6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*' -ErrorAction SilentlyContinue |
-  Select-Object DisplayName,DisplayVersion,Publisher,InstallLocation
-</code></pre>
-<div class="command-pair"><div class="command-action"><pre><code class="language-cmd">systeminfo
-driverquery /v
-</code></pre></div><div class="command-reading"><blockquote>
-<p>Prefer deterministic credential/permission/configuration paths. Then verify exact privileged application or driver version/configuration. Use kernel exploits last after exact build, architecture, cumulative update, mitigations, prerequisites, source and crash risk are checked. Avoid <code>Win32_Product</code>; it is slow and can trigger MSI repair.</p>
-</blockquote></div></div></details>
+<p>The read-only installed-application and driver inventories live in the <a href="/oscp/playbook/windows/software-and-kernel/">Windows software-and-kernel playbook</a>. Use this section as the applicability decision checkpoint after an exact candidate is identified; it does not replace that page's inventory.</p>
+<p>For an <strong>application</strong>, establish that the exact executable or loaded image is the one used by a privileged process, then compare its file version/build, architecture, configuration and user-controlled input against the vendor advisory. An uninstall entry or disk file alone does not establish the runtime component. For a <strong>driver</strong>, establish the service identity, configured start mode and runtime state; resolve the service image path and account for an update awaiting reboot. A signed/unsigned or old driver is not by itself vulnerable. For a <strong>kernel</strong>, compare the exact running OS build/edition/architecture and required feature state against vendor guidance. DISM <code>Install Pending</code> means servicing actions require reboot; do not treat on-disk package state as proof the running kernel has changed.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Decision</th><th>Required evidence</th><th>Action</th></tr></thead><tbody><tr><td><strong>Possible</strong></td><td>Exact runtime component/build is inside the vendor affected range; prerequisite configuration/interface and caller access are present; fix state is not confirmed active.</td><td>Check supersedence, mitigation, privilege boundary and stability; inspect the exact public source only under <a href="/oscp/reference/03-initial-access/06-public-exploit-adaptation/">public exploit adaptation</a>. Prefer credential, permission or configuration routes when they are better supported.</td></tr><tr><td><strong>Ruled out in this context</strong></td><td>Exact runtime component/build is outside the affected range, required feature/interface is absent, or the applicable fix is verified active after servicing/reboot.</td><td>Record the narrow reason and continue another evidence-backed route.</td></tr><tr><td><strong>Inconclusive</strong></td><td>Candidate is only an inventory/version match; image currently loaded, vendor backport/supersedence, pending reboot, architecture, prerequisite or mitigation is unresolved.</td><td>Gather the missing exact evidence; do not infer vulnerability from a scanner label, version string, missing hotfix row or file metadata alone.</td></tr></tbody></table>
+<p>Use the standalone playbook for exact installed-version, driver-path and DISM evidence commands. Avoid <code>Win32_Product</code>; it can trigger Windows Installer consistency checks or repair.</p></details>
 <a id="s-9-5-2-11"></a><h2 id="11-automated-candidate-generation">9.5.2.11 Investigate remaining gaps with a focused automated survey <span class="method-label">Automated candidate generation</span></h2>
 <pre><code class="language-cmd">winPEASx64.exe log
 Seatbelt.exe -group=system -outputfile="C:\Windows\Temp\seatbelt-system.txt"

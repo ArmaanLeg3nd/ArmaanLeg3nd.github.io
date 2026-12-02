@@ -4,16 +4,16 @@
 <blockquote>
 <p><strong>Recognition:</strong> WordPress-specific paths/assets, generator metadata, REST routes or <code>wp-content</code>. <strong><span class="reference-cue cue-condition">Prerequisite:</span></strong> correct scheme, host header and base path. <strong><span class="reference-cue cue-evidence">Decisive output:</span></strong> core/plugin/theme identity or an authenticated capability that maps to a concrete prerequisite.</p>
 </blockquote>
-<pre><code class="language-bash">curl -skI https://HOSTNAME/
-curl -sk https://HOSTNAME/robots.txt
-curl -sk https://HOSTNAME/wp-json/ | head
-curl -sk https://HOSTNAME/wp-content/
-curl -sk https://HOSTNAME/wp-login.php -o wp-login.html
+<pre><code class="language-bash">curl -q -sSI https://HOSTNAME/
+curl -q -sS https://HOSTNAME/robots.txt
+curl -q -sS https://HOSTNAME/wp-json/ | head
+curl -q -sS https://HOSTNAME/wp-content/
+curl -q -sS https://HOSTNAME/wp-login.php -o wp-login.html
 </code></pre>
 <p>Inspect page source for <code>/wp-content/plugins/NAME/</code>, <code>/wp-content/themes/NAME/</code>, versioned assets and alternate base paths. A visible version is a candidate, not exploitability proof.</p>
 <details>
 <summary id="variant-9-3-5-1-1">9.3.5.1.1 WPScan inventory</summary>
-<div class="command-pair"><div class="command-action"><pre><code class="language-bash">wpscan --url https://HOSTNAME/ --disable-tls-checks \
+<div class="command-pair"><div class="command-action"><pre><code class="language-bash">wpscan --url https://HOSTNAME/ \
   --enumerate vp,vt,u --plugins-detection mixed \
   --output wpscan-HOSTNAME.txt
 </code></pre></div><div class="command-reading"><blockquote>
@@ -22,19 +22,19 @@ curl -sk https://HOSTNAME/wp-login.php -o wp-login.html
 </details>
 <a id="s-9-3-5-2"></a><h2 id="wordpress-authentication-and-post-authentication-mapping">9.3.5.2 WordPress authentication and post-authentication mapping</h2>
 <p>Validate one legitimately acquired credential and then enumerate the role/capabilities it actually grants.</p>
-<div class="command-pair"><div class="command-action"><pre><code class="language-bash">curl -sk -c wp.cookies -b wp.cookies \
+<div class="command-pair"><div class="command-action"><pre><code class="language-bash">curl -q -sS -c wp.cookies -b wp.cookies \
   --data-urlencode 'log=USER' \
   --data-urlencode 'pwd=PASSWORD' \
   --data-urlencode 'wp-submit=Log In' \
   --data-urlencode 'redirect_to=https://HOSTNAME/wp-admin/' \
   https://HOSTNAME/wp-login.php -D wp-login.headers
 
-curl -sk -b wp.cookies https://HOSTNAME/wp-admin/ -o wp-admin.html
+curl -q -sS -b wp.cookies https://HOSTNAME/wp-admin/ -o wp-admin.html
 </code></pre></div><div class="command-reading"><blockquote>
 <p>A redirect alone is <a href="/oscp/notes/ad-investigation/glossary/#term-inconclusive" title="The available observation cannot establish or rule out the hypothesis. Name the missing evidence and the check that could resolve it." class="glossary-term">inconclusive</a>. Confirm an authenticated page marker and the actual role. Useful capabilities can include media upload, plugin/theme editing/installation, post editing or administrative account management; each requires separate server-side <a href="/oscp/notes/ad-investigation/glossary/#term-authorization" title="The permission decision for the requested object or operation after identity context is established." class="glossary-term">authorization</a> and execution conditions.</p>
 </blockquote></div></div>
 <p>XML-RPC exposure is a feature clue, not automatically a vulnerability:</p>
-<pre><code class="language-bash">curl -sk -X POST https://HOSTNAME/xmlrpc.php \
+<pre><code class="language-bash">curl -q -sS -X POST https://HOSTNAME/xmlrpc.php \
   -H 'Content-Type: text/xml' \
   --data '&#x3C;?xml version="1.0"?>&#x3C;methodCall>&#x3C;methodName>system.listMethods&#x3C;/methodName>&#x3C;params>&#x3C;/params>&#x3C;/methodCall>'
 </code></pre>
@@ -46,7 +46,7 @@ curl -sk -b wp.cookies https://HOSTNAME/wp-admin/ -o wp-admin.html
 <pre><code class="language-bash">python3 -m http.server LPORT --bind 0.0.0.0
 </code></pre>
 <p>Hypothetical request replay:</p>
-<pre><code class="language-bash">curl -sk 'https://HOSTNAME/fetch?url=http://LHOST:LPORT/ssrf-marker'
+<pre><code class="language-bash">curl -q -sS 'https://HOSTNAME/fetch?url=http://LHOST:LPORT/ssrf-marker'
 </code></pre>
 <p>Interpret the path explicitly:</p>
 <pre><code class="language-text">browser/client -> vulnerable application -> requested URL
@@ -55,10 +55,10 @@ curl -sk -b wp.cookies https://HOSTNAME/wp-admin/ -o wp-admin.html
 <details>
 <summary id="variant-9-3-5-3-1">9.3.5.3.1 Internal destination and parser variations</summary>
 <h3 id="variant-9-3-5-3-2">9.3.5.3.2 Only after an external controlled callback proves server-side fetching</h3><pre><code class="language-bash"># Only after an external controlled callback proves server-side fetching
-curl -sk 'https://HOSTNAME/fetch?url=http://127.0.0.1:PORT/'
-curl -sk 'https://HOSTNAME/fetch?url=http://localhost:PORT/'</code></pre>
+curl -q -sS 'https://HOSTNAME/fetch?url=http://127.0.0.1:PORT/'
+curl -q -sS 'https://HOSTNAME/fetch?url=http://localhost:PORT/'</code></pre>
 <h3 id="variant-9-3-5-3-3">9.3.5.3.3 Preserve encoding when the URL is nested in form data</h3><div class="command-pair"><div class="command-action"><pre><code class="language-bash"># Preserve encoding when the URL is nested in form data
-curl -sk -X POST https://HOSTNAME/fetch \
+curl -q -sS -X POST https://HOSTNAME/fetch \
   --data-urlencode 'url=http://127.0.0.1:PORT/'
 </code></pre></div><div class="command-reading"><blockquote>
 <p>Compare status, body marker, size and timing against a closed-port control. Internal HTTP content establishes reachability/read capability, not command execution.</p>
