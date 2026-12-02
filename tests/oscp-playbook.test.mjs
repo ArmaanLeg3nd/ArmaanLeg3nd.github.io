@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fromHtml } from 'hast-util-from-html';
-import { playbookPages, playbookURL, playbookTrackPages, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
+import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
 import { searchNotes } from '../src/lib/nstsec-search.ts';
 import snapshot from '../src/content/oscp-plain.snapshot.json' with { type: 'json' };
 
@@ -20,45 +20,46 @@ function codeBlocks(html) {
   return blocks;
 }
 
-test('pinned playbook contains four track landings and built nested routes', () => {
+test('pinned playbook has four canonical track pages and compatible legacy routes', () => {
   assert.match(snapshot.sourceRevision, /^[0-9a-f]{40}$/);
-  assert.ok(playbookPages.length > 5, 'sync the committed nested source before accepting the site');
+  assert.ok(playbookPages.length >= 5, 'sync the committed source before accepting the site');
   validatePlaybookTree(playbookPages);
   const slugs = new Set(playbookPages.map(page => page.slug));
   const tracks = ['windows', 'linux', 'active-directory', 'web'];
   const trackTitles = { windows: 'Windows privilege escalation', linux: 'Linux privilege escalation', 'active-directory': 'Active Directory', web: 'Web applications' };
   for (const slug of ['', ...tracks]) assert.ok(slugs.has(slug), slug);
-  for (const track of tracks) assert.ok(playbookPages.some(page => page.slug.startsWith(track + '/')), `missing ${track} procedures`);
-  const firstProcedures = { windows: 'tokens-and-uac', linux: 'sudo-and-doas', 'active-directory': 'identity-and-directory', web: 'authentication-and-access' };
-  for (const track of tracks) assert.equal(playbookTrackPages(track)[0]?.slug, `${track}/${firstProcedures[track]}`);
-  for (const page of playbookPages) {
+  for (const page of playbookPages.filter(page => !page.slug.includes('/'))) {
     const route = playbookURL(page);
     const file = new URL('../dist' + route + 'index.html', import.meta.url);
     assert.ok(existsSync(file), route);
     const html = readFileSync(file, 'utf8');
     assert.ok(html.includes('aria-label="Playbook tracks"') && html.includes('id="notes-search-data"'), route);
-    if (page.slug.includes('/')) {
-      const track = page.slug.split('/')[0];
+    if (tracks.includes(page.slug)) {
+      const track = page.slug;
       const nav = html.match(/<nav aria-label="Playbook tracks">([\s\S]*?)<\/nav>/)?.[1] || '';
-      const breadcrumb = html.match(/<p class="breadcrumb">([\s\S]*?)<\/p>/)?.[1] || '';
-      assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive sidebar link`);
+      assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive canonical link`);
       assert.ok(nav.includes(`<summary>${trackTitles[track]}</summary>`), `${route}: missing track toggle`);
-      assert.ok(nav.includes(`class="track-checklist" href="/oscp/playbook/${track}/"`), `${route}: missing checklist link`);
-      const positions = playbookTrackPages(track).map(child => nav.indexOf(`href="${playbookURL(child)}"`));
-      assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])), `${route}: sidebar is out of workflow order`);
-      assert.ok(breadcrumb.includes(`href="/oscp/playbook/${track}/"`) && breadcrumb.includes(page.title), `${route}: incomplete breadcrumb`);
+      assert.ok(html.includes(`href="${route}#`), `${route}: no same-file section navigation`);
     }
+  }
+  for (const [slug, target] of Object.entries(legacyPlaybookTargets)) {
+    const route = `/oscp/playbook/${slug}/`;
+    const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
+    assert.ok(html.includes('http-equiv="refresh"') && html.includes(target), `${route}: missing compatibility redirect`);
+    assert.ok(html.includes('name="robots" content="noindex"'), `${route}: legacy route should not be indexed`);
   }
 });
 
 test('playbook rejects routes outside the navigable four-track tree', () => {
   assert.throws(() => validatePlaybookTree([...playbookPages, { ...playbookPages[0], slug: 'other/procedure' }]), /Unnavigable playbook route/);
   assert.throws(() => validatePlaybookTree([...playbookPages, { ...playbookPages[0], slug: 'windows/deeper/procedure' }]), /Unnavigable playbook route/);
+  assert.throws(() => validatePlaybookTree([...playbookPages, { ...playbookPages[0], slug: 'windows/new-child' }]), /Unmapped playbook child/);
 });
 
 test('rendered playbook retains fenced commands and resolves internal fragments', async () => {
   const search = await playbookSearchPages();
-  assert.equal(search.length, playbookPages.length);
+  assert.equal(search.length, 5);
+  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['', 'windows', 'linux', 'active-directory', 'web'].map(slug => `/oscp/playbook/${slug ? slug + '/' : ''}`)));
   for (const page of playbookPages) {
     const rendered = await renderPlaybook(page); // compileAll rejects missing paths and fragments.
     const actual = codeBlocks(rendered.html);
@@ -69,11 +70,11 @@ test('rendered playbook retains fenced commands and resolves internal fragments'
   }
 });
 
-test('child heading search links and current-page TOC agree', async () => {
+test('canonical track heading search links and current-page TOC agree', async () => {
   const search = await playbookSearchPages();
   for (const track of ['windows', 'linux', 'active-directory', 'web']) {
-    const page = playbookPages.find(candidate => candidate.slug.startsWith(track + '/'));
-    assert.ok(page, `missing ${track} child page`);
+    const page = playbookPages.find(candidate => candidate.slug === track);
+    assert.ok(page, `missing ${track} canonical page`);
     const route = playbookURL(page);
     const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
     const rendered = await renderPlaybook(page);
@@ -84,6 +85,18 @@ test('child heading search links and current-page TOC agree', async () => {
     assert.ok(headings.some(heading => {
       const result = searchNotes(search, heading.text, search.length).results.find(hit => hit.page.url === route);
       return result?.previews.some(preview => preview.url === route + '#' + encodeURIComponent(heading.slug));
-    }), `${route}: no child heading search anchor`);
+    }), `${route}: no canonical heading search anchor`);
+  }
+});
+
+test('legacy URLs land on existing canonical sections', async () => {
+  for (const [slug, target] of Object.entries(legacyPlaybookTargets)) {
+    const [track] = slug.split('/');
+    const page = playbookPages.find(candidate => candidate.slug === track);
+    assert.ok(page, `${slug}: missing canonical track`);
+    const url = new URL(target, 'https://playbook.invalid');
+    assert.equal(url.pathname, playbookURL(page), `${slug}: wrong canonical track`);
+    const rendered = await renderPlaybook(page);
+    assert.ok(rendered.ids.has(decodeURIComponent(url.hash.slice(1))), `${slug}: missing target anchor ${url.hash}`);
   }
 });

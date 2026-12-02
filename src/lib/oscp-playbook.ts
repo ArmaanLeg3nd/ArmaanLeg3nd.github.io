@@ -11,20 +11,39 @@ import type { SearchPage } from './nstsec-search.ts';
 export interface PlaybookPage { path: string; slug: string; title: string; markdown: string }
 export const playbookPages: PlaybookPage[] = snapshot.playbookPages;
 const trackSlugs = ['windows', 'linux', 'active-directory', 'web'];
-const procedureOrder: Record<string, string[]> = {
-  windows: ['tokens-and-uac', 'services', 'scheduled-tasks', 'installer-and-autoruns', 'credentials-and-sessions', 'files-and-groups', 'application-and-kernel'],
-  linux: ['sudo-and-doas', 'suid-sgid-and-capabilities', 'scheduled-jobs-and-services', 'writable-files-and-secrets', 'containers-mounts-and-nfs', 'software-and-kernel'],
-  'active-directory': ['identity-and-directory', 'kerberos-credentials', 'directory-rights', 'managed-secrets', 'delegation', 'certificates', 'host-access', 'domain-control'],
-  web: ['authentication-and-access', 'sql-injection', 'command-injection', 'paths-and-inclusion', 'file-upload', 'server-side-parsers', 'browser-side', 'tokens-data-and-products'],
+// Historical child URLs stay available even after their source files leave the snapshot.
+// Each destination is a section in one of the four canonical track documents.
+export const legacyPlaybookTargets: Record<string, string> = {
+  'windows/tokens-and-uac': '/oscp/playbook/windows/#windows-tokens-and-uac',
+  'windows/services': '/oscp/playbook/windows/#windows-service-escalation',
+  'windows/scheduled-tasks': '/oscp/playbook/windows/#windows-scheduled-task-escalation',
+  'windows/installer-and-autoruns': '/oscp/playbook/windows/#windows-installers-and-autoruns',
+  'windows/credentials-and-sessions': '/oscp/playbook/windows/#windows-credentials-and-sessions',
+  'windows/files-and-groups': '/oscp/playbook/windows/#windows-files-groups-and-backup-rights',
+  'windows/application-and-kernel': '/oscp/playbook/windows/#windows-application-and-kernel-candidates',
+  'linux/sudo-and-doas': '/oscp/playbook/linux/#sudo-and-doas',
+  'linux/suid-sgid-and-capabilities': '/oscp/playbook/linux/#suid-sgid-and-capabilities',
+  'linux/scheduled-jobs-and-services': '/oscp/playbook/linux/#scheduled-jobs-and-services',
+  'linux/writable-files-and-secrets': '/oscp/playbook/linux/#writable-files-and-secrets',
+  'linux/containers-mounts-and-nfs': '/oscp/playbook/linux/#containers-mounts-and-nfs',
+  'linux/software-and-kernel': '/oscp/playbook/linux/#software-and-kernel',
+  'active-directory/identity-and-directory': '/oscp/playbook/active-directory/#ad-identity-and-directory',
+  'active-directory/kerberos-credentials': '/oscp/playbook/active-directory/#ad-kerberos-credentials',
+  'active-directory/directory-rights': '/oscp/playbook/active-directory/#ad-directory-rights',
+  'active-directory/managed-secrets': '/oscp/playbook/active-directory/#ad-managed-secrets',
+  'active-directory/delegation': '/oscp/playbook/active-directory/#ad-delegation',
+  'active-directory/certificates': '/oscp/playbook/active-directory/#ad-certificates',
+  'active-directory/host-access': '/oscp/playbook/active-directory/#ad-host-access',
+  'active-directory/domain-control': '/oscp/playbook/active-directory/#ad-domain-control',
+  'web/authentication-and-access': '/oscp/playbook/web/#authentication-and-access-control',
+  'web/sql-injection': '/oscp/playbook/web/#manual-sql-injection',
+  'web/command-injection': '/oscp/playbook/web/#os-command-injection',
+  'web/paths-and-inclusion': '/oscp/playbook/web/#paths-traversal-and-inclusion',
+  'web/file-upload': '/oscp/playbook/web/#file-upload-and-webdav',
+  'web/server-side-parsers': '/oscp/playbook/web/#server-side-fetches-and-parsers',
+  'web/browser-side': '/oscp/playbook/web/#browser-side-execution-and-request-forgery',
+  'web/tokens-data-and-products': '/oscp/playbook/web/#tokens-structured-data-and-identified-products',
 };
-export function playbookTrackPages(track: string) {
-  const order = procedureOrder[track];
-  if (!order) throw new Error(`Unknown playbook track: ${track}`);
-  const children = playbookPages.filter(page => page.slug.startsWith(track + '/'));
-  if (children.length !== order.length || order.some((slug, index) => children.filter(page => page.slug === track + '/' + slug).length !== 1 || order.indexOf(slug) !== index))
-    throw new Error(`Unordered or missing playbook procedure: ${track}`);
-  return order.map(slug => children.find(page => page.slug === track + '/' + slug)!);
-}
 export function validatePlaybookTree(pages: PlaybookPage[]) {
   const slugs = new Set(pages.map(page => page.slug));
   if (slugs.size !== pages.length || !slugs.has('')) throw new Error('Invalid playbook index or duplicate route');
@@ -34,6 +53,7 @@ export function validatePlaybookTree(pages: PlaybookPage[]) {
     const [track, child, extra] = slug.split('/');
     if (!trackSlugs.includes(track) || extra !== undefined || (slug.includes('/') && !child))
       throw new Error(`Unnavigable playbook route: ${slug}`);
+    if (child && !(slug in legacyPlaybookTargets)) throw new Error(`Unmapped playbook child: ${slug}`);
   }
 }
 type Heading = { depth: number; slug: string; text: string };
@@ -42,7 +62,7 @@ type Compiled = { html: string; headings: Heading[]; ids: Set<string>; links: Li
 const processor = createMarkdownProcessor({ syntaxHighlight: false, smartypants: false });
 const byPath = new Map(playbookPages.map(page => [page.path, page]));
 const plainByPath = new Map(plainPages.map(page => [page.path, page]));
-const allowedTags = new Set(['a','blockquote','br','code','del','details','div','em','h1','h2','h3','h4','h5','h6','hr','img','kbd','li','mark','ol','p','pre','s','span','strong','sub','summary','sup','table','tbody','td','th','thead','tr','ul']);
+const allowedTags = new Set(['a','blockquote','br','code','del','details','div','em','h1','h2','h3','h4','h5','h6','hr','img','input','kbd','li','mark','ol','p','pre','s','span','strong','sub','summary','sup','table','tbody','td','th','thead','tr','ul']);
 const shellIds = new Set(['content','find','results','search-status','search-backdrop','track-browser','notes-search-data']);
 const siteOrigin = 'https://armaanleg3nd.github.io';
 const otherRoutes = new Set(['/oscp/','/oscp/nstsec/','/oscp/nstsec/misc/','/oscp/nstsec/ad-enumeration-manual/','/oscp/manual-exploitation/',
@@ -134,13 +154,15 @@ async function compile(page: PlaybookPage): Promise<Compiled> {
   const visit = (node: Root | RootContent) => {
     if (node.type === 'element') {
       const properties = Object.keys(node.properties);
-      if (!allowedTags.has(node.tagName) || properties.some(key =>
+      if ((node.tagName === 'input' && (node.properties.type !== 'checkbox' || node.properties.disabled !== true || properties.some(key => !['type','disabled','checked'].includes(key)))) ||
+        !allowedTags.has(node.tagName) || properties.some(key =>
         !['id','className','title','align'].includes(key) &&
         !(node.tagName === 'ol' && key === 'start') &&
         !(node.tagName === 'a' && key === 'href') &&
         !(node.tagName === 'img' && ['src','alt','width','height'].includes(key)) &&
+        !(node.tagName === 'input' && ['type','disabled','checked'].includes(key)) &&
         !(node.tagName === 'details' && key === 'open')))
-        throw new Error('Active playbook markup: ' + page.path);
+        throw new Error(`Active playbook markup: ${page.path}: <${node.tagName}> ${properties.join(',')}`);
       if (node.tagName === 'a' && node.properties.href !== undefined)
         node.properties.href = targetFor(String(node.properties.href), page, links);
       if (node.tagName === 'img' && node.properties.src !== undefined)
@@ -186,5 +208,6 @@ export async function renderPlaybook(page: PlaybookPage) {
 }
 
 export async function playbookSearchPages() {
-  return [...(await validatedPages()).values()].map(page => page.index);
+  const compiled = await validatedPages();
+  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
 }

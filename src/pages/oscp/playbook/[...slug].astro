@@ -1,14 +1,20 @@
 ---
 import '../../../styles/oscp-notes.css';
-import { playbookPages, playbookURL, playbookTrackPages, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
+import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
 import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
 
 export function getStaticPaths() {
   validatePlaybookTree(playbookPages);
-  return playbookPages.map(page => ({ params: { slug: page.slug || undefined }, props: { page } }));
+  const canonical = playbookPages.filter(page => !page.slug || !page.slug.includes('/'));
+  return [
+    ...canonical.map(page => ({ params: { slug: page.slug || undefined }, props: { page } })),
+    ...Object.entries(legacyPlaybookTargets).map(([slug, legacyTarget]) => ({ params: { slug }, props: { legacyTarget } })),
+  ];
 }
 
-const { page } = Astro.props;
+const { legacyTarget } = Astro.props;
+if (legacyTarget) return Astro.redirect(legacyTarget);
+const page = Astro.props.page!;
 const rendered = await renderPlaybook(page);
 const searchIndex = await playbookSearchPages();
 const contexts = [
@@ -17,7 +23,8 @@ const contexts = [
   { slug: 'active-directory', title: 'Active Directory' },
   { slug: 'web', title: 'Web applications' },
 ];
-const currentContext = contexts.find(context => page.slug === context.slug || page.slug.startsWith(context.slug + '/'));
+const currentContext = contexts.find(context => page.slug === context.slug);
+const trackSections = currentContext ? rendered.headings.filter(heading => heading.depth === 2) : [];
 ---
 <!doctype html>
 <html lang="en">
@@ -43,8 +50,7 @@ const currentContext = contexts.find(context => page.slug === context.slug || pa
       <a class="start-link" href="/oscp/playbook/" aria-current={!page.slug ? 'page' : undefined}>Start here</a>
       {contexts.map(context => {
         const landing = playbookPages.find(candidate => candidate.slug === context.slug);
-        const children = playbookTrackPages(context.slug);
-        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Checklist</a>{children.map(child => <a href={playbookURL(child)} aria-current={page.slug === child.slug ? 'page' : undefined}>{child.title}</a>)}</details></section>;
+        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Full track and checklist</a>{currentContext?.slug === context.slug && trackSections.map(heading => <a href={playbookURL(landing) + '#' + heading.slug}>{heading.text}</a>)}</details></section>;
       })}
     </nav>
   </details>
