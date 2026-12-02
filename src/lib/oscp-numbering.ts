@@ -136,5 +136,7 @@ export function numberMarkup(html:string,page:Page,original:Array<{depth:number;
    return '<summary'+summaryAttrs+' id="'+slug+'">'+number+' '+title+'</summary>';
  });
  if(legacy&&legacy!==descriptor.number){const prefix='s-'+descriptor.number.replaceAll('.','-');html=html.replace(/id="(s-[0-9-]+)"/g,(all,id)=>{if(id===prefix||id.startsWith(prefix+'-')){const old='s-'+legacy.replaceAll('.','-')+id.slice(prefix.length);if(!html.includes('id="'+old+'"'))return all+' data-legacy-anchor="'+old+'"';}return all;});html=html.replace(/(<a id="[^"]+" data-legacy-anchor="([^"]+)"[^>]*><\/a>)/g,'<a id="$2"></a>$1');}
+ const seenAnchors=new Set<string>();
+ html=html.replace(/<a id="([^"]+)"[^>]*><\/a>/g,(anchor,id)=>{if(seenAnchors.has(id))return '';seenAnchors.add(id);return anchor;});
  return {html,headings};
 }
