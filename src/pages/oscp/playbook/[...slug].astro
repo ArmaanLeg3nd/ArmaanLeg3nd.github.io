@@ -25,6 +25,11 @@ const contexts = [
 ];
 const currentContext = contexts.find(context => page.slug === context.slug);
 const trackSections = currentContext ? rendered.headings.filter(heading => heading.depth === 2) : [];
+const tocGroups: { heading: (typeof rendered.headings)[number]; children: (typeof rendered.headings)[number][] }[] = [];
+for (const heading of rendered.headings) {
+  if (heading.depth === 2) tocGroups.push({ heading, children: [] });
+  else if (heading.depth === 3 && tocGroups.length) tocGroups.at(-1)!.children.push(heading);
+}
 ---
 <!doctype html>
 <html lang="en">
@@ -58,10 +63,11 @@ const trackSections = currentContext ? rendered.headings.filter(heading => headi
     <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="results" hidden role="region" aria-label="Playbook search results"></div>
     <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a>{currentContext && <> / <a href={'/oscp/playbook/' + currentContext.slug + '/'}>{currentContext.title}</a></>}{currentContext && page.slug !== currentContext.slug && <> / {page.title}</>}</p>
+    <details class="mobile-page-toc"><summary>On this page</summary><nav aria-label="Current page contents">{tocGroups.map(group => <div class="toc-group"><a href={'#' + group.heading.slug}>{group.heading.text}</a>{group.children.map(child => <a class="toc-child" href={'#' + child.slug}>{child.text}</a>)}</div>)}</nav></details>
     <article set:html={rendered.html} />
     <footer><a href="/oscp/nstsec/">NSTSec notes</a> · <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Markdown source</a></footer>
   </main>
-  <aside aria-label="On this page"><strong>On this page</strong><ul>{rendered.headings.filter(heading => heading.depth > 1 && heading.depth < 4).map(heading => <li class:list={{ sub: heading.depth === 3 }}><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul></aside>
+  <aside aria-label="On this page"><strong>On this page</strong>{tocGroups.map(group => <details class="toc-group"><summary>{group.heading.text}</summary><a href={'#' + group.heading.slug}>Overview<span class="sr-only">: {group.heading.text}</span></a>{group.children.map(child => <a class="toc-child" href={'#' + child.slug}>{child.text}</a>)}</details>)}</aside>
   <script is:inline id="notes-search-data" type="application/json" set:html={serializeSearchIndex(searchIndex)}></script>
   <script>import '../../../scripts/nstsec-search.ts';</script>
 </body>

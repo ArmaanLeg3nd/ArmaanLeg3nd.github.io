@@ -79,9 +79,17 @@ test('canonical track heading search links and current-page TOC agree', async ()
     const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
     const rendered = await renderPlaybook(page);
     const headings = rendered.headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+    const builtIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(builtIds).size, builtIds.length, `${route}: duplicate built-page IDs`);
+    for (const heading of headings) assert.ok(builtIds.includes(heading.slug), `${route}: missing TOC target #${heading.slug}`);
     const aside = html.match(/<aside aria-label="On this page">([\s\S]*?)<\/aside>/)?.[1] || '';
-    const toc = [...aside.matchAll(/<a href="#([^"]+)">/g)].map(match => match[1]);
+    const toc = [...aside.matchAll(/<a(?: class="toc-child")? href="#([^"]+)">/g)].map(match => match[1]);
     assert.deepEqual(toc, headings.map(heading => heading.slug), `${route}: wrong page TOC`);
+    const namedOverviews = [...aside.matchAll(/<a href="#([^"]+)">Overview<span class="sr-only">: [\s\S]*?<\/span><\/a>/g)].map(match => match[1]);
+    assert.deepEqual(namedOverviews, headings.filter(heading => heading.depth === 2).map(heading => heading.slug), `${route}: unnamed desktop section link`);
+    const mobile = html.match(/<details class="mobile-page-toc">([\s\S]*?)<\/details>/)?.[1] || '';
+    const mobileToc = [...mobile.matchAll(/<a(?: class="toc-child")? href="#([^"]+)">/g)].map(match => match[1]);
+    assert.deepEqual(mobileToc, headings.map(heading => heading.slug), `${route}: wrong mobile page TOC`);
     assert.ok(headings.some(heading => {
       const result = searchNotes(search, heading.text, search.length).results.find(hit => hit.page.url === route);
       return result?.previews.some(preview => preview.url === route + '#' + encodeURIComponent(heading.slug));
