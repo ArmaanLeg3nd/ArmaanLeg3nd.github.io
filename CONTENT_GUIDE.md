@@ -2,8 +2,6 @@
 
 ## Adapted OSCP working notes
 
-The standalone attack-check playbook at `/oscp/playbook/` is authored under the public exploitation-reference repository's `playbook/` directory. `node scripts/sync-oscp-plain.mjs <public-reference-checkout>` pins the committed Markdown revision, including playbook pages, into `src/content/oscp-plain.snapshot.json`. Its route reuses the NSTSec light layout and has a separate search index. Keep read-only checks and decision cues there, with execution in linked canonical procedures. Do not put private lab evidence in the snapshot. Commit the public source before syncing; the generator reads committed bytes rather than working-tree drafts. After the sync, run `npm run build` and `node --experimental-strip-types --test tests/oscp-playbook.test.mjs` to check built routes, command preservation and internal fragments.
-
 The owner-requested `/oscp/manual-exploitation/` supplement is authored in `src/pages/oscp/manual-exploitation.astro` and linked from Misc. It is separate from the eight NSTSec tracks and snapshot generator: a compact finding table plus individually copyable manual checks/execution blocks. Keep requirements, execution context, outcome limits and full-procedure links beside each method. Its filter is page-local and parameter values are edited in the copied code, not stored in the website.
 
 Read [OSCP_NOTES_BLUEPRINT.md](OSCP_NOTES_BLUEPRINT.md) before changing the concise notes, their navigation, tool aggregation or presentation. It records the reviewed live hierarchy, content ownership and clean-reference editing rules. Update it alongside intentional structural changes; keep it outside learner-facing navigation.
