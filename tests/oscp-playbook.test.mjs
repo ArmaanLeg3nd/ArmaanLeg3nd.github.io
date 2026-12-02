@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fromHtml } from 'hast-util-from-html';
-import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages } from '../src/lib/oscp-playbook.ts';
+import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
+import { searchNotes } from '../src/lib/nstsec-search.ts';
 import snapshot from '../src/content/oscp-plain.snapshot.json' with { type: 'json' };
 
 function codeBlocks(html) {
@@ -19,18 +20,36 @@ function codeBlocks(html) {
   return blocks;
 }
 
-test('pinned playbook contains all four contexts and built routes', () => {
+test('pinned playbook contains four track landings and built nested routes', () => {
   assert.match(snapshot.sourceRevision, /^[0-9a-f]{40}$/);
-  assert.equal(playbookPages.length, 5, 'keep one index and one self-contained page per area');
+  assert.ok(playbookPages.length > 5, 'sync the committed nested source before accepting the site');
+  validatePlaybookTree(playbookPages);
   const slugs = new Set(playbookPages.map(page => page.slug));
-  for (const slug of ['', 'windows', 'linux', 'active-directory', 'web']) assert.ok(slugs.has(slug), slug);
+  const tracks = ['windows', 'linux', 'active-directory', 'web'];
+  const trackTitles = { windows: 'Windows privilege escalation', linux: 'Linux privilege escalation', 'active-directory': 'Active Directory', web: 'Web applications' };
+  for (const slug of ['', ...tracks]) assert.ok(slugs.has(slug), slug);
+  for (const track of tracks) assert.ok(playbookPages.some(page => page.slug.startsWith(track + '/')), `missing ${track} procedures`);
   for (const page of playbookPages) {
     const route = playbookURL(page);
     const file = new URL('../dist' + route + 'index.html', import.meta.url);
     assert.ok(existsSync(file), route);
     const html = readFileSync(file, 'utf8');
-    assert.ok(html.includes('aria-label="Playbook contexts"') && html.includes('id="notes-search-data"'), route);
+    assert.ok(html.includes('aria-label="Playbook tracks"') && html.includes('id="notes-search-data"'), route);
+    if (page.slug.includes('/')) {
+      const track = page.slug.split('/')[0];
+      const nav = html.match(/<nav aria-label="Playbook tracks">([\s\S]*?)<\/nav>/)?.[1] || '';
+      const breadcrumb = html.match(/<p class="breadcrumb">([\s\S]*?)<\/p>/)?.[1] || '';
+      assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive sidebar link`);
+      assert.ok(nav.includes(`<summary>${trackTitles[track]}</summary>`), `${route}: missing track toggle`);
+      assert.ok(nav.includes(`class="track-checklist" href="/oscp/playbook/${track}/"`), `${route}: missing checklist link`);
+      assert.ok(breadcrumb.includes(`href="/oscp/playbook/${track}/"`) && breadcrumb.includes(page.title), `${route}: incomplete breadcrumb`);
+    }
   }
+});
+
+test('playbook rejects routes outside the navigable four-track tree', () => {
+  assert.throws(() => validatePlaybookTree([...playbookPages, { ...playbookPages[0], slug: 'other/procedure' }]), /Unnavigable playbook route/);
+  assert.throws(() => validatePlaybookTree([...playbookPages, { ...playbookPages[0], slug: 'windows/deeper/procedure' }]), /Unnavigable playbook route/);
 });
 
 test('rendered playbook retains fenced commands and resolves internal fragments', async () => {
@@ -43,5 +62,24 @@ test('rendered playbook retains fenced commands and resolves internal fragments'
     for (const block of authored) assert.ok(actual.includes(block), `${page.path}: changed code block ${JSON.stringify(block.slice(0, 120))}`);
     const ids = new Set([...rendered.html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
     for (const heading of rendered.headings) assert.ok(ids.has(heading.slug), `${page.path}#${heading.slug}`);
+  }
+});
+
+test('child heading search links and current-page TOC agree', async () => {
+  const search = await playbookSearchPages();
+  for (const track of ['windows', 'linux', 'active-directory', 'web']) {
+    const page = playbookPages.find(candidate => candidate.slug.startsWith(track + '/'));
+    assert.ok(page, `missing ${track} child page`);
+    const route = playbookURL(page);
+    const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
+    const rendered = await renderPlaybook(page);
+    const headings = rendered.headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+    const aside = html.match(/<aside aria-label="On this page">([\s\S]*?)<\/aside>/)?.[1] || '';
+    const toc = [...aside.matchAll(/<a href="#([^"]+)">/g)].map(match => match[1]);
+    assert.deepEqual(toc, headings.map(heading => heading.slug), `${route}: wrong page TOC`);
+    assert.ok(headings.some(heading => {
+      const result = searchNotes(search, heading.text, search.length).results.find(hit => hit.page.url === route);
+      return result?.previews.some(preview => preview.url === route + '#' + encodeURIComponent(heading.slug));
+    }), `${route}: no child heading search anchor`);
   }
 });

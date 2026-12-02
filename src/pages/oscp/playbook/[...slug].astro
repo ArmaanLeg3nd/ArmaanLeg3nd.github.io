@@ -1,9 +1,10 @@
 ---
 import '../../../styles/oscp-notes.css';
-import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages } from '../../../lib/oscp-playbook.ts';
+import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
 import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
 
 export function getStaticPaths() {
+  validatePlaybookTree(playbookPages);
   return playbookPages.map(page => ({ params: { slug: page.slug || undefined }, props: { page } }));
 }
 
@@ -16,7 +17,7 @@ const contexts = [
   { slug: 'active-directory', title: 'Active Directory' },
   { slug: 'web', title: 'Web applications' },
 ];
-const currentContext = contexts.find(context => page.slug === context.slug);
+const currentContext = contexts.find(context => page.slug === context.slug || page.slug.startsWith(context.slug + '/'));
 ---
 <!doctype html>
 <html lang="en">
@@ -38,18 +39,19 @@ const currentContext = contexts.find(context => page.slug === context.slug);
   <div id="search-backdrop" hidden aria-hidden="true"></div>
   <details class="track-browser" id="track-browser" open>
     <summary class="track-toggle">Browse playbook</summary>
-    <nav aria-label="Playbook contexts">
+    <nav aria-label="Playbook tracks">
       <a class="start-link" href="/oscp/playbook/" aria-current={!page.slug ? 'page' : undefined}>Start here</a>
       {contexts.map(context => {
         const landing = playbookPages.find(candidate => candidate.slug === context.slug);
-        return landing && <a href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>{context.title}</a>;
+        const children = playbookPages.filter(candidate => candidate.slug.startsWith(context.slug + '/'));
+        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Checklist</a>{children.map(child => <a href={playbookURL(child)} aria-current={page.slug === child.slug ? 'page' : undefined}>{child.title}</a>)}</details></section>;
       })}
     </nav>
   </details>
   <main id="content">
     <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="results" hidden role="region" aria-label="Playbook search results"></div>
-    <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a>{currentContext && <> / <a href={'/oscp/playbook/' + currentContext.slug + '/'}>{currentContext.title}</a></>}</p>
+    <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a>{currentContext && <> / <a href={'/oscp/playbook/' + currentContext.slug + '/'}>{currentContext.title}</a></>}{currentContext && page.slug !== currentContext.slug && <> / {page.title}</>}</p>
     <article set:html={rendered.html} />
     <footer><a href="/oscp/nstsec/">NSTSec notes</a> · <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Markdown source</a></footer>
   </main>

@@ -10,6 +10,18 @@ import type { SearchPage } from './nstsec-search.ts';
 
 export interface PlaybookPage { path: string; slug: string; title: string; markdown: string }
 export const playbookPages: PlaybookPage[] = snapshot.playbookPages;
+const trackSlugs = ['windows', 'linux', 'active-directory', 'web'];
+export function validatePlaybookTree(pages: PlaybookPage[]) {
+  const slugs = new Set(pages.map(page => page.slug));
+  if (slugs.size !== pages.length || !slugs.has('')) throw new Error('Invalid playbook index or duplicate route');
+  for (const track of trackSlugs) if (!slugs.has(track)) throw new Error(`Missing playbook track landing: ${track}`);
+  for (const slug of slugs) {
+    if (!slug) continue;
+    const [track, child, extra] = slug.split('/');
+    if (!trackSlugs.includes(track) || extra !== undefined || (slug.includes('/') && !child))
+      throw new Error(`Unnavigable playbook route: ${slug}`);
+  }
+}
 type Heading = { depth: number; slug: string; text: string };
 type Link = { kind: 'playbook' | 'plain' | 'nstsec' | 'self'; path: string; fragment: string };
 type Compiled = { html: string; headings: Heading[]; ids: Set<string>; links: Link[]; index: SearchPage };
@@ -110,6 +122,7 @@ async function compile(page: PlaybookPage): Promise<Compiled> {
       const properties = Object.keys(node.properties);
       if (!allowedTags.has(node.tagName) || properties.some(key =>
         !['id','className','title','align'].includes(key) &&
+        !(node.tagName === 'ol' && key === 'start') &&
         !(node.tagName === 'a' && key === 'href') &&
         !(node.tagName === 'img' && ['src','alt','width','height'].includes(key)) &&
         !(node.tagName === 'details' && key === 'open')))
