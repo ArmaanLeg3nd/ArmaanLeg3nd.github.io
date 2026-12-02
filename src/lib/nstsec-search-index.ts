@@ -6,9 +6,11 @@ import type { SearchPage, SearchSection } from './nstsec-search';
 
 export function prepareSearchPage(page: { title: string; url: string; html: string }, track: string) {
   let option = 0;
-  const html = page.html.replace(/<details\b([^>]*)>/g, (tag, attributes: string) => {
+  const html = page.html.replace(/<details\b((?:[^>"']|"[^"]*"|'[^']*')*)>/g, (tag, attributes: string) => {
     option++;
-    return /\bid=/.test(attributes) ? tag : `<details id="note-option-${option}"${attributes}>`;
+    const parsed = fromHtml(tag, { fragment: true });
+    const details = parsed.children.find((node): node is Element => node.type === 'element' && node.tagName === 'details');
+    return details?.properties.id !== undefined ? tag : `<details id="note-option-${option}"${attributes}>`;
   });
   const sections: SearchSection[] = [{ label: 'Page introduction', anchor: '', text: page.title + ' ', headingLength: page.title.length + 1 }];
   let current = sections[0];

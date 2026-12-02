@@ -1,0 +1,64 @@
+---
+import '../../../styles/oscp-notes.css';
+import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages } from '../../../lib/oscp-playbook.ts';
+import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
+
+export function getStaticPaths() {
+  return playbookPages.map(page => ({ params: { slug: page.slug || undefined }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const rendered = await renderPlaybook(page);
+const searchIndex = await playbookSearchPages();
+const contexts = [
+  { slug: 'windows', title: 'Windows privilege escalation' },
+  { slug: 'linux', title: 'Linux privilege escalation' },
+  { slug: 'active-directory', title: 'Active Directory' },
+  { slug: 'web', title: 'Web applications' },
+];
+const currentContext = contexts.find(context => page.slug === context.slug || page.slug.startsWith(context.slug + '/'));
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="color-scheme" content="light" />
+  <meta name="description" content="A decision-led OSCP playbook for checking Windows, Linux, Active Directory and web attack paths." />
+  <title>{page.title} | OSCP Playbook</title>
+  <link rel="canonical" href={new URL(playbookURL(page), Astro.site)} />
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to playbook</a>
+  <header>
+    <a class="brand" href="/oscp/playbook/">OSCP Playbook</a>
+    <label class="search-label"><span class="sr-only">Search playbook</span><input id="find" type="search" placeholder="Search checks and output cues…" autocomplete="off" aria-controls="results" aria-expanded="false" /></label>
+    <a class="library-link" href="/oscp/nstsec/">NSTSec notes</a>
+  </header>
+  <div id="search-backdrop" hidden aria-hidden="true"></div>
+  <details class="track-browser" id="track-browser" open>
+    <summary class="track-toggle">Browse playbook</summary>
+    <nav aria-label="Playbook contexts">
+      <a class="start-link" href="/oscp/playbook/" aria-current={!page.slug ? 'page' : undefined}>Start here</a>
+      {contexts.map(context => {
+        const landing = playbookPages.find(candidate => candidate.slug === context.slug);
+        const children = playbookPages.filter(candidate => candidate.slug.startsWith(context.slug + '/'));
+        return landing && <section><details open={currentContext === context}>
+          <summary><a href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>{context.title}</a></summary>
+          {children.map(child => <a href={playbookURL(child)} aria-current={page.slug === child.slug ? 'page' : undefined}>{child.title}</a>)}
+        </details></section>;
+      })}
+    </nav>
+  </details>
+  <main id="content">
+    <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+    <div id="results" hidden role="region" aria-label="Playbook search results"></div>
+    <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a>{currentContext && <> / <a href={'/oscp/playbook/' + currentContext.slug + '/'}>{currentContext.title}</a></>}</p>
+    <article set:html={rendered.html} />
+    <footer><a href="/oscp/nstsec/">NSTSec notes</a> · <a href="/oscp/library/">Full reference</a> · <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Markdown source</a></footer>
+  </main>
+  <aside aria-label="On this page"><strong>On this page</strong><ul>{rendered.headings.filter(heading => heading.depth > 1 && heading.depth < 4).map(heading => <li class:list={{ sub: heading.depth === 3 }}><a href={'#' + heading.slug}>{heading.text}</a></li>)}</ul></aside>
+  <script is:inline id="notes-search-data" type="application/json" set:html={serializeSearchIndex(searchIndex)}></script>
+  <script>import '../../../scripts/nstsec-search.ts';</script>
+</body>
+</html>
