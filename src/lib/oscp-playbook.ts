@@ -11,6 +11,20 @@ import type { SearchPage } from './nstsec-search.ts';
 export interface PlaybookPage { path: string; slug: string; title: string; markdown: string }
 export const playbookPages: PlaybookPage[] = snapshot.playbookPages;
 const trackSlugs = ['windows', 'linux', 'active-directory', 'web'];
+const procedureOrder: Record<string, string[]> = {
+  windows: ['tokens-and-uac', 'services', 'scheduled-tasks', 'installer-and-autoruns', 'credentials-and-sessions', 'files-and-groups', 'application-and-kernel'],
+  linux: ['sudo-and-doas', 'suid-sgid-and-capabilities', 'scheduled-jobs-and-services', 'writable-files-and-secrets', 'containers-mounts-and-nfs', 'software-and-kernel'],
+  'active-directory': ['identity-and-directory', 'kerberos-credentials', 'directory-rights', 'managed-secrets', 'delegation', 'certificates', 'host-access', 'domain-control'],
+  web: ['authentication-and-access', 'sql-injection', 'command-injection', 'paths-and-inclusion', 'file-upload', 'server-side-parsers', 'browser-side', 'tokens-data-and-products'],
+};
+export function playbookTrackPages(track: string) {
+  const order = procedureOrder[track];
+  if (!order) throw new Error(`Unknown playbook track: ${track}`);
+  const children = playbookPages.filter(page => page.slug.startsWith(track + '/'));
+  if (children.length !== order.length || order.some((slug, index) => children.filter(page => page.slug === track + '/' + slug).length !== 1 || order.indexOf(slug) !== index))
+    throw new Error(`Unordered or missing playbook procedure: ${track}`);
+  return order.map(slug => children.find(page => page.slug === track + '/' + slug)!);
+}
 export function validatePlaybookTree(pages: PlaybookPage[]) {
   const slugs = new Set(pages.map(page => page.slug));
   if (slugs.size !== pages.length || !slugs.has('')) throw new Error('Invalid playbook index or duplicate route');

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { fromHtml } from 'hast-util-from-html';
-import { playbookPages, playbookURL, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
+import { playbookPages, playbookURL, playbookTrackPages, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
 import { searchNotes } from '../src/lib/nstsec-search.ts';
 import snapshot from '../src/content/oscp-plain.snapshot.json' with { type: 'json' };
 
@@ -29,6 +29,8 @@ test('pinned playbook contains four track landings and built nested routes', () 
   const trackTitles = { windows: 'Windows privilege escalation', linux: 'Linux privilege escalation', 'active-directory': 'Active Directory', web: 'Web applications' };
   for (const slug of ['', ...tracks]) assert.ok(slugs.has(slug), slug);
   for (const track of tracks) assert.ok(playbookPages.some(page => page.slug.startsWith(track + '/')), `missing ${track} procedures`);
+  const firstProcedures = { windows: 'tokens-and-uac', linux: 'sudo-and-doas', 'active-directory': 'identity-and-directory', web: 'authentication-and-access' };
+  for (const track of tracks) assert.equal(playbookTrackPages(track)[0]?.slug, `${track}/${firstProcedures[track]}`);
   for (const page of playbookPages) {
     const route = playbookURL(page);
     const file = new URL('../dist' + route + 'index.html', import.meta.url);
@@ -42,6 +44,8 @@ test('pinned playbook contains four track landings and built nested routes', () 
       assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive sidebar link`);
       assert.ok(nav.includes(`<summary>${trackTitles[track]}</summary>`), `${route}: missing track toggle`);
       assert.ok(nav.includes(`class="track-checklist" href="/oscp/playbook/${track}/"`), `${route}: missing checklist link`);
+      const positions = playbookTrackPages(track).map(child => nav.indexOf(`href="${playbookURL(child)}"`));
+      assert.ok(positions.every((position, index) => position >= 0 && (index === 0 || position > positions[index - 1])), `${route}: sidebar is out of workflow order`);
       assert.ok(breadcrumb.includes(`href="/oscp/playbook/${track}/"`) && breadcrumb.includes(page.title), `${route}: incomplete breadcrumb`);
     }
   }
