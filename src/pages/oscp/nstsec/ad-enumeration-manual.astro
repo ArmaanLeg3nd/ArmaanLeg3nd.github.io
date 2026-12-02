@@ -89,7 +89,7 @@ try &#123;
   if ($Searcher) &#123; try &#123; ([IDisposable]$Searcher).Dispose() &#125; catch &#123;&#125; &#125;
   try &#123; ([IDisposable]$SearchRoot).Dispose() &#125; catch &#123;&#125;
 &#125;</code></pre>
-    <p>For groups, use <code>(objectCategory=group)</code>; for computers, use <code>(objectCategory=computer)</code>. Replace the requested attribute list with the fields needed for that query. The 25 displayed rows are a sample, not proof of directory completeness. Server time limits can return partial results below the cap; a timeout, denial, referral, missing object or empty sample remains inconclusive until checked with a complete scoped query.</p>
+    <p>For groups, use <code>(objectCategory=group)</code>; for computers, use <code>(objectCategory=computer)</code>. Replace the requested attribute list with the fields needed for that query. The 25 displayed rows are a sample, not proof of directory completeness. Server time limits can return partial results below the cap; a timeout, denial, referral, missing object or empty sample remains inconclusive until checked with a complete scoped query. A current-token WinRM session may read RootDSE but fail subtree searches when its credential cannot make the LDAP hop; repeat one exact query from an interactive domain token or a protected, explicitly authenticated client on a verified route.</p>
   </section>
 
   <section id="objects">
