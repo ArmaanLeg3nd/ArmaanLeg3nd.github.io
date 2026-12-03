@@ -26,6 +26,7 @@
 .playbook-page .nav-heading { display: block; margin: 24px 6px 7px; padding: 0 6px; color: var(--muted); font: 700 11px/1.4 system-ui,sans-serif; letter-spacing: .09em; text-transform: uppercase; }
 .playbook-page .nav-heading-link { text-decoration: none; }
 .playbook-page .nav-home { font-weight: 600; margin: 0 4px 7px; }
+.playbook-page .nav-track { display: block; margin: 2px 4px; padding: 9px 10px; border-radius: 5px; font-weight: 600; }
 .playbook-page .track-branch { margin: 2px 0 9px; }
 .playbook-page .track-row { display: flex; align-items: center; gap: 2px; min-height: 35px; }
 .playbook-page .track-expander { width: 23px; flex: 0 0 23px; height: 29px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font: 20px/1 system-ui,sans-serif; transition: transform .15s ease; }
@@ -50,11 +51,12 @@
 .playbook-page #page-toc { top: calc(var(--header) + 20px); right: 16px; bottom: 20px; width: var(--toc-width); padding: 8px 5px 8px 12px; scrollbar-width: thin; overscroll-behavior: contain; }
 .playbook-page #page-toc strong { display: block; padding: 0 6px 8px; }
 .playbook-page #page-toc nav { padding: 0; }
-.playbook-page #page-toc nav a { display: block; margin: 0; padding: 5px 8px; border-radius: 4px; color: var(--muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.playbook-page #page-toc nav { border-left: 1px solid var(--line); }
+.playbook-page #page-toc nav a { display: block; margin: 0 0 0 -1px; padding: 6px 8px; border-left: 2px solid transparent; border-radius: 0 4px 4px 0; color: var(--muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
 .playbook-page #page-toc nav a.toc-parent { font-weight: 600; }
 .playbook-page #page-toc nav a.toc-child { padding-left: 22px; }
 .playbook-page #page-toc nav a:hover { color: var(--pb-active); background: var(--pb-hover); text-decoration: none; }
-.playbook-page #page-toc nav a[aria-current] { color: var(--pb-active); background: var(--pb-active-bg); font-weight: 700; }
+.playbook-page #page-toc nav a[aria-current] { color: var(--pb-active); background: var(--pb-active-bg); border-left-color: var(--pb-active); font-weight: 700; }
 .playbook-page .mobile-page-toc nav { padding: 6px 0; }
 .playbook-page .mobile-page-toc nav a { padding: 5px 8px; }
 .playbook-page .mobile-page-toc nav a.toc-child { margin: 0; padding-left: 24px; }

@@ -41,7 +41,8 @@ test('pinned playbook has four canonical track pages and compatible legacy route
       const nav = html.match(/<nav aria-label="Playbook tracks">([\s\S]*?)<\/nav>/)?.[1] || '';
       assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive canonical link`);
       assert.ok(nav.includes(`>${trackTitles[track]}</a>`), `${route}: missing track link`);
-      assert.ok(html.includes(`href="${route}#`), `${route}: no same-file section navigation`);
+      assert.ok(html.includes('aria-label="Current page contents"') && html.includes('class="toc-parent" href="#'), `${route}: no current-page contents`);
+      assert.ok(!nav.includes(`href="${route}#`), `${route}: page headings should be in the right index only`);
       assert.ok(html.includes('data-theme-choice="hacktricks-dark"'), `${route}: missing theme switch`);
     }
   }

@@ -47,8 +47,6 @@ fitNavigation();
 mobileNavigation.addEventListener('change', fitNavigation);
 const tocLinks = [...document.querySelectorAll<HTMLAnchorElement>('#page-toc nav a')];
 const sections = tocLinks.map(link => ({ link, heading: document.getElementById(decodeURIComponent(link.hash.slice(1))) })).filter(item => item.heading);
-const currentTrack = document.querySelector<HTMLElement>('.track-row a[aria-current="page"]')?.getAttribute('href');
-const trackLinks = [...document.querySelectorAll<HTMLAnchorElement>('.track-children a')].filter(link => new URL(link.href).pathname === currentTrack);
 
 try {
   const remembered = sessionStorage.getItem('oscp-playbook-left-scroll');
@@ -98,17 +96,7 @@ const markCurrent = () => {
     if (item === active) item.link.setAttribute('aria-current', 'location');
     else item.link.removeAttribute('aria-current');
   }
-  const activeTrackLink = trackLinks.find(link => link.hash === active!.link.hash) ||
-    [...trackLinks].reverse().find(link => {
-      const heading = document.getElementById(decodeURIComponent(link.hash.slice(1)));
-      return heading && heading.getBoundingClientRect().top <= line;
-    });
-  for (const link of trackLinks) {
-    if (link === activeTrackLink) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  }
   centerLink(pageToc, active.link);
-  centerLink(trackBrowser, activeTrackLink);
 };
 let scheduled = false;
 const scheduleMark = () => {

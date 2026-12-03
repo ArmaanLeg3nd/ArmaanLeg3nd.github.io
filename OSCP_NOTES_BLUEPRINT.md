@@ -19,7 +19,7 @@ The former `/oscp/nstsec/` content routes redirect to the corresponding playbook
 ## Navigation and visual contract
 
 - The playbook home is a compact choice page: four current tracks first, supporting reference second, archive last.
-- On content pages, the left pane groups Current playbook, Field reference and Archive. The current branch is expanded. The right pane shows only the current page's H2/H3 contents. Both panes scroll independently and can be collapsed; mobile uses a browse control and page contents disclosure.
+- On content pages, the left pane groups Current playbook, Field reference and Archive as a page tree. The active imported branch is expanded; current-track headings belong only in the right pane. The right pane shows the current page's H2/H3 contents with an active-section marker. Both panes scroll independently and can be collapsed; mobile uses a browse control and page contents disclosure. Start Here is not a document or navigation entry.
 - Keep the optional Original, HackTricks light and HackTricks dark modes scoped to `.playbook-page`. Theme choice persists locally and changing it keeps the reading position.
 - Search loads `/oscp/playbook/search.json` on demand and includes all four current tracks and 44 imported pages. Results link to the new routes and their headings. Do not embed a full index into each HTML page.
 - Preserve legible command blocks, copy controls, attributed historical content and explicit archive labeling. Do not add private lab targets, credentials, proofs or licensed course text.
