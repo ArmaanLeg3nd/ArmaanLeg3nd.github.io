@@ -28,9 +28,11 @@ jobs:
           python3 - <<'PY'
           import json, os
           from pathlib import Path
-          for name in ('index.html', 'oscp/index.html', 'oscp/nstsec/index.html', 'oscp/nstsec/tools/index.html'):
+          for name in ('index.html', 'oscp/index.html', 'oscp/playbook/index.html', 'oscp/playbook/reference/tools/index.html', 'oscp/playbook/archive/index.html'):
               assert Path(name).is_file(), f'Missing built page: {name}'
-          tools = Path('oscp/nstsec/tools/index.html').read_text()
+          home = Path('oscp/playbook/index.html').read_text()
+          assert 'Playbook tracks' in home and '/oscp/playbook/archive/' in home
+          tools = Path('oscp/playbook/reference/tools/index.html').read_text()
           assert 'Extra tools to obtain' in tools and 'Used in this track' in tools
           Path('_deployment.json').write_text(json.dumps({'revision': os.environ['DEPLOYMENT_SHA']}) + '\n')
           print('Static pages validated; deployment revision recorded.')
@@ -64,7 +66,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
-      - name: Verify published revision and tool page
+      - name: Verify published revision and playbook pages
         env:
           SITE_URL: ${{ needs.deploy.outputs.page_url }}
           DEPLOYMENT_SHA: ${{ github.sha }}
@@ -80,10 +82,13 @@ jobs:
           for attempt in range(15):
               try:
                   assert json.loads(fetch('_deployment.json'))['revision'] == expected, 'Old deployment revision'
-                  page = fetch('oscp/nstsec/tools/')
+                  home = fetch('oscp/playbook/')
+                  assert 'Playbook tracks' in home and '/oscp/playbook/archive/' in home, 'Expected playbook home is not live'
+                  page = fetch('oscp/playbook/reference/tools/')
                   assert 'Extra tools to obtain' in page and 'Used in this track' in page, 'Expected tool page is not live'
                   print('Verified published revision:', expected)
-                  print('Verified tool page:', base + 'oscp/nstsec/tools/')
+                  print('Verified playbook home:', base + 'oscp/playbook/')
+                  print('Verified tool page:', base + 'oscp/playbook/reference/tools/')
                   break
               except Exception as error:
                   if attempt == 14:
