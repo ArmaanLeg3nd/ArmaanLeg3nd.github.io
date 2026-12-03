@@ -1,0 +1,1565 @@
+<!DOCTYPE html><html lang="en" class="playbook-page"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><script>try { document.documentElement.dataset.playbookTheme = localStorage.getItem('oscp-playbook-theme') || 'original'; } catch { document.documentElement.dataset.playbookTheme = 'original'; }</script><meta name="description" content="A manual OSCP exploitation playbook for Windows, Linux, Active Directory and web applications."><title>Extra tools to obtain | OSCP Playbook</title><link rel="canonical" href="https://armaanleg3nd.github.io/oscp/playbook/reference/tools/"><link rel="stylesheet" href="/_assets/oscp-playbook.CiqZyZlm.css"></head><body><a class="skip-link" href="#content">Skip to playbook</a><header><button class="pane-toggle left-pane-toggle" type="button" aria-label="Hide track navigation" aria-controls="track-browser" aria-expanded="true">☰</button><a class="brand" href="/oscp/playbook/">OSCP Playbook</a><label class="search-label"><span class="sr-only">Search playbook</span><input id="find" type="search" placeholder="Search methods and commands…" autocomplete="off" aria-controls="results" aria-expanded="false" data-search-index-url="/oscp/playbook/search.json"></label><div class="theme-switch" role="group" aria-label="Playbook theme"><span>Theme</span><button type="button" data-theme-choice="original">Original</button><button type="button" data-theme-choice="hacktricks-light">HackTricks light</button><button type="button" data-theme-choice="hacktricks-dark">HackTricks dark</button></div><a class="library-link" href="/oscp/playbook/reference/">Field reference</a><button class="pane-toggle right-pane-toggle" type="button" aria-label="Hide page contents" aria-controls="page-toc" aria-expanded="true">☷</button></header><div id="search-backdrop" hidden aria-hidden="true"></div><details class="track-browser" id="track-browser" open><summary class="track-toggle">Browse playbook</summary><nav aria-label="Playbook tracks"><a class="nav-home" href="/oscp/playbook/">Overview</a><p class="nav-heading">Current playbook</p><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Windows privilege escalation sections" aria-controls="track-windows" aria-expanded="false">›</button><a href="/oscp/playbook/windows/">Windows privilege escalation</a></div><div id="track-windows" class="track-children" hidden><a href="/oscp/playbook/windows/#immediate-command-sheet" data-section-link="immediate-command-sheet">Immediate command sheet</a><a href="/oscp/playbook/windows/#vulnerability-index" data-section-link="vulnerability-index">Vulnerability index</a><a href="/oscp/playbook/windows/#step-3-exhaustive-token-privilege-exploitation-whoami-priv" data-section-link="step-3-exhaustive-token-privilege-exploitation-whoami-priv">Step 3: Exhaustive Token Privilege Exploitation (whoami /priv)</a><a href="/oscp/playbook/windows/#step-4-weak-service-permissions-and-imagepath" data-section-link="step-4-weak-service-permissions-and-imagepath">Step 4: Weak service permissions and ImagePath</a><a href="/oscp/playbook/windows/#step-5-scheduled-task-abuse" data-section-link="step-5-scheduled-task-abuse">Step 5: Scheduled-task abuse</a><a href="/oscp/playbook/windows/#step-6-alwaysinstallelevated-autoruns-and-updaters" data-section-link="step-6-alwaysinstallelevated-autoruns-and-updaters">Step 6: AlwaysInstallElevated, autoruns and updaters</a><a href="/oscp/playbook/windows/#step-7-dangerous-privileges-and-protected-files" data-section-link="step-7-dangerous-privileges-and-protected-files">Step 7: Dangerous privileges and protected files</a><a href="/oscp/playbook/windows/#step-8-credential-hunting" data-section-link="step-8-credential-hunting">Step 8: Credential hunting</a><a href="/oscp/playbook/windows/#step-9-vulnerable-software-and-kernel-candidates" data-section-link="step-9-vulnerable-software-and-kernel-candidates">Step 9: Vulnerable software and kernel candidates</a><a href="/oscp/playbook/windows/#filtered-administrator-and-uac" data-section-link="filtered-administrator-and-uac">Filtered administrator and UAC</a><a href="/oscp/playbook/windows/#operating-checks" data-section-link="operating-checks">Operating checks</a><a href="/oscp/playbook/windows/#exam-boundary" data-section-link="exam-boundary">Exam boundary</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Linux privilege escalation sections" aria-controls="track-linux" aria-expanded="false">›</button><a href="/oscp/playbook/linux/">Linux privilege escalation</a></div><div id="track-linux" class="track-children" hidden><a href="/oscp/playbook/linux/#command-sheet" data-section-link="command-sheet">Command sheet</a><a href="/oscp/playbook/linux/#finding--action" data-section-link="finding--action">Finding → action</a><a href="/oscp/playbook/linux/#step-1--sudo-and-doas" data-section-link="step-1--sudo-and-doas">Step 1 — sudo and doas</a><a href="/oscp/playbook/linux/#step-2--suidsgid-capabilities-and-acls" data-section-link="step-2--suidsgid-capabilities-and-acls">Step 2 — SUID/SGID, capabilities and ACLs</a><a href="/oscp/playbook/linux/#step-3--cron-systemd-and-privileged-consumers" data-section-link="step-3--cron-systemd-and-privileged-consumers">Step 3 — cron, systemd and privileged consumers</a><a href="/oscp/playbook/linux/#step-4--secrets-and-writable-inputs" data-section-link="step-4--secrets-and-writable-inputs">Step 4 — secrets and writable inputs</a><a href="/oscp/playbook/linux/#step-5--containers-and-nfs" data-section-link="step-5--containers-and-nfs">Step 5 — containers and NFS</a><a href="/oscp/playbook/linux/#step-6--kernel-and-application-candidates" data-section-link="step-6--kernel-and-application-candidates">Step 6 — kernel and application candidates</a><a href="/oscp/playbook/linux/#step-7--restricted-shell" data-section-link="step-7--restricted-shell">Step 7 — restricted shell</a><a href="/oscp/playbook/linux/#proof-and-next-action" data-section-link="proof-and-next-action">Proof and next action</a><a href="/oscp/playbook/linux/#quick-source-links" data-section-link="quick-source-links">Quick source links</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Active Directory sections" aria-controls="track-active-directory" aria-expanded="false">›</button><a href="/oscp/playbook/active-directory/">Active Directory</a></div><div id="track-active-directory" class="track-children" hidden><a href="/oscp/playbook/active-directory/#index" data-section-link="index">Index</a><a href="/oscp/playbook/active-directory/#tools" data-section-link="tools">Tools</a><a href="/oscp/playbook/active-directory/#domain-enumeration" data-section-link="domain-enumeration">Domain Enumeration</a><a href="/oscp/playbook/active-directory/#local-privilege-escalation" data-section-link="local-privilege-escalation">Local Privilege Escalation</a><a href="/oscp/playbook/active-directory/#lateral-movement" data-section-link="lateral-movement">Lateral Movement</a><a href="/oscp/playbook/active-directory/#domain-privilege-escalation" data-section-link="domain-privilege-escalation">Domain Privilege Escalation</a><a href="/oscp/playbook/active-directory/#domain-persistence" data-section-link="domain-persistence">Domain Persistence</a><a href="/oscp/playbook/active-directory/#cross-forest-attacks" data-section-link="cross-forest-attacks">Cross Forest Attacks</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Web applications sections" aria-controls="track-web" aria-expanded="false">›</button><a href="/oscp/playbook/web/">Web applications</a></div><div id="track-web" class="track-children" hidden><a href="/oscp/playbook/web/#immediate-command-sheet" data-section-link="immediate-command-sheet">Immediate command sheet</a><a href="/oscp/playbook/web/#step-2-authorization-idor-and-functions" data-section-link="step-2-authorization-idor-and-functions">Step 2: Authorization, IDOR and functions</a><a href="/oscp/playbook/web/#step-3-sql-injection" data-section-link="step-3-sql-injection">Step 3: SQL injection</a><a href="/oscp/playbook/web/#step-4-command-injection" data-section-link="step-4-command-injection">Step 4: Command injection</a><a href="/oscp/playbook/web/#step-5-upload-put-and-cms" data-section-link="step-5-upload-put-and-cms">Step 5: Upload, PUT and CMS</a><a href="/oscp/playbook/web/#step-6-traversal-and-file-inclusion" data-section-link="step-6-traversal-and-file-inclusion">Step 6: Traversal and file inclusion</a><a href="/oscp/playbook/web/#step-7-server-side-fetches-and-parsers" data-section-link="step-7-server-side-fetches-and-parsers">Step 7: Server-side fetches and parsers</a><a href="/oscp/playbook/web/#step-8-browser-side-attacks" data-section-link="step-8-browser-side-attacks">Step 8: Browser-side attacks</a><a href="/oscp/playbook/web/#step-9-tokens-apis-and-protocols" data-section-link="step-9-tokens-apis-and-protocols">Step 9: Tokens, APIs and protocols</a><a href="/oscp/playbook/web/#step-10-product-specific-paths" data-section-link="step-10-product-specific-paths">Step 10: Product-specific paths</a><a href="/oscp/playbook/web/#step-11-re-enumerate-after-a-confirmed-result" data-section-link="step-11-re-enumerate-after-a-confirmed-result">Step 11: Re-enumerate after a confirmed result</a></div></section><a class="nav-heading nav-heading-link" href="/oscp/playbook/reference/">Field reference</a><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Network Scan pages" aria-controls="imported-track-network-scan" aria-expanded="false">›</button><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></div><div id="imported-track-network-scan" class="track-children" hidden></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Services Exploitation pages" aria-controls="imported-track-services-exploitation" aria-expanded="false">›</button><a href="/oscp/playbook/reference/services-exploitation/">Services Exploitation</a></div><div id="imported-track-services-exploitation" class="track-children" hidden><a href="/oscp/playbook/reference/services-exploitation/21-ftp/">21 - FTP</a><a href="/oscp/playbook/reference/services-exploitation/25-465-587-smtp/">25, 465, 587 - SMTP</a><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a><a href="/oscp/playbook/reference/services-exploitation/88-kerberos/">88 - Kerberos</a><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a><a href="/oscp/playbook/reference/services-exploitation/110-995-pop/">110, 995 - POP</a><a href="/oscp/playbook/reference/services-exploitation/111-nfs-rpc/">111 - NFS/RPC</a><a href="/oscp/playbook/reference/services-exploitation/135-593-msrpc/">135, 593 - MSRPC</a><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/">139, 445 - SMB</a><a href="/oscp/playbook/reference/services-exploitation/143-993-imap/">143, 993 - IMAP</a><a href="/oscp/playbook/reference/services-exploitation/161-snmp/">161 - SNMP</a><a href="/oscp/playbook/reference/services-exploitation/389-636-3268-3269-ldap/">389, 636, 3268, 3269 - LDAP</a><a href="/oscp/playbook/reference/services-exploitation/3306-mysql/">3306 - Mysql</a><a href="/oscp/playbook/reference/services-exploitation/5432-postgres/">5432 - Postgres</a><a href="/oscp/playbook/reference/services-exploitation/27017-mongodb/">27017 - MongoDB</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Brute Forcing pages" aria-controls="imported-track-brute-forcing" aria-expanded="false">›</button><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></div><div id="imported-track-brute-forcing" class="track-children" hidden></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Transfer Files pages" aria-controls="imported-track-transfer-files" aria-expanded="false">›</button><a href="/oscp/playbook/reference/transfer-files/">Transfer Files</a></div><div id="imported-track-transfer-files" class="track-children" hidden><a href="/oscp/playbook/reference/transfer-files/windows-downloads/">Windows Downloads</a><a href="/oscp/playbook/reference/transfer-files/windows-uploads/">Windows Uploads</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Shells pages" aria-controls="imported-track-shells" aria-expanded="false">›</button><a href="/oscp/playbook/reference/shells/">Shells</a></div><div id="imported-track-shells" class="track-children" hidden><a href="/oscp/playbook/reference/shells/reverse-bind-shells/">Reverse/Bind Shells</a><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Extra tools to obtain pages" aria-controls="imported-track-tools" aria-expanded="true">›</button><a href="/oscp/playbook/reference/tools/" aria-current="page">Extra tools to obtain</a></div><div id="imported-track-tools" class="track-children"></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Public exploit finder pages" aria-controls="imported-track-public-exploit-finder" aria-expanded="false">›</button><a href="/oscp/playbook/reference/public-exploit-finder/">Public exploit finder</a></div><div id="imported-track-public-exploit-finder" class="track-children" hidden></div></section><a class="nav-heading nav-heading-link" href="/oscp/playbook/archive/">Archive</a><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Web Application Attacks pages" aria-controls="imported-track-web-application-attacks" aria-expanded="false">›</button><a href="/oscp/playbook/archive/web-application-attacks/">Web Application Attacks</a></div><div id="imported-track-web-application-attacks" class="track-children" hidden><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/">SQL Injection</a><a href="/oscp/playbook/archive/web-application-attacks/file-inclusion-vulnerabilty/">File Inclusion Vulnerabilty</a><a href="/oscp/playbook/archive/web-application-attacks/command-injection/">Command Injection</a><a href="/oscp/playbook/archive/web-application-attacks/client-side-attacks/">Client-Side Attacks</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Privilege Escalation pages" aria-controls="imported-track-privilege-escalation" aria-expanded="false">›</button><a href="/oscp/playbook/archive/privilege-escalation/">Privilege Escalation</a></div><div id="imported-track-privilege-escalation" class="track-children" hidden><a href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/">Manual Enumeration</a><a class="nested-child" href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/windows-enumeration/">Windows Enumeration</a><a class="nested-child" href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/linux-enumeration/">Linux Enumeration</a><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></div></section><section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label="Toggle Active Directory pages" aria-controls="imported-track-active-directory" aria-expanded="false">›</button><a href="/oscp/playbook/archive/active-directory/">Active Directory</a></div><div id="imported-track-active-directory" class="track-children" hidden><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/">AD Manual Enumeration</a><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/">AD Automatic Enumeration</a><a href="/oscp/playbook/archive/active-directory/ad-authentication/">AD Authentication</a><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/">AD Lateral Movement</a><a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/">AD Attacking Kerberos</a><a href="/oscp/playbook/archive/active-directory/hash-cracking-techniques/">Hash Cracking Techniques</a></div></section><a class="nav-home" href="/oscp/playbook/archive/misc/">Study guides</a></nav></details><main id="content"><div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div><div id="results" hidden role="region" aria-label="Playbook search results"></div><p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a> / <a href="/oscp/playbook/reference/">Field reference</a> / Extra tools to obtain</p><p class="snapshot-note"><strong>Historical field note.</strong> Preserved from the November 15 NSTSec snapshot; check current tool syntax and exam rules before use.</p><details class="mobile-page-toc"><summary>On this page</summary><nav aria-label="Current page contents"><a class="toc-parent" href="#1-prepare-the-workspace">1. Prepare the workspace</a><a class="toc-parent" href="#2-install-tools-used-on-kali">2. Install tools used on Kali</a><a class="toc-child" href="#check-tools-normally-bundled-with-kali">Check tools normally bundled with Kali</a><a class="toc-child" href="#autorecon">AutoRecon</a><a class="toc-child" href="#enum4linux-ng">enum4linux-ng</a><a class="toc-child" href="#seclists">SecLists</a><a class="toc-child" href="#ldapdomaindump">ldapdomaindump</a><a class="toc-child" href="#chisel">Chisel</a><a class="toc-parent" href="#3-prepare-tools-delivered-to-targets">3. Prepare tools delivered to targets</a><a class="toc-child" href="#prepare-the-packaged-peas-artifacts">Prepare the packaged PEAS artifacts</a><a class="toc-child" href="#pspy">pspy</a><a class="toc-child" href="#privesccheck">PrivescCheck</a><a class="toc-child" href="#accesschk">AccessChk</a><a class="toc-child" href="#sharphound">SharpHound</a><a class="toc-child" href="#stage-only-the-files-selected-for-a-target">Stage only the files selected for a target</a><a class="toc-parent" href="#4-optional-tools-and-configuration">4. Optional tools and configuration</a><a class="toc-child" href="#reusable-profiles-endpoints-and-packaged-files">Reusable profiles, endpoints and packaged files</a><a class="toc-child" href="#kali-alternatives">Kali alternatives</a><a class="toc-child" href="#linux-alternatives">Linux alternatives</a><a class="toc-child" href="#windows-alternatives-and-builds">Windows alternatives and builds</a><a class="toc-child" href="#local-services-and-windows-features">Local services and Windows features</a><a class="toc-child" href="#conditional-sources-and-wordlists">Conditional sources and wordlists</a><a class="toc-parent" href="#5-verify-preparation">5. Verify preparation</a><a class="toc-parent" href="#network-scan">Network Scan</a><a class="toc-parent" href="#services-exploitation">Services Exploitation</a><a class="toc-parent" href="#web-application-attacks">Web Application Attacks</a><a class="toc-parent" href="#brute-forcing">Brute Forcing</a><a class="toc-parent" href="#privilege-escalation">Privilege Escalation</a><a class="toc-parent" href="#active-directory">Active Directory</a><a class="toc-parent" href="#transfer-files">Transfer Files</a><a class="toc-parent" href="#shells">Shells</a></nav></details><article><h1 id="extra-tools-to-obtain">Extra tools to obtain</h1>
+<p>Prepare Kali once, then return to the linked procedure when you need a tool. All Bash blocks on this page run <strong>inside Kali</strong>, unless a block is explicitly labelled for a Windows build machine. Internet access is needed for installation and downloads; no setup block scans or authenticates to a target.</p>
+<p>Complete sections 1–3 for the baseline. Section 4 contains alternatives, legacy sources and tools that need additional configuration: prepare only those you choose. An existing checkout should be reviewed/updated deliberately; skip its <code>git clone</code> rather than cloning over it. A failed download or build is unfinished preparation, not a usable tool.</p>
+<h2 id="1-prepare-the-workspace">1. Prepare the workspace</h2>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools"/{repos,venvs,downloads,bin,config,receivers,artifacts/{linux/{x64,x86},windows/{x64,x86}}}</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work"</span></span>
+<span class="line"><span style="color:#D73A49">export</span><span style="color:#24292E"> PATH</span><span style="color:#D73A49">=</span><span style="color:#032F62">"</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin:</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/.local/bin:</span><span style="color:#24292E">$PATH</span><span style="color:#032F62">"</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> update</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> git</span><span style="color:#032F62"> curl</span><span style="color:#032F62"> unzip</span><span style="color:#032F62"> file</span><span style="color:#032F62"> bzip2</span><span style="color:#032F62"> python3-venv</span><span style="color:#032F62"> pipx</span><span style="color:#032F62"> peass</span></span>
+</code></pre>
+<p>Keep source checkouts in <code>repos</code>, isolated Python environments in <code>venvs</code>, archives in <code>downloads</code>, Kali executables in <code>bin</code> and deliverable files in <code>artifacts</code>. The PATH change applies to this shell; add the same export once to <code>~/.zshrc</code> (or your actual shell's startup file) if you want it in future terminals. Explicit paths below also work without changing PATH.</p>
+<p>Prefer Kali packages when available. A project with extra Python dependencies needs its own virtual environment; do not use <code>sudo pip</code> or override Kali's externally managed Python environment. <a href="https://pipx.pypa.io/stable/">Python application isolation</a>.</p>
+<h2 id="2-install-tools-used-on-kali">2. Install tools used on Kali</h2>
+<p>Install the baseline's shared Kali packages together. Existing packages are retained or updated by APT; review its proposed changes before accepting.</p>
+<h3 id="check-tools-normally-bundled-with-kali">Check tools normally bundled with Kali</h3>
+<p>Tools such as ffuf, Nmap, NetExec and Impacket are still used throughout these notes. Being bundled with the standard Kali toolset does not guarantee availability on a minimal, older or customized VM:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">command</span><span style="color:#005CC5"> -v</span><span style="color:#032F62"> ffuf</span><span style="color:#032F62"> nmap</span><span style="color:#032F62"> nxc</span><span style="color:#032F62"> impacket-mssqlclient</span></span>
+<span class="line"><span style="color:#6F42C1">ffuf</span><span style="color:#005CC5"> -V</span></span>
+</code></pre>
+<p>If a command is missing, install its package from the lookup below; for example:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> ffuf</span></span>
+</code></pre>
+<details id="note-option-1">
+<summary>Bundled Kali tools used in the notes — packages and owning pages</summary>
+<p>This lookup describes the standard Kali default toolset and base system, not every optional Kali package or every possible image. Package availability and actual installation are separate checks. Install only the missing package you need.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool / family</th><th>Kali package</th><th>Used in these notes</th></tr></thead><tbody><tr><td>Apache HTTP Server</td><td><code>apache2</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/file-inclusion-vulnerabilty/">File Inclusion Vulnerabilty</a></td></tr><tr><td>Bash</td><td><code>bash</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>BIND tools: dig and host</td><td><code>bind9-dnsutils</code>, <code>bind9-host</code></td><td><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a></td></tr><tr><td>BusyBox</td><td><code>busybox</code></td><td><a href="/oscp/playbook/reference/transfer-files/">Transfer Files</a></td></tr><tr><td>CeWL</td><td><code>cewl</code></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td>creddump7</td><td><code>creddump7</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>Crunch</td><td><code>crunch</code></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td>curl</td><td><code>curl</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>DIRB</td><td><code>dirb</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>dpkg</td><td><code>dpkg</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/linux-enumeration/">Linux Enumeration</a></td></tr><tr><td>enum4linux</td><td><code>enum4linux</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>Evil-WinRM</td><td><code>evil-winrm</code></td><td><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/">AD Lateral Movement</a></td></tr><tr><td>ffuf</td><td><code>ffuf</code></td><td><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a></td></tr><tr><td>FTP client</td><td><code>ftp</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>GNU coreutils</td><td><code>coreutils</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>GNU findutils</td><td><code>findutils</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>GNU grep</td><td><code>grep</code></td><td><a href="/oscp/playbook/reference/services-exploitation/389-636-3268-3269-ldap/">389, 636, 3268, 3269 - LDAP</a></td></tr><tr><td>GNU sed</td><td><code>sed</code></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td>Gobuster</td><td><code>gobuster</code></td><td><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a></td></tr><tr><td>Hashcat</td><td><code>hashcat</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>Hydra</td><td><code>hydra</code></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td>Impacket examples</td><td><code>python3-impacket</code>, <code>impacket-scripts</code></td><td><a href="/oscp/playbook/reference/services-exploitation/135-593-msrpc/">135, 593 - MSRPC</a></td></tr><tr><td>iproute2: ip and ss</td><td><code>iproute2</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/linux-enumeration/">Linux Enumeration</a></td></tr><tr><td>John the Ripper and kirbi2john</td><td><code>john</code></td><td><a href="/oscp/playbook/reference/services-exploitation/389-636-3268-3269-ldap/">389, 636, 3268, 3269 - LDAP</a></td></tr><tr><td>kmod: lsmod and modinfo</td><td><code>kmod</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/manual-enumeration/linux-enumeration/">Linux Enumeration</a></td></tr><tr><td>ldap3</td><td><code>python3-ldap3</code></td><td><a href="/oscp/playbook/reference/services-exploitation/389-636-3268-3269-ldap/">389, 636, 3268, 3269 - LDAP</a></td></tr><tr><td>linPEAS</td><td><code>peass</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td>Linux capabilities: getcap</td><td><code>libcap2-bin</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td>Masscan</td><td><code>masscan</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>Medusa</td><td><code>medusa</code></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td>Metasploit / msfvenom / Meterpreter</td><td><code>metasploit-framework</code></td><td><a href="/oscp/playbook/reference/services-exploitation/3306-mysql/">3306 - Mysql</a></td></tr><tr><td>Mimikatz</td><td><code>mimikatz</code></td><td><a href="/oscp/playbook/archive/active-directory/ad-authentication/">AD Authentication</a></td></tr><tr><td>mkpasswd</td><td><code>whois</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td>MySQL client</td><td><code>mariadb-client</code></td><td><a href="/oscp/playbook/reference/services-exploitation/3306-mysql/">3306 - Mysql</a></td></tr><tr><td>NBTscan</td><td><code>nbtscan</code></td><td><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/">139, 445 - SMB</a></td></tr><tr><td>Net-SNMP: snmpwalk</td><td><code>snmp</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>net-tools: ifconfig and route</td><td><code>net-tools</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/file-inclusion-vulnerabilty/">File Inclusion Vulnerabilty</a></td></tr><tr><td>Netcat</td><td><code>netcat-traditional</code>, <code>windows-binaries</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>NetExec</td><td><code>netexec</code></td><td><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/">139, 445 - SMB</a></td></tr><tr><td>NFS utilities: showmount</td><td><code>nfs-common</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>Nikto</td><td><code>nikto</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>Nmap and NSE</td><td><code>nmap</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>Nuclei</td><td><code>nuclei</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>onesixtyone</td><td><code>onesixtyone</code></td><td><a href="/oscp/playbook/reference/services-exploitation/161-snmp/">161 - SNMP</a></td></tr><tr><td>OpenLDAP: ldapsearch</td><td><code>ldap-utils</code></td><td><a href="/oscp/playbook/reference/services-exploitation/389-636-3268-3269-ldap/">389, 636, 3268, 3269 - LDAP</a></td></tr><tr><td>OpenSSH: ssh and scp</td><td><code>openssh-client</code></td><td><a href="/oscp/playbook/reference/services-exploitation/">Services Exploitation</a></td></tr><tr><td>OpenSSL</td><td><code>openssl</code></td><td><a href="/oscp/playbook/reference/services-exploitation/25-465-587-smtp/">25, 465, 587 - SMTP</a></td></tr><tr><td>Passing-the-hash toolkit</td><td><code>passing-the-hash</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>Pentestmonkey PHP reverse shell</td><td><code>webshells</code></td><td><a href="/oscp/playbook/reference/shells/reverse-bind-shells/">Reverse/Bind Shells</a></td></tr><tr><td>PHP</td><td><code>php</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>PostgreSQL: psql</td><td><code>postgresql-client</code></td><td><a href="/oscp/playbook/reference/services-exploitation/5432-postgres/">5432 - Postgres</a></td></tr><tr><td>PowerUp</td><td><code>powersploit</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>PowerView</td><td><code>powersploit</code></td><td><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/">AD Manual Enumeration</a></td></tr><tr><td>ProxyChains-NG</td><td><code>proxychains4</code></td><td><a href="/oscp/playbook/reference/shells/reverse-bind-shells/">Reverse/Bind Shells</a></td></tr><tr><td>pwdump / fgdump (legacy tool directory)</td><td><code>windows-binaries</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>Python</td><td><code>python3</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>rdesktop</td><td><code>rdesktop</code></td><td><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/">AD Lateral Movement</a></td></tr><tr><td>Redis CLI</td><td><code>redis-tools</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/">SQL Injection</a></td></tr><tr><td>rpcclient and smbclient</td><td><code>smbclient</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>Ruby</td><td><code>ruby</code></td><td><a href="/oscp/playbook/reference/transfer-files/">Transfer Files</a></td></tr><tr><td>samdump2</td><td><code>samdump2</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>SearchSploit / Exploit-DB</td><td><code>exploitdb</code></td><td><a href="/oscp/playbook/reference/services-exploitation/">Services Exploitation</a></td></tr><tr><td>SMBMap</td><td><code>smbmap</code></td><td><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/">139, 445 - SMB</a></td></tr><tr><td>Socat</td><td><code>socat</code></td><td><a href="/oscp/playbook/reference/transfer-files/">Transfer Files</a></td></tr><tr><td>SQLite CLI</td><td><code>sqlite3</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/">SQL Injection</a></td></tr><tr><td>sqsh</td><td><code>sqsh</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/">SQL Injection</a></td></tr><tr><td>sudo</td><td><code>sudo</code></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr><tr><td>systemd: systemctl</td><td><code>systemd</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td>Telnet</td><td><code>telnet</code></td><td><a href="/oscp/playbook/reference/services-exploitation/21-ftp/">21 - FTP</a></td></tr><tr><td>UPX</td><td><code>upx-ucl</code></td><td><a href="/oscp/playbook/reference/transfer-files/windows-downloads/">Windows Downloads</a></td></tr><tr><td>util-linux: mount, lsblk, namei and su</td><td><code>util-linux</code></td><td><a href="/oscp/playbook/reference/services-exploitation/111-nfs-rpc/">111 - NFS/RPC</a></td></tr><tr><td>Wapiti</td><td><code>wapiti</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>Wfuzz</td><td><code>wfuzz</code></td><td><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a></td></tr><tr><td>Wget</td><td><code>wget</code></td><td><a href="/oscp/playbook/reference/services-exploitation/21-ftp/">21 - FTP</a></td></tr><tr><td>WhatWeb</td><td><code>whatweb</code></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td>WHOIS</td><td><code>whois</code></td><td><a href="/oscp/playbook/reference/services-exploitation/53-dns/">53 - DNS</a></td></tr><tr><td>winPEAS</td><td><code>peass</code></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td>WPScan</td><td><code>wpscan</code></td><td><a href="/oscp/playbook/archive/web-application-attacks/">Web Application Attacks</a></td></tr></tbody></table>
+</details>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> autorecon</span><span style="color:#032F62"> enum4linux-ng</span><span style="color:#032F62"> sslscan</span><span style="color:#032F62"> smbclient</span><span style="color:#032F62"> snmp</span><span style="color:#032F62"> nfs-common</span><span style="color:#032F62"> seclists</span><span style="color:#032F62"> python3-ldapdomaindump</span><span style="color:#032F62"> sharphound</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/network-scan/#setup-autorecon">AutoRecon</a> · <a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#setup-enum4linux-ng">enum4linux-ng</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-seclists">SecLists</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-ldapdomaindump">ldapdomaindump</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-sharphound">SharpHound</a></p>
+<h3 id="autorecon">AutoRecon</h3>
+<p>Runs on Kali. Use the existing selected-plugin profile; installation does not select a safe scan profile automatically. <a href="https://github.com/AutoRecon/AutoRecon">Upstream</a>.</p>
+<p><strong>Create the shared AutoRecon profile once.</strong> Keep an existing reviewed file, or choose a new filename and use that same path in your runs.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config"</span></span>
+<span class="line"><span style="color:#24292E">( </span><span style="color:#005CC5">set</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> noclobber</span></span>
+<span class="line"><span style="color:#6F42C1">cat</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/autorecon.toml"</span><span style="color:#D73A49"> &#x3C;&#x3C;</span><span style="color:#032F62">'EOF'</span></span>
+<span class="line"><span style="color:#032F62">exclude-tags = "default"</span></span>
+<span class="line"><span style="color:#032F62">port-scans = "top-tcp-ports,all-tcp-ports"</span></span>
+<span class="line"><span style="color:#032F62">service-scans = "curl,curl-robots,ssl-scan,enum4linux,smbclient,snmpwalk,showmount"</span></span>
+<span class="line"><span style="color:#032F62">reports = "markdown"</span></span>
+<span class="line"><span style="color:#032F62">max-scans = 8</span></span>
+<span class="line"><span style="color:#032F62">max-port-scans = 2</span></span>
+<span class="line"></span>
+<span class="line"><span style="color:#032F62">[enum4linux]</span></span>
+<span class="line"><span style="color:#032F62">tool = "enum4linux-ng"</span></span>
+<span class="line"><span style="color:#032F62">EOF</span></span>
+<span class="line"><span style="color:#24292E">)</span></span>
+</code></pre>
+<p>Excluding the default tag disables its automatic plugin selection; the explicitly listed port/service/report plugins override that exclusion. Without this guard, additional default-tagged plugins can still run. This uses installed plugins, with no custom plugin directory or Python launcher. Eight total scans/two port scans are an initial concurrency limit, not a speed guarantee. Nmap timing stays at AutoRecon's default. Review local global settings and generated commands if customized. A missing plugin/dependency is a setup failure, not a negative result. <a href="https://github.com/AutoRecon/AutoRecon/wiki/Usage">Configuration and plugin controls</a>.</p>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">autorecon</span><span style="color:#005CC5"> --version</span></span>
+<span class="line"><span style="color:#6F42C1">autorecon</span><span style="color:#005CC5"> --config</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/autorecon.toml"</span><span style="color:#005CC5"> --list</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/network-scan/#autorecon-automatic-service-follow-up">Use AutoRecon</a> · <a href="/oscp/playbook/reference/network-scan/#setup-autorecon">Setup source</a></p>
+<h3 id="enum4linux-ng">enum4linux-ng</h3>
+<p>Runs on Kali. SMB/RPC inventory; do not duplicate an already complete pass. <a href="https://github.com/cddmp/enum4linux-ng">Upstream</a>.</p>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">enum4linux-ng</span><span style="color:#005CC5"> -h</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#smbrpc-inventory-enum4linux-ng">Use enum4linux-ng</a> · <a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#setup-enum4linux-ng">Setup source</a></p>
+<h3 id="seclists">SecLists</h3>
+<p>Shared wordlists used by the web/password procedures. Available as a Kali package but not guaranteed by the default toolset; inspect the selected file and its size. <a href="https://github.com/danielmiessler/SecLists">Upstream</a>.</p>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> /usr/share/seclists/Discovery/Web-Content/raft-medium-directories.txt</span></span>
+<span class="line"><span style="color:#6F42C1">ls</span><span style="color:#032F62"> /usr/share/seclists/Passwords</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use SecLists</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-seclists">Setup source</a></p>
+<h3 id="ldapdomaindump">ldapdomaindump</h3>
+<p>Runs on Kali. Readable LDAP inventory; credentials/connectivity are supplied only when using the procedure. <a href="https://github.com/dirkjanm/ldapdomaindump">Upstream</a>.</p>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">ldapdomaindump</span><span style="color:#005CC5"> --help</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#readable-inventory-from-kali-ldapdomaindump">Use ldapdomaindump</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-ldapdomaindump">Setup source</a></p>
+<h3 id="chisel">Chisel</h3>
+<p>Matched upstream 1.12.0 amd64 builds for Kali/Linux and Windows. Use this explicit path if a different Kali-packaged version is installed; keep both tunnel ends on the chosen release. <a href="https://github.com/jpillora/chisel/releases">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_linux_amd64.gz</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/chisel-linux.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">gzip</span><span style="color:#005CC5"> -dc</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/chisel-linux.gz"</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/chisel"</span></span>
+<span class="line"><span style="color:#6F42C1">chmod</span><span style="color:#032F62"> u+x</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/chisel"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/chisel"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/x64/chisel"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/jpillora/chisel/releases/download/v1.12.0/chisel_1.12.0_windows_amd64.zip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/chisel-windows.zip"</span></span>
+<span class="line"><span style="color:#6F42C1">unzip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/chisel-windows.zip"</span><span style="color:#005CC5"> -d</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/chisel"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">"</span><span style="color:#24292E">$HOME</span><span style="color:#6F42C1">/oscp/tools/bin/chisel"</span><span style="color:#005CC5"> --version</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/chisel/"</span><span style="color:#005CC5">*</span><span style="color:#032F62">.exe</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/reverse-bind-shells/#chisel">Use Chisel</a> · <a href="/oscp/playbook/reference/shells/reverse-bind-shells/#setup-chisel">Setup source</a></p>
+<h2 id="3-prepare-tools-delivered-to-targets">3. Prepare tools delivered to targets</h2>
+<p>These commands prepare files on Kali. They do <strong>not</strong> run the Windows/Linux collectors against a target. Match the target's OS, architecture and runtime before copying a file; an artifact directory name is not proof of compatibility.</p>
+<h3 id="prepare-the-packaged-peas-artifacts">Prepare the packaged PEAS artifacts</h3>
+<p>PEAS is supplied by the shared <code>peass</code> package above. Copy the script and architecture-specific executables without changing the installed package:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/peass/linpeas/linpeas.sh</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/linpeas.sh"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/peass/winpeas/winPEASx64.exe</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/winPEASx64.exe"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/peass/winpeas/winPEASx86.exe</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x86/winPEASx86.exe"</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/"{x64/winPEASx64.exe,x86/winPEASx86.exe}</span></span>
+</code></pre>
+<p>Use the existing <a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#first-pass-identity-delegated-commands-and-privileged-consumers">Linux first pass</a> or <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#first-pass-choose-a-finding-to-verify">Windows first pass</a> to select a run. PEAS findings still need manual verification. If a package path changes, inspect <code>dpkg -L peass</code>; do not substitute an unrelated executable silently.</p>
+<h3 id="pspy">pspy</h3>
+<p>Runs on a Linux x64 target. Static upstream binary; choose pspy32 for i386. Only its help is suitable for a local preparation check; monitoring belongs to the target procedure. <a href="https://github.com/DominicBreuker/pspy">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/DominicBreuker/pspy/releases/download/v1.2.1/pspy64</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/x64/pspy64"</span></span>
+<span class="line"><span style="color:#6F42C1">chmod</span><span style="color:#032F62"> u+x</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/x64/pspy64"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/x64/pspy64"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#watch-a-recurring-process-pspy">Use pspy</a> · <a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#setup-pspy">Setup source</a></p>
+<h3 id="privesccheck">PrivescCheck</h3>
+<p>Runs in Windows PowerShell on the target. Download the standalone release, not an incomplete development source tree. File presence is not target execution validation. <a href="https://github.com/itm4n/PrivescCheck">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/itm4n/PrivescCheck/releases/latest/download/PrivescCheck.ps1</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/PrivescCheck.ps1"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/PrivescCheck.ps1"</span></span>
+<span class="line"><span style="color:#6F42C1">head</span><span style="color:#005CC5"> -n</span><span style="color:#005CC5"> 3</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/PrivescCheck.ps1"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#privesccheck-alternative-permissionconfiguration-assessment">Use PrivescCheck</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-privesccheck">Setup source</a></p>
+<h3 id="accesschk">AccessChk</h3>
+<p>Windows native binaries. Keep the extracted package and select accesschk.exe for x86 or accesschk64.exe for x64; read the bundled EULA. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://download.sysinternals.com/files/AccessChk.zip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/AccessChk.zip"</span></span>
+<span class="line"><span style="color:#6F42C1">unzip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/AccessChk.zip"</span><span style="color:#005CC5"> -d</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/accesschk"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/accesschk/accesschk64.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#accesschk-validate-the-exact-object">Use AccessChk</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-accesschk">Setup source</a></p>
+<h3 id="sharphound">SharpHound</h3>
+<p>Runs on a Windows collection host. Keep companion files and match the collector to the installed BloodHound CE ingestion version. <a href="https://github.com/SpecterOps/SharpHound">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">cp</span><span style="color:#005CC5"> -a</span><span style="color:#032F62"> /usr/share/sharphound</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/sharphound/SharpHound.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#relationship-graph-sharphound-and-bloodhound-ce">Use SharpHound</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-sharphound">Setup source</a></p>
+<h3 id="stage-only-the-files-selected-for-a-target">Stage only the files selected for a target</h3>
+<p>Replace <code>TARGET</code> with your private working label. Create this directory only when preparing that host; it is separate from the reusable tool store.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/"{staging,evidence}</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/linpeas.sh"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/staging/"</span></span>
+<span class="line"><span style="color:#6F42C1">sha256sum</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/staging/linpeas.sh"</span></span>
+</code></pre>
+<p>For a Windows host, choose its matching files instead. Keep complete companion directories together, especially SharpHound and <code>native/scripts/ad-map</code>. Use the existing <a href="/oscp/playbook/reference/transfer-files/">transfer instructions</a> from the selected staging directory; do not serve your entire tool or evidence store. Compare the transferred file's hash where supported.</p>
+<h2 id="4-optional-tools-and-configuration">4. Optional tools and configuration</h2>
+<p>These are alternatives or conditional additions, not another mandatory installation pass. Setup is shared with the owning track; <strong>Use</strong> links return to its operational commands. Windows-source builds require a separate compatible Windows build environment, not merely a source clone on Kali.</p>
+<h3 id="reusable-profiles-endpoints-and-packaged-files">Reusable profiles, endpoints and packaged files</h3>
+<p>These are shared recipes from the owning procedures, including stock tools. Prepare static files once. Server startup and per-host receiving directories remain conditional; do not run every listener during baseline preparation.</p>
+<details id="prepare-config-samba-legacy">
+<summary>Configure Legacy Samba client profile</summary>
+<p>Optional Kali client profile for an evidenced SMB1/NT1-only endpoint. It is not needed for the normal SMB procedure and does not modify <code>/etc/samba/smb.conf</code>. <a href="https://www.samba.org/samba/docs/current/man-html/smb.conf.5.html">Samba client configuration</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> smbclient</span><span style="color:#032F62"> samba-common-bin</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config"</span></span>
+<span class="line"><span style="color:#24292E">( </span><span style="color:#005CC5">set</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> noclobber</span></span>
+<span class="line"><span style="color:#6F42C1">cat</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/smb-legacy.conf"</span><span style="color:#D73A49"> &#x3C;&#x3C;</span><span style="color:#032F62">'EOF'</span></span>
+<span class="line"><span style="color:#032F62">[global]</span></span>
+<span class="line"><span style="color:#032F62">client min protocol = NT1</span></span>
+<span class="line"><span style="color:#032F62">client max protocol = SMB3</span></span>
+<span class="line"><span style="color:#032F62">EOF</span></span>
+<span class="line"><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6F42C1">testparm</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/smb-legacy.conf"</span></span>
+</code></pre>
+<p>Keep normal defaults for modern endpoints. Pass this file with <code>smbclient -s</code> only for the selected compatibility check; protocol negotiation and authentication are separate issues. The profile does not enable NTLMv1 or prove that credentials work. Keep an existing reviewed file rather than overwriting it.</p>
+<p><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#solution">Use Legacy Samba client profile</a> · <a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#config-samba-legacy">Setup source</a></p>
+</details>
+<details id="prepare-config-kali-ssh">
+<summary>Configure Kali SSH endpoint</summary>
+<p>Optional Kali endpoint for the existing SCP and Plink reverse-forward procedures. Use your ordinary Kali account; neither root login nor a global trust change is required. <a href="https://man.openbsd.org/sshd_config">OpenSSH server configuration</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> openssh-server</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> sshd</span><span style="color:#005CC5"> -t</span></span>
+<span class="line"><span style="color:#6F42C1">ssh-keygen</span><span style="color:#005CC5"> -lf</span><span style="color:#032F62"> /etc/ssh/ssh_host_ed25519_key.pub</span></span>
+</code></pre>
+<p>The syntax check must succeed. Record/compare the server key fingerprint when connecting; the fingerprint is host-specific and stays private. Start the service only when that workflow needs it:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> systemctl</span><span style="color:#032F62"> start</span><span style="color:#032F62"> ssh.service</span></span>
+<span class="line"><span style="color:#6F42C1">systemctl</span><span style="color:#032F62"> is-active</span><span style="color:#032F62"> ssh.service</span></span>
+<span class="line"><span style="color:#6F42C1">ss</span><span style="color:#005CC5"> -ltn</span><span style="color:#032F62"> '( sport = :22 )'</span></span>
+</code></pre>
+<p>The intended host must be able to reach the endpoint. An active service/listener does not prove remote reachability or successful authentication. If forwarding is denied by policy, review the specific SSH restriction rather than enabling root login. Stop it only if you started it solely for the finished task:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> systemctl</span><span style="color:#032F62"> stop</span><span style="color:#032F62"> ssh.service</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/transfer-files/#ssh-server">Use Kali SSH endpoint</a> · <a href="/oscp/playbook/reference/transfer-files/#config-kali-ssh">Setup source</a></p>
+</details>
+<details id="prepare-config-windows-support-files"><summary>Prepare packaged Windows support files when selected</summary>
+<p>PowerUp, PowerView, Mimikatz and Windows Netcat are used in the existing tracks. Prepare only the files selected for a procedure; match architecture and access requirements. These commands copy files on Kali without executing them. <a href="https://www.kali.org/tools/powersploit/">Kali PowerSploit</a>, <a href="https://www.kali.org/tools/mimikatz/">Mimikatz</a> and <a href="https://www.kali.org/tools/windows-binaries/">Windows binaries</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> windows-binaries</span><span style="color:#032F62"> powersploit</span><span style="color:#032F62"> mimikatz</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/"{powersploit,mimikatz}</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/windows-resources/binaries/nc.exe</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x86/nc.exe"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/windows-resources/powersploit/Privesc/PowerUp.ps1</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/powersploit/"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/windows-resources/powersploit/Recon/PowerView.ps1</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/powersploit/"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#005CC5"> -a</span><span style="color:#032F62"> /usr/share/windows-resources/mimikatz/Win32</span><span style="color:#032F62"> /usr/share/windows-resources/mimikatz/x64</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/mimikatz/"</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x86/nc.exe"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/mimikatz/"{Win32,x64}/mimikatz.exe</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/powersploit/PowerUp.ps1"</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/powersploit/PowerView.ps1"</span></span>
+</code></pre>
+<p>Keep the matching complete Mimikatz directory together. Return to <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#first-pass-choose-a-finding-to-verify">PowerUp</a>, <a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#users--groups--computers">PowerView</a>, or <a href="/oscp/playbook/archive/active-directory/ad-authentication/#dumping-ntlm-hashes-and-plaintext-credentials">credential-access prerequisites</a> for actual use. Use <a href="/oscp/playbook/reference/tools/#stage-only-the-files-selected-for-a-target">target staging</a> before transfer. File checks do not establish Windows execution.</p>
+<p><a href="/oscp/playbook/reference/transfer-files/windows-downloads/#windows-downloads-with-exe2hex-and-powershell">Use Packaged Windows support files</a> · <a href="/oscp/playbook/reference/transfer-files/windows-downloads/#config-windows-support-files">Setup source</a></p>
+</details>
+<details id="prepare-config-http-receiver">
+<summary>Configure HTTP file receiver</summary>
+<p>Optional Kali HTTP receiver for the existing .NET UploadFile method. Prepare the PHP endpoint once; select a separate receiving directory and listen address for each use. This uses a foreground PHP server, not a change to the global Apache webroot. <a href="https://www.php.net/manual/en/features.file-upload.post-method.php">PHP upload handling</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> php-cli</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/receivers/http"</span></span>
+<span class="line"><span style="color:#24292E">( </span><span style="color:#005CC5">set</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> noclobber</span></span>
+<span class="line"><span style="color:#6F42C1">cat</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/receivers/http/upload.php"</span><span style="color:#D73A49"> &#x3C;&#x3C;</span><span style="color:#032F62">'PHP'</span></span>
+<span class="line"><span style="color:#032F62">&#x3C;?php</span></span>
+<span class="line"><span style="color:#032F62">$directory = getenv('OSCP_UPLOAD_DIR');</span></span>
+<span class="line"><span style="color:#032F62">if (!$directory || !is_dir($directory) || !isset($_FILES['file']) || $_FILES['file']['error'] !== UPLOAD_ERR_OK) {</span></span>
+<span class="line"><span style="color:#032F62">    http_response_code(400);</span></span>
+<span class="line"><span style="color:#032F62">    exit('Invalid upload');</span></span>
+<span class="line"><span style="color:#032F62">}</span></span>
+<span class="line"><span style="color:#032F62">$name = basename($_FILES['file']['name']);</span></span>
+<span class="line"><span style="color:#032F62">$destination = $directory . DIRECTORY_SEPARATOR . $name;</span></span>
+<span class="line"><span style="color:#032F62">if ($name === '' || file_exists($destination)) {</span></span>
+<span class="line"><span style="color:#032F62">    http_response_code(409);</span></span>
+<span class="line"><span style="color:#032F62">    exit('Choose a new filename');</span></span>
+<span class="line"><span style="color:#032F62">}</span></span>
+<span class="line"><span style="color:#032F62">if (!move_uploaded_file($_FILES['file']['tmp_name'], $destination)) {</span></span>
+<span class="line"><span style="color:#032F62">    http_response_code(500);</span></span>
+<span class="line"><span style="color:#032F62">    exit('Upload failed');</span></span>
+<span class="line"><span style="color:#032F62">}</span></span>
+<span class="line"><span style="color:#032F62">echo 'Saved';</span></span>
+<span class="line"><span style="color:#032F62">PHP</span></span>
+<span class="line"><span style="color:#24292E">)</span></span>
+<span class="line"><span style="color:#6F42C1">php</span><span style="color:#005CC5"> -l</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/receivers/http/upload.php"</span></span>
+</code></pre>
+<p>Keep an existing reviewed script, or choose a different endpoint directory. When needed, replace <code>TARGET</code> with the private host label and <code>LHOST</code> with Kali's reachable interface address. Start in the foreground:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/received"</span></span>
+<span class="line"><span style="color:#D73A49">export</span><span style="color:#24292E"> OSCP_UPLOAD_DIR</span><span style="color:#D73A49">=</span><span style="color:#032F62">"</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/received"</span></span>
+<span class="line"><span style="color:#6F42C1">php</span><span style="color:#005CC5"> -S</span><span style="color:#032F62"> LHOST:8000</span><span style="color:#005CC5"> -t</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/receivers/http"</span></span>
+</code></pre>
+<p>Use <code>/upload.php</code> in the existing client command. Inspect the received filename/content and compare its hash; a Saved response alone does not establish byte-for-byte integrity. PHP's configured request/upload size limits still apply. Stop this receiver with Ctrl+C when finished; do not serve the evidence directory itself.</p>
+<p><a href="/oscp/playbook/reference/transfer-files/windows-uploads/#windows-uploads-using-windows-scripting-languages">Use HTTP file receiver</a> · <a href="/oscp/playbook/reference/transfer-files/windows-uploads/#config-http-receiver">Setup source</a></p>
+</details>
+<details id="prepare-config-tftp-receiver">
+<summary>Configure TFTP file receiver</summary>
+<p>Conditional fallback when a Windows TFTP client is already available and UDP connectivity permits the transfer. Prepare the server package on Kali. APT may start a packaged service under the local service policy; check <code>systemctl status atftpd</code> and <code>sudo ss -lunp</code> before starting the foreground receiver. Do not start a second listener on an occupied port. <a href="https://www.kali.org/tools/atftp/">Kali atftp/atftpd documentation</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> atftpd</span></span>
+<span class="line"><span style="color:#6F42C1">atftpd</span><span style="color:#005CC5"> --help</span></span>
+</code></pre>
+<p>For one selected transfer, replace <code>TARGET</code>, <code>FILE</code> and <code>LHOST</code>. Precreate the receiving file and run the server in the foreground under your ordinary Kali identity after binding the UDP port:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/received"</span></span>
+<span class="line"><span style="color:#6F42C1">touch</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/received/FILE"</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> atftpd</span><span style="color:#005CC5"> --daemon</span><span style="color:#005CC5"> --no-fork</span><span style="color:#005CC5"> --user</span><span style="color:#032F62"> "$(</span><span style="color:#6F42C1">id</span><span style="color:#005CC5"> -un</span><span style="color:#032F62">)"</span><span style="color:#005CC5"> --group</span><span style="color:#032F62"> "$(</span><span style="color:#6F42C1">id</span><span style="color:#005CC5"> -gn</span><span style="color:#032F62">)"</span><span style="color:#005CC5"> --bind-address</span><span style="color:#032F62"> LHOST</span><span style="color:#005CC5"> --port</span><span style="color:#005CC5"> 69</span><span style="color:#005CC5"> --pidfile</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/atftpd.pid"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/work/TARGET/received"</span></span>
+</code></pre>
+<p>Use that exact FILE destination in the target's put command. This unauthenticated protocol is an on-demand transfer fallback, not a permanently running baseline service. Check the resulting file/hash, and stop the foreground receiver with Ctrl+C when finished. If a target lacks TFTP or the path is blocked, use the existing HTTP/SCP/SMB choices rather than enabling target features by default.</p>
+<p><a href="/oscp/playbook/reference/transfer-files/windows-uploads/#uploading-files-with-tftp">Use TFTP file receiver</a> · <a href="/oscp/playbook/reference/transfer-files/windows-uploads/#config-tftp-receiver">Setup source</a></p>
+</details>
+<details id="prepare-config-proxychains">
+<summary>Configure SOCKS client profile</summary>
+<p>Prepare one explicit ProxyChains profile on Kali; it works with either the existing Chisel reverse SOCKS transport or SSH dynamic forwarding. It does not create a tunnel. <a href="https://github.com/rofl0r/proxychains-ng">ProxyChains upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config"</span></span>
+<span class="line"><span style="color:#24292E">( </span><span style="color:#005CC5">set</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> noclobber</span></span>
+<span class="line"><span style="color:#6F42C1">cat</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/proxychains-oscp.conf"</span><span style="color:#D73A49"> &#x3C;&#x3C;</span><span style="color:#032F62">'EOF'</span></span>
+<span class="line"><span style="color:#032F62">strict_chain</span></span>
+<span class="line"><span style="color:#032F62">proxy_dns</span></span>
+<span class="line"><span style="color:#032F62">[ProxyList]</span></span>
+<span class="line"><span style="color:#032F62">socks5 127.0.0.1 1080</span></span>
+<span class="line"><span style="color:#032F62">EOF</span></span>
+<span class="line"><span style="color:#24292E">)</span></span>
+</code></pre>
+<p>Keep an existing reviewed profile, or use a new name. If the actual SOCKS listener uses another port, create a separate profile with that port and pass its path explicitly. Check the local parser without contacting a target:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">proxychains4</span><span style="color:#005CC5"> -f</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/config/proxychains-oscp.conf"</span><span style="color:#032F62"> /bin/</span><span style="color:#005CC5">true</span></span>
+</code></pre>
+<p>The configuration should load. This does not establish a working listener or route; the owning pivot procedure checks those when the tunnel is running.</p>
+<p><a href="/oscp/playbook/reference/shells/reverse-bind-shells/#send-a-selected-connection-through-the-socks-pivot">Use SOCKS client profile</a> · <a href="/oscp/playbook/reference/shells/reverse-bind-shells/#config-proxychains">Setup source</a></p>
+</details>
+<h3 id="kali-alternatives">Kali alternatives</h3>
+<details id="prepare-setup-nmapautomator">
+<summary>Prepare nmapAutomator</summary>
+<p>Retained alternative, not an additional mandatory pass after AutoRecon. Upstream modes have different dependencies; inspect the selected mode before use. <a href="https://github.com/21y4d/nmapAutomator">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/21y4d/nmapAutomator.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/nmapAutomator"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">bash</span><span style="color:#005CC5"> -n</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/nmapAutomator/nmapAutomator.sh"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/network-scan/#nmapautomator">Use nmapAutomator</a> · <a href="/oscp/playbook/reference/network-scan/#setup-nmapautomator">Setup source</a></p>
+</details>
+<details id="prepare-setup-feroxbuster">
+<summary>Prepare Feroxbuster</summary>
+<p>Optional Kali alternative for recursive content discovery. <a href="https://github.com/epi052/feroxbuster">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> feroxbuster</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">feroxbuster</span><span style="color:#005CC5"> --version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#feroxbuster-">Use Feroxbuster</a> · <a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#setup-feroxbuster">Setup source</a></p>
+</details>
+<details id="prepare-setup-dirsearch">
+<summary>Prepare dirsearch</summary>
+<p>Optional Kali alternative for path discovery. <a href="https://github.com/maurosoria/dirsearch">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> dirsearch</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">dirsearch</span><span style="color:#005CC5"> --help</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#directories-and-files-enumeration">Use dirsearch</a> · <a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#setup-dirsearch">Setup source</a></p>
+</details>
+<details id="prepare-setup-chameleon">
+<summary>Prepare Chameleon</summary>
+<p>Optional Rust-based web discovery tool. The config and technology wordlists are required even when the binary builds successfully. The three filename corrections below align the upstream profile with its case-sensitive wordlist checkout. Preserve an existing <code>~/.config/chameleon</code> installation and review its paths instead of overwriting it. Compilation requires a compatible Rust toolchain; do not use its installer as an opaque substitute for reviewing dependencies. <a href="https://github.com/iustin24/chameleon">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> cargo</span><span style="color:#032F62"> build-essential</span><span style="color:#032F62"> perl</span><span style="color:#032F62"> pkg-config</span></span>
+<span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/iustin24/chameleon.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/chameleon"</span></span>
+<span class="line"><span style="color:#6F42C1">cargo</span><span style="color:#032F62"> build</span><span style="color:#005CC5"> --release</span><span style="color:#005CC5"> --manifest-path</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/chameleon/Cargo.toml"</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/.config/chameleon"</span></span>
+<span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/iustin24/chameleon-wordlists.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/.config/chameleon/wordlists"</span></span>
+<span class="line"><span style="color:#24292E">( </span><span style="color:#005CC5">set</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> noclobber</span><span style="color:#24292E">; </span><span style="color:#6F42C1">sed</span><span style="color:#005CC5"> -e</span><span style="color:#032F62"> 's@/GO.txt@/Golang.txt@g'</span><span style="color:#005CC5"> -e</span><span style="color:#032F62"> 's@/umbraco.txt@/Umbraco.txt@g'</span><span style="color:#005CC5"> -e</span><span style="color:#032F62"> 's@/Joommla.txt@/Joomla.txt@g'</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/chameleon/config.toml"</span><span style="color:#D73A49"> ></span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/.config/chameleon/config.toml"</span><span style="color:#24292E"> )</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">"</span><span style="color:#24292E">$HOME</span><span style="color:#6F42C1">/oscp/tools/repos/chameleon/target/release/chameleon"</span><span style="color:#005CC5"> --help</span></span>
+<span class="line"><span style="color:#6F42C1">python3</span><span style="color:#032F62"> -</span><span style="color:#D73A49"> &#x3C;&#x3C;</span><span style="color:#032F62">'PY'</span></span>
+<span class="line"><span style="color:#032F62">import pathlib, tomllib</span></span>
+<span class="line"><span style="color:#032F62">config = pathlib.Path.home() / ".config/chameleon/config.toml"</span></span>
+<span class="line"><span style="color:#032F62">data = tomllib.loads(config.read_text())</span></span>
+<span class="line"><span style="color:#032F62">def check(value):</span></span>
+<span class="line"><span style="color:#032F62">    if isinstance(value, dict):</span></span>
+<span class="line"><span style="color:#032F62">        for child in value.values():</span></span>
+<span class="line"><span style="color:#032F62">            check(child)</span></span>
+<span class="line"><span style="color:#032F62">    elif isinstance(value, str) and value.startswith("~/"):</span></span>
+<span class="line"><span style="color:#032F62">        path = pathlib.Path(value).expanduser()</span></span>
+<span class="line"><span style="color:#032F62">        assert path.is_file(), f"Missing configured file: {path}"</span></span>
+<span class="line"><span style="color:#032F62">check(data)</span></span>
+<span class="line"><span style="color:#032F62">PY</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#directories-and-files-enumeration">Use Chameleon</a> · <a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#setup-chameleon">Setup source</a></p>
+</details>
+<details id="prepare-setup-zap">
+<summary>Prepare ZAP</summary>
+<p>Optional general-lab web proxy/scanner. This does not approve active scanner/automation features for the exam; follow the feature-specific restrictions in the owning section. <a href="https://www.zaproxy.org/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> zaproxy</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">zaproxy</span><span style="color:#005CC5"> -version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#automatic-scanners">Use ZAP</a> · <a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#setup-zap">Setup source</a></p>
+</details>
+<details id="prepare-setup-mongodb-shell">
+<summary>Prepare MongoDB shell</summary>
+<p>The existing examples use the legacy mongo client. This optional Kali package supplies that spelling; it may not support modern server/authentication requirements. Use the vendor-supported mongosh client when the actual server requires it; do not assume the two CLIs are identical. <a href="https://www.mongodb.com/docs/mongodb-shell/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> mongodb-clients</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mongo</span><span style="color:#005CC5"> --version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/#mongodb">Use MongoDB shell</a> · <a href="/oscp/playbook/archive/web-application-attacks/sql-injection/#setup-mongodb-shell">Setup source</a></p>
+</details>
+<details id="prepare-setup-sqlcmd">
+<summary>Prepare sqlcmd</summary>
+<p>Optional official Go sqlcmd for Kali amd64; this is not the separate ODBC mssql-tools package. The existing -S/-U connection form is supported; review encryption/authentication options in the installed help for the actual server. <a href="https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/sqlcmd"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/microsoft/go-sqlcmd/releases/download/v1.10.0/sqlcmd-linux-amd64.tar.bz2</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/sqlcmd.tar.bz2"</span></span>
+<span class="line"><span style="color:#6F42C1">tar</span><span style="color:#005CC5"> -xjf</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/sqlcmd.tar.bz2"</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/sqlcmd"</span></span>
+<span class="line"><span style="color:#6F42C1">ln</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/sqlcmd/sqlcmd"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/sqlcmd"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">"</span><span style="color:#24292E">$HOME</span><span style="color:#6F42C1">/oscp/tools/bin/sqlcmd"</span><span style="color:#005CC5"> --version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/#sqlcmd-client">Use sqlcmd</a> · <a href="/oscp/playbook/archive/web-application-attacks/sql-injection/#setup-sqlcmd">Setup source</a></p>
+</details>
+<details id="prepare-setup-cupp">
+<summary>Prepare CUPP</summary>
+<p>Optional Kali wordlist profiler. It creates a local wordlist, not permission to spray accounts. <a href="https://github.com/Mebus/cupp">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> cupp</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">cupp</span><span style="color:#005CC5"> -h</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#cupp">Use CUPP</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-cupp">Setup source</a></p>
+</details>
+<details id="prepare-setup-windows-exploit-suggester-next-generation">
+<summary>Prepare Windows Exploit Suggester Next Generation</summary>
+<p>Runs on Kali. Definition update needs Internet access; host analysis uses a separately collected systeminfo file. <a href="https://github.com/bitsadmin/wesng">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/bitsadmin/wesng.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/wesng"</span></span>
+<span class="line"><span style="color:#005CC5">cd</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/wesng"</span></span>
+<span class="line"><span style="color:#6F42C1">python3</span><span style="color:#032F62"> wes.py</span><span style="color:#005CC5"> --update</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">python3</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/wesng/wes.py"</span><span style="color:#005CC5"> --help</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#windows-exploit-suggester">Use Windows Exploit Suggester Next Generation</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-windows-exploit-suggester-next-generation">Setup source</a></p>
+</details>
+<details id="prepare-setup-putty-plink">
+<summary>Prepare PuTTY / Plink</summary>
+<p>putty-tools supplies the Kali CLI; the existing Windows example uses the separately bundled windows-binaries artifact. Check its PE architecture/age before use; these are different platform binaries. <a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> putty-tools</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> /usr/share/windows-resources/binaries/plink.exe</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x86/plink.exe"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">plink</span><span style="color:#005CC5"> -V</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x86/plink.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#port-forwarding">Use PuTTY / Plink</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-putty-plink">Setup source</a></p>
+</details>
+<details id="prepare-setup-bloodhound-python-ce">
+<summary>Prepare BloodHound.py CE</summary>
+<p>Optional Kali-side alternative to Windows SharpHound; requires Python/pipx and a compatible BloodHound CE importer. <a href="https://github.com/dirkjanm/BloodHound.py/tree/bloodhound-ce">Upstream CE branch</a>. Skip installation if a suitable command already exists; do not replace a managed installation merely to obtain another collector.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">pipx</span><span style="color:#032F62"> install</span><span style="color:#032F62"> bloodhound-ce</span></span>
+<span class="line"><span style="color:#6F42C1">bloodhound-ce-python</span><span style="color:#005CC5"> --help</span></span>
+</code></pre>
+<p>Help must expose <code>DCOnly</code>, <code>--disable-autogc</code> and <code>--zip</code>. Legacy <code>bloodhound-python</code> uses a different output schema. A successful help screen does not verify domain connectivity or graph ingestion.</p>
+<p><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#kali-directory-graph-without-a-menu">Use BloodHound.py CE</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-bloodhound-python-ce">Setup source</a></p>
+</details>
+<details id="prepare-setup-bloodyad">
+<summary>Prepare bloodyAD</summary>
+<p>Optional Kali LDAP rights query tool. <a href="https://github.com/CravateRouge/bloodyAD">Upstream</a>. Use an isolated Python environment; keep a suitable existing installation.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">pipx</span><span style="color:#032F62"> install</span><span style="color:#032F62"> bloodyAD</span></span>
+<span class="line"><span style="color:#6F42C1">bloodyAD</span><span style="color:#032F62"> get</span><span style="color:#032F62"> writable</span><span style="color:#005CC5"> -h</span></span>
+</code></pre>
+<p>Help must include <code>--detail</code> and <code>--partition</code>. Select <code>get writable</code> for the inventory above; <code>add</code>, <code>remove</code> and <code>set</code> are separate state-changing operations. Setup/help checks do not authorize target activity.</p>
+<p><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#writable-directory-objects-from-kali">Use bloodyAD</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-bloodyad">Setup source</a></p>
+</details>
+<details id="prepare-setup-freerdp">
+<summary>Prepare FreeRDP</summary>
+<p>FreeRDP 3 client used in the RDP/drive-transfer variants. A minimal/custom image may not have it even if older notes assume xfreerdp. The /version check requires no target. <a href="https://www.freerdp.com/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> freerdp3-x11</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">xfreerdp3</span><span style="color:#032F62"> /version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-authentication/">Use FreeRDP</a> · <a href="/oscp/playbook/archive/active-directory/ad-authentication/#setup-freerdp">Setup source</a></p>
+</details>
+<details id="prepare-setup-remmina">
+<summary>Prepare Remmina</summary>
+<p>Optional graphical RDP client on Kali; requires a desktop session when used. Prefer one chosen RDP client, not repeated attempts through every GUI. <a href="https://remmina.org/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> remmina</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">remmina</span><span style="color:#005CC5"> --version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-authentication/">Use Remmina</a> · <a href="/oscp/playbook/archive/active-directory/ad-authentication/#setup-remmina">Setup source</a></p>
+</details>
+<details id="prepare-setup-oletools-macroraptor">
+<summary>Prepare oletools: MacroRaptor</summary>
+<p>MacroRaptor runs locally on Kali to inspect a selected Office document. It does not execute the document or prove that a target will run its macros. <a href="https://github.com/decalage2/oletools">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> oletools</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mraptor</span><span style="color:#005CC5"> -h</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/#dcom---create-payload-and-vba-macro">Use oletools: MacroRaptor</a> · <a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/#setup-oletools-macroraptor">Setup source</a></p>
+</details>
+<details id="prepare-setup-kerbrute">
+<summary>Prepare Kerbrute</summary>
+<p>Kali amd64 binary. Choose another upstream asset for ARM/i386; this does not authorize or perform authentication attempts. <a href="https://github.com/ropnop/kerbrute/releases">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/ropnop/kerbrute/releases/download/v1.0.3/kerbrute_linux_amd64</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/kerbrute"</span></span>
+<span class="line"><span style="color:#6F42C1">chmod</span><span style="color:#032F62"> u+x</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/bin/kerbrute"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">"</span><span style="color:#24292E">$HOME</span><span style="color:#6F42C1">/oscp/tools/bin/kerbrute"</span><span style="color:#032F62"> version</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#kerbrute">Use Kerbrute</a> · <a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#setup-kerbrute">Setup source</a></p>
+</details>
+<details id="prepare-setup-exe2hex">
+<summary>Prepare exe2hex</summary>
+<p>Legacy transfer encoder, not an installed Kali package in the current repository. Invoke the reviewed Python 3 source explicitly. Encoding does not establish execution, transfer integrity or endpoint compatibility. <a href="https://github.com/g0tmi1k/exe2hex">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/g0tmi1k/exe2hex.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/exe2hex"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">python3</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/exe2hex/exe2hex.py"</span><span style="color:#005CC5"> -h</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/transfer-files/windows-downloads/#windows-downloads-with-exe2hex-and-powershell">Use exe2hex</a> · <a href="/oscp/playbook/reference/transfer-files/windows-downloads/#setup-exe2hex">Setup source</a></p>
+</details>
+<h3 id="linux-alternatives">Linux alternatives</h3>
+<details id="prepare-setup-linux-smart-enumeration">
+<summary>Prepare Linux Smart Enumeration</summary>
+<p>Alternative Linux shell collector; retain its script rather than running a second full inventory by habit. <a href="https://github.com/diego-treitos/linux-smart-enumeration">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/diego-treitos/linux-smart-enumeration.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/linux-smart-enumeration"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/linux-smart-enumeration/lse.sh"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/lse.sh"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">bash</span><span style="color:#005CC5"> -n</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/lse.sh"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#automated-first-pass-linpeas">Use Linux Smart Enumeration</a> · <a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#setup-linux-smart-enumeration">Setup source</a></p>
+</details>
+<details id="prepare-setup-linux-exploit-suggester-2">
+<summary>Prepare Linux Exploit Suggester 2</summary>
+<p>Optional Perl suggester: run on Kali with the observed target kernel release, or transfer it for target-side use when Perl is available. Matching a kernel string does not account for every distribution backport. <a href="https://github.com/jondonas/linux-exploit-suggester-2">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/jondonas/linux-exploit-suggester-2.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/linux-exploit-suggester-2"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/linux-exploit-suggester-2/linux-exploit-suggester-2.pl"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/linux-exploit-suggester-2.pl"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">perl</span><span style="color:#005CC5"> -c</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/linux-exploit-suggester-2.pl"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#kernel-exploits">Use Linux Exploit Suggester 2</a> · <a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#setup-linux-exploit-suggester-2">Setup source</a></p>
+</details>
+<h3 id="windows-alternatives-and-builds">Windows alternatives and builds</h3>
+<details id="prepare-setup-our-native-ad-host-helpers">
+<summary>Prepare Our native AD / host helpers</summary>
+<p>Windows PowerShell 5.1. The repository requires authorized GitHub access; authenticate on Kali when prompted. If you already have a local checkout, use it instead of cloning again. Preserve native/scripts/ad-map and the module; transfer the directory, not only the entry script. <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/scripts/ad-map">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> gh</span></span>
+<span class="line"><span style="color:#6F42C1">gh</span><span style="color:#032F62"> auth</span><span style="color:#032F62"> login</span></span>
+<span class="line"><span style="color:#6F42C1">gh</span><span style="color:#032F62"> auth</span><span style="color:#032F62"> setup-git</span></span>
+<span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/OSCP-Exploitation-Reference"</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/native/scripts"</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#005CC5"> -a</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/OSCP-Exploitation-Reference/scripts/ad-map"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/native/scripts/"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/native/scripts/ad-map/ADMap.psm1"</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/native/scripts/ad-map/Invoke-ADMap.ps1"</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/native/scripts/ad-map/Get-HostSurface.ps1"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#first-pass-choose-a-finding-to-verify">Use Our native AD / host helpers</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-our-native-ad-host-helpers">Setup source</a></p>
+</details>
+<details id="prepare-setup-seatbelt">
+<summary>Prepare Seatbelt</summary>
+<p>Windows .NET build required. A source checkout is not a runnable Seatbelt.exe. Use a Windows Developer Command Prompt with MSBuild and the project's .NET Framework targeting pack; build Release, then transfer its output and dependencies to Kali. <a href="https://github.com/GhostPack/Seatbelt">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/GhostPack/Seatbelt.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Seatbelt"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Seatbelt/Seatbelt.sln"</span></span>
+</code></pre>
+<p>On the Windows build machine, clone the same upstream project and run from its directory:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="cmd"><code><span class="line"><span style="color:#24292E">MSBuild.exe Seatbelt.sln /p:Configuration=Release</span></span>
+</code></pre>
+<p>Inspect the build output directory for the executable and required DLL/config files. Copy that complete output into <code>~/oscp/tools/artifacts/windows/Seatbelt/</code> on Kali using the existing transfer procedure. A modern <code>dotnet build</code> on Kali is not assumed to support these legacy .NET Framework projects.</p>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#seatbelt-retain-focused-user-artifact-checks">Use Seatbelt</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-seatbelt">Setup source</a></p>
+</details>
+<details id="prepare-setup-sharpup">
+<summary>Prepare SharpUp</summary>
+<p>Windows .NET build required. A source checkout is not a runnable SharpUp.exe. Use a Windows Developer Command Prompt with MSBuild and the project's .NET Framework targeting pack; build Release, then transfer its output and dependencies to Kali. <a href="https://github.com/GhostPack/SharpUp">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/GhostPack/SharpUp.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/SharpUp"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/SharpUp/SharpUp.sln"</span></span>
+</code></pre>
+<p>On the Windows build machine, clone the same upstream project and run from its directory:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="cmd"><code><span class="line"><span style="color:#24292E">MSBuild.exe SharpUp.sln /p:Configuration=Release</span></span>
+</code></pre>
+<p>Inspect the build output directory for the executable and required DLL/config files. Copy that complete output into <code>~/oscp/tools/artifacts/windows/SharpUp/</code> on Kali using the existing transfer procedure. A modern <code>dotnet build</code> on Kali is not assumed to support these legacy .NET Framework projects.</p>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#first-pass-choose-a-finding-to-verify">Use SharpUp</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-sharpup">Setup source</a></p>
+</details>
+<details id="prepare-setup-watson">
+<summary>Prepare Watson</summary>
+<p>Windows .NET build required. A source checkout is not a runnable Watson.exe. Use a Windows Developer Command Prompt with MSBuild and the project's .NET Framework targeting pack; build Release, then transfer its output and dependencies to Kali. Watson additionally supports only its documented legacy OS builds. <a href="https://github.com/rasta-mouse/Watson">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/rasta-mouse/Watson.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Watson"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Watson/Watson.sln"</span></span>
+</code></pre>
+<p>On the Windows build machine, clone the same upstream project and run from its directory:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="cmd"><code><span class="line"><span style="color:#24292E">MSBuild.exe Watson.sln /p:Configuration=Release</span></span>
+</code></pre>
+<p>Inspect the build output directory for the executable and required DLL/config files. Copy that complete output into <code>~/oscp/tools/artifacts/windows/Watson/</code> on Kali using the existing transfer procedure. A modern <code>dotnet build</code> on Kali is not assumed to support these legacy .NET Framework projects.</p>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#windows-exploit-suggester">Use Watson</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-watson">Setup source</a></p>
+</details>
+<details id="prepare-setup-printspoofer">
+<summary>Prepare PrintSpoofer</summary>
+<p>Conditional legacy Windows path. Select PrintSpoofer32.exe for x86; obtaining the binary does not establish compatible OS, spooler state or token rights. <a href="https://github.com/itm4n/PrintSpoofer">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/itm4n/PrintSpoofer/releases/download/v1.0/PrintSpoofer64.exe</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/PrintSpoofer.exe"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/PrintSpoofer.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#printspoofer---windows-10-and-server-20162019">Use PrintSpoofer</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-printspoofer">Setup source</a></p>
+</details>
+<details id="prepare-setup-juicypotato">
+<summary>Prepare JuicyPotato</summary>
+<p>Conditional legacy Windows path. Verify the PE architecture and compatible CLSID/OS before target delivery; do not treat it as a universal escalation utility. <a href="https://github.com/ohpe/juicy-potato">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/ohpe/juicy-potato/releases/download/v0.1/JuicyPotato.exe</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/JuicyPotato.exe"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://raw.githubusercontent.com/ohpe/juicy-potato/master/CLSID/GetCLSID.ps1</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/GetCLSID.ps1"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/x64/JuicyPotato.exe"</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/GetCLSID.ps1"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#service-accounts-rotten-potato--juicy-potato">Use JuicyPotato</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-juicypotato">Setup source</a></p>
+</details>
+<details id="prepare-setup-psexec-sysinternals">
+<summary>Prepare PsExec (Sysinternals)</summary>
+<p>Windows native utility. Keep the official distribution/EULA and select the matching architecture; use requires the permissions in the owning procedure. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/psexec">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://download.sysinternals.com/files/PSTools.zip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/PSTools.zip"</span></span>
+<span class="line"><span style="color:#6F42C1">unzip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/PSTools.zip"</span><span style="color:#005CC5"> -d</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/pstools"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/pstools/PsExec64.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#from-admin-to-system">Use PsExec (Sysinternals)</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-psexec-sysinternals">Setup source</a></p>
+</details>
+<details id="prepare-setup-process-monitor">
+<summary>Prepare Process Monitor</summary>
+<p>Optional Windows GUI diagnostic tool requiring the appropriate administrator/driver access. The current release supports Windows 11 / Server 2019 and newer; do not assume it runs on the legacy Windows 7 example. Select a vendor-supported compatible build or use the existing manual checks. <a href="https://learn.microsoft.com/en-us/sysinternals/downloads/procmon">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://download.sysinternals.com/files/ProcessMonitor.zip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/ProcessMonitor.zip"</span></span>
+<span class="line"><span style="color:#6F42C1">unzip</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/ProcessMonitor.zip"</span><span style="color:#005CC5"> -d</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/procmon"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/procmon/Procmon64.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#dll-hijacking">Use Process Monitor</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-process-monitor">Setup source</a></p>
+</details>
+<details id="prepare-setup-kerberoast-scripts-and-tgsrepcrack">
+<summary>Prepare Kerberoast scripts and tgsrepcrack</summary>
+<p>Retained legacy PowerShell SPN-enumeration alternative. The actual script referenced here is GetUserSPNs.ps1; this does not install obsolete cracking scripts. Prefer the existing Impacket/Rubeus owner for ticket requests; these mechanisms have distinct prerequisites. <a href="https://github.com/nidem/kerberoast">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://raw.githubusercontent.com/nidem/kerberoast/master/GetUserSPNs.ps1</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad/GetUserSPNs.ps1"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad/GetUserSPNs.ps1"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#service-principal-names-ad-service-accounts">Use Kerberoast scripts and tgsrepcrack</a> · <a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#setup-kerberoast-scripts-and-tgsrepcrack">Setup source</a></p>
+</details>
+<details id="prepare-setup-get-spn-ps1">
+<summary>Prepare Get-SPN.ps1</summary>
+<p>Retained standalone PowerShell SPN lookup; inspect the script and available directory context before use. Obtaining a script is separate from having authenticated directory access. <a href="https://github.com/compwiz32/PowerShell/blob/master/Get-SPN.ps1">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://raw.githubusercontent.com/compwiz32/PowerShell/master/Get-SPN.ps1</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad/Get-SPN.ps1"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/legacy-ad/Get-SPN.ps1"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#service-principal-names-ad-service-accounts">Use Get-SPN.ps1</a> · <a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#setup-get-spn-ps1">Setup source</a></p>
+</details>
+<details id="prepare-setup-rubeus">
+<summary>Prepare Rubeus</summary>
+<p>Windows .NET tool. Kali currently packages an older release; compare its supported options with the command you intend to use. Build the matching upstream version on a Windows .NET build environment when newer functionality is required. <a href="https://github.com/GhostPack/Rubeus">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> rubeus</span></span>
+<span class="line"><span style="color:#6F42C1">cp</span><span style="color:#005CC5"> -a</span><span style="color:#032F62"> /usr/share/windows-resources/rubeus</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">dpkg-query</span><span style="color:#005CC5"> -W</span><span style="color:#032F62"> rubeus</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/rubeus/Rubeus.exe"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#rubeus">Use Rubeus</a> · <a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#setup-rubeus">Setup source</a></p>
+</details>
+<h3 id="local-services-and-windows-features">Local services and Windows features</h3>
+<details id="prepare-setup-rsat-active-directory-powershell">
+<summary>Prepare RSAT Active Directory PowerShell</summary>
+<p>Runs on an owned Windows 10/11 Pro or Enterprise management host, not Kali. Install from elevated PowerShell only when you administer that host; a low-privilege domain shell does not imply this feature is available. This feature is required for the Get-AD* examples, not for PowerView or the native LDAP helper. <a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#005CC5">Get-WindowsCapability</span><span style="color:#D73A49"> -</span><span style="color:#24292E">Online </span><span style="color:#D73A49">-</span><span style="color:#24292E">Name Rsat.ActiveDirectory.DS</span><span style="color:#D73A49">-</span><span style="color:#24292E">LDS.Tools</span><span style="color:#D73A49">*</span></span>
+<span class="line"><span style="color:#005CC5">Add-WindowsCapability</span><span style="color:#D73A49"> -</span><span style="color:#24292E">Online </span><span style="color:#D73A49">-</span><span style="color:#24292E">Name Rsat.ActiveDirectory.DS</span><span style="color:#D73A49">-</span><span style="color:#24292E">LDS.Tools~~~~</span><span style="color:#005CC5">0.0</span><span style="color:#24292E">.</span><span style="color:#005CC5">1.0</span></span>
+</code></pre>
+<p>Check on the Windows management host:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#005CC5">Get-Module</span><span style="color:#D73A49"> -</span><span style="color:#24292E">ListAvailable ActiveDirectory</span></span>
+<span class="line"><span style="color:#005CC5">Import-Module</span><span style="color:#24292E"> ActiveDirectory</span></span>
+<span class="line"><span style="color:#005CC5">Get-Command</span><span style="color:#005CC5"> Get-ADUser</span></span>
+</code></pre>
+<p>On Windows Server, use elevated PowerShell instead:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#005CC5">Install-WindowsFeature</span><span style="color:#24292E"> RSAT</span><span style="color:#D73A49">-</span><span style="color:#24292E">AD</span><span style="color:#D73A49">-</span><span style="color:#24292E">PowerShell</span></span>
+<span class="line"><span style="color:#005CC5">Import-Module</span><span style="color:#24292E"> ActiveDirectory</span></span>
+<span class="line"><span style="color:#005CC5">Get-Command</span><span style="color:#005CC5"> Get-ADUser</span></span>
+</code></pre>
+<p>If you cannot install RSAT, use the existing LDAP/PowerView methods rather than assuming Get-ADUser is a built-in cmdlet.</p>
+<p><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#users--groups--computers">Use RSAT Active Directory PowerShell</a> · <a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/#setup-rsat-active-directory-powershell">Setup source</a></p>
+</details>
+<details id="prepare-setup-bloodhound">
+<summary>Prepare BloodHound</summary>
+<p>Optional local AD graph service using the upstream CE quickstart, not the old Electron startup sequence. Requires Docker/Compose, at least 8 GB RAM and about 10 GB free storage. CLI installation is interactive and starts local containers; record its generated credentials privately and change them on first login. If port 8080 is occupied, use the CLI configuration rather than stopping unrelated services. <a href="https://github.com/SpecterOps/BloodHound">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> apt</span><span style="color:#032F62"> install</span><span style="color:#032F62"> docker.io</span><span style="color:#032F62"> docker-compose-v2</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> systemctl</span><span style="color:#032F62"> start</span><span style="color:#032F62"> docker</span></span>
+<span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/bloodhound-ce"</span></span>
+<span class="line"><span style="color:#005CC5">cd</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/bloodhound-ce"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://github.com/SpecterOps/bloodhound-cli/releases/download/v0.2.1/bloodhound-cli-linux-amd64.tar.gz</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/bloodhound-cli.tar.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">tar</span><span style="color:#005CC5"> -xzf</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/bloodhound-cli.tar.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> ./bloodhound-cli</span><span style="color:#032F62"> install</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sudo</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/bloodhound-ce/bloodhound-cli"</span><span style="color:#032F62"> running</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -I</span><span style="color:#032F62"> http://127.0.0.1:8080</span></span>
+</code></pre>
+<p>Keep using the same <code>sudo</code> context for CLI management so its configuration/data directory stays consistent. Installation is a first-time operation: resume an existing installation with <code>sudo "$HOME/oscp/tools/repos/bloodhound-ce/bloodhound-cli" up</code>, and stop its containers with the same path followed by <code>down</code>; do not use <code>uninstall</code> as a stop command because it deletes stored data.</p>
+<p>Use <a href="https://bloodhound.specterops.io/get-started/quickstart/community-edition-quickstart">the official CE quickstart</a> for installation prompts, version matching, start/stop and recovery. Confirm the web login before collecting domain data; <code>docker ps</code> alone does not prove the application is ready.</p>
+<p><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#relationship-graph-sharphound-and-bloodhound-ce">Use BloodHound</a> · <a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#setup-bloodhound">Setup source</a></p>
+</details>
+<h3 id="conditional-sources-and-wordlists">Conditional sources and wordlists</h3>
+<details id="prepare-setup-probable-wordlists">
+<summary>Prepare Probable Wordlists</summary>
+<p>Optional data collection, not an executable installation. Inspect sizes and choose one relevant dictionary; do not concatenate every list or treat it as a required download. <a href="https://github.com/berzerk0/Probable-Wordlists">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/berzerk0/Probable-Wordlists.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/probable-wordlists"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/probable-wordlists"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use Probable Wordlists</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-probable-wordlists">Setup source</a></p>
+</details>
+<details id="prepare-setup-wordlist-compendium">
+<summary>Prepare WordList Compendium</summary>
+<p>Optional data collection, not an executable installation. Inspect sizes and choose one relevant dictionary; do not concatenate every list or treat it as a required download. <a href="https://github.com/Dormidera/WordList-Compendium">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/Dormidera/WordList-Compendium.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/wordlist-compendium"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/wordlist-compendium"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use WordList Compendium</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-wordlist-compendium">Setup source</a></p>
+</details>
+<details id="prepare-setup-google-fuzzing-dictionaries">
+<summary>Prepare Google fuzzing dictionaries</summary>
+<p>Optional data collection, not an executable installation. Inspect sizes and choose one relevant dictionary; do not concatenate every list or treat it as a required download. <a href="https://github.com/google/fuzzing">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/google/fuzzing.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/google-fuzzing"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/google-fuzzing"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use Google fuzzing dictionaries</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-google-fuzzing-dictionaries">Setup source</a></p>
+</details>
+<details id="prepare-setup-jhaddix-content-discovery-list">
+<summary>Prepare Jhaddix content-discovery list</summary>
+<p>Optional web-path dictionary. Inspect the list and select a sensible scope/rate; its presence is not a reason to repeat complete discovery. <a href="https://gist.github.com/jhaddix/b80ea67d85c13206125806f0828f4d10">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://gist.githubusercontent.com/jhaddix/b80ea67d85c13206125806f0828f4d10/raw/content_discovery_all.txt</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists/content_discovery_all.txt"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">wc</span><span style="color:#005CC5"> -l</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists/content_discovery_all.txt"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use Jhaddix content-discovery list</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-jhaddix-content-discovery-list">Setup source</a></p>
+</details>
+<details id="prepare-setup-crackstation-dictionary">
+<summary>Prepare CrackStation dictionary</summary>
+<p>Optional human-password subset, roughly 247 MiB compressed / 684 MiB expanded. Select only if useful and allow disk space for both files. Expected archive SHA256: 201f8815c71a47d39775304aa422a505fc4cca18493cfaf5a76e608a72920267. The full list is about 15 GiB expanded and is not part of this setup. <a href="https://crackstation.net/crackstation-wordlist-password-cracking-dictionary.htm">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">mkdir</span><span style="color:#005CC5"> -p</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists"</span></span>
+<span class="line"><span style="color:#6F42C1">curl</span><span style="color:#005CC5"> -fL</span><span style="color:#032F62"> https://crackstation.net/files/crackstation-human-only.txt.gz</span><span style="color:#005CC5"> -o</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/crackstation-human-only.txt.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">gzip</span><span style="color:#005CC5"> -dk</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/crackstation-human-only.txt.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">mv</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/crackstation-human-only.txt"</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists/"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">sha256sum</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/downloads/crackstation-human-only.txt.gz"</span></span>
+<span class="line"><span style="color:#6F42C1">wc</span><span style="color:#005CC5"> -l</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/wordlists/crackstation-human-only.txt"</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/brute-forcing/#wordlists-">Use CrackStation dictionary</a> · <a href="/oscp/playbook/reference/brute-forcing/#setup-crackstation-dictionary">Setup source</a></p>
+</details>
+<details id="prepare-setup-windows-kernel-exploit-collection">
+<summary>Prepare Windows kernel exploit collection</summary>
+<p>Source/reference collection, not a general tool installation. Obtain only when the owning technique is applicable. Read the selected PoC requirements and build/runtime instructions; no exploit is executed by this checkout. <a href="https://github.com/SecWiki/windows-kernel-exploits">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/SecWiki/windows-kernel-exploits.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/windows-kernel-exploits"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/windows-kernel-exploits"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#finding-kernel-exploits">Use Windows kernel exploit collection</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-windows-kernel-exploit-collection">Setup source</a></p>
+</details>
+<details id="prepare-setup-token-privilege-research">
+<summary>Prepare Token privilege research</summary>
+<p>Source/reference collection, not a general tool installation. Obtain only when the owning technique is applicable. Read the selected PoC requirements and build/runtime instructions; no exploit is executed by this checkout. <a href="https://github.com/hatRiot/token-priv">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/hatRiot/token-priv.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/token-priv"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/token-priv"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#user-privileges">Use Token privilege research</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-token-privilege-research">Setup source</a></p>
+</details>
+<details id="prepare-setup-eventviewer-uacbypass">
+<summary>Prepare EventViewer-UACBypass</summary>
+<p>Source/reference collection, not a general tool installation. Obtain only when the owning technique is applicable. Read the selected PoC requirements and build/runtime instructions; no exploit is executed by this checkout. <a href="https://github.com/CsEnox/EventViewer-UACBypass">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/CsEnox/EventViewer-UACBypass.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/EventViewer-UACBypass"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/EventViewer-UACBypass"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#eventviewer-uacbypass">Use EventViewer-UACBypass</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-eventviewer-uacbypass">Setup source</a></p>
+</details>
+<details id="prepare-setup-hot-potato">
+<summary>Prepare Hot Potato</summary>
+<p>Historical general-lab source only. This technique uses spoofing/relay and is outside the current exam baseline. This checkout does not build, stage or run potato.exe. Read the selected source/build requirements only for an independently authorized compatible lab. <a href="https://github.com/foxglovesec/Potato">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/foxglovesec/Potato.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Potato"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/Potato"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#hot-potato">Use Hot Potato</a> · <a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#setup-hot-potato">Setup source</a></p>
+</details>
+<details id="prepare-setup-zerologon-poc-source-example">
+<summary>Prepare ZeroLogon PoC (source example)</summary>
+<p>Source/reference collection, not a general tool installation. Obtain only when the owning technique is applicable. Read the selected PoC requirements and build/runtime instructions; no exploit is executed by this checkout. <a href="https://github.com/dirkjanm/CVE-2020-1472">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/dirkjanm/CVE-2020-1472.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/CVE-2020-1472"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/CVE-2020-1472"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/#zerologon-vulnerability">Use ZeroLogon PoC (source example)</a> · <a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/#setup-zerologon-poc-source-example">Setup source</a></p>
+</details>
+<details id="prepare-setup-simple-php-web-shell">
+<summary>Prepare Simple PHP Web Shell</summary>
+<p>Optional payload source, not a Kali service to install or start. Select one reviewed file matching the application runtime, edit required parameters, and copy only that file into the target staging directory. Do not deploy the whole collection. <a href="https://github.com/artyuum/Simple-PHP-Web-Shell">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/artyuum/Simple-PHP-Web-Shell.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/simple-php-web-shell"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/simple-php-web-shell"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/web-shells/#php">Use Simple PHP Web Shell</a> · <a href="/oscp/playbook/reference/shells/web-shells/#setup-simple-php-web-shell">Setup source</a></p>
+</details>
+<details id="prepare-setup-php-web-shell-drag0s">
+<summary>Prepare PHP web shell (drag0s)</summary>
+<p>Optional payload source, not a Kali service to install or start. Select one reviewed file matching the application runtime, edit required parameters, and copy only that file into the target staging directory. Do not deploy the whole collection. <a href="https://github.com/drag0s/php-webshell">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/drag0s/php-webshell.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/php-webshell-drag0s"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/php-webshell-drag0s"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/web-shells/#php">Use PHP web shell (drag0s)</a> · <a href="/oscp/playbook/reference/shells/web-shells/#setup-php-web-shell-drag0s">Setup source</a></p>
+</details>
+<details id="prepare-setup-jsp-shells-laikash">
+<summary>Prepare JSP shells (LaiKash)</summary>
+<p>Optional payload source, not a Kali service to install or start. Select one reviewed file matching the application runtime, edit required parameters, and copy only that file into the target staging directory. Do not deploy the whole collection. <a href="https://github.com/LaiKash/JSP-Reverse-and-Web-Shell/blob/main/shell.jsp">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/LaiKash/JSP-Reverse-and-Web-Shell.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/jsp-shells-laikash"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/jsp-shells-laikash"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/web-shells/#jsp">Use JSP shells (LaiKash)</a> · <a href="/oscp/playbook/reference/shells/web-shells/#setup-jsp-shells-laikash">Setup source</a></p>
+</details>
+<details id="prepare-setup-jsp-webshells-threedr3am">
+<summary>Prepare JSP-Webshells (threedr3am)</summary>
+<p>Optional payload source, not a Kali service to install or start. Select one reviewed file matching the application runtime, edit required parameters, and copy only that file into the target staging directory. Do not deploy the whole collection. <a href="https://github.com/threedr3am/JSP-Webshells">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/threedr3am/JSP-Webshells.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/jsp-webshells"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/jsp-webshells"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/web-shells/#jsp">Use JSP-Webshells (threedr3am)</a> · <a href="/oscp/playbook/reference/shells/web-shells/#setup-jsp-webshells-threedr3am">Setup source</a></p>
+</details>
+<details id="prepare-setup-web-shell-collection-tennc">
+<summary>Prepare Web shell collection (tennc)</summary>
+<p>Optional payload source, not a Kali service to install or start. Select one reviewed file matching the application runtime, edit required parameters, and copy only that file into the target staging directory. Do not deploy the whole collection. <a href="https://github.com/tennc/webshell/blob/master/fuzzdb-webshell/jsp/cmd.jsp">Upstream</a>.</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#032F62"> clone</span><span style="color:#005CC5"> --depth</span><span style="color:#005CC5"> 1</span><span style="color:#032F62"> https://github.com/tennc/webshell.git</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/webshell-tennc"</span></span>
+</code></pre>
+<p>Check on Kali:</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#6F42C1">git</span><span style="color:#005CC5"> -C</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/repos/webshell-tennc"</span><span style="color:#032F62"> rev-parse</span><span style="color:#005CC5"> --short</span><span style="color:#032F62"> HEAD</span></span>
+</code></pre>
+<p><a href="/oscp/playbook/reference/shells/web-shells/#php">Use Web shell collection (tennc)</a> · <a href="/oscp/playbook/reference/shells/web-shells/#setup-web-shell-collection-tennc">Setup source</a></p>
+</details>
+<h2 id="5-verify-preparation">5. Verify preparation</h2>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#005CC5">command</span><span style="color:#005CC5"> -v</span><span style="color:#032F62"> autorecon</span><span style="color:#032F62"> enum4linux-ng</span><span style="color:#032F62"> ldapdomaindump</span></span>
+<span class="line"><span style="color:#6F42C1">autorecon</span><span style="color:#005CC5"> --version</span></span>
+<span class="line"><span style="color:#6F42C1">"</span><span style="color:#24292E">$HOME</span><span style="color:#6F42C1">/oscp/tools/bin/chisel"</span><span style="color:#005CC5"> --version</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/linux/x64/pspy64"</span></span>
+<span class="line"><span style="color:#6F42C1">file</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/sharphound/SharpHound.exe"</span></span>
+<span class="line"><span style="color:#005CC5">test</span><span style="color:#005CC5"> -s</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts/windows/PrivescCheck.ps1"</span></span>
+<span class="line"><span style="color:#6F42C1">find</span><span style="color:#032F62"> "</span><span style="color:#24292E">$HOME</span><span style="color:#032F62">/oscp/tools/artifacts"</span><span style="color:#005CC5"> -type</span><span style="color:#032F62"> f</span><span style="color:#005CC5"> -printf</span><span style="color:#032F62"> '%P\n'</span></span>
+</code></pre>
+<p>A missing command/file needs its setup entry revisited. <code>file</code> distinguishes ELF, PE and text artifacts; it does not prove that a target will run them. A source-only .NET checkout is not a completed executable build. Check selected options with the installed tool's help before use. BloodHound additionally needs its web login working and a compatible collector; a downloaded ZIP is not that check.</p>
+<details id="note-option-55">
+<summary>All upstream tool links by track</summary>
+<h2 id="network-scan">Network Scan</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://github.com/AutoRecon/AutoRecon">AutoRecon</a><br><a href="https://github.com/AutoRecon/AutoRecon/wiki/Usage">AutoRecon — source 2</a></td><td><a href="/oscp/playbook/reference/network-scan/#autorecon-automatic-service-follow-up">Network Scan</a></td></tr><tr><td><a href="https://github.com/21y4d/nmapAutomator">nmapAutomator</a></td><td><a href="/oscp/playbook/reference/network-scan/">Network Scan</a></td></tr></tbody></table>
+<h2 id="services-exploitation">Services Exploitation</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://github.com/iustin24/chameleon">Chameleon</a></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td><a href="https://github.com/maurosoria/dirsearch">dirsearch</a></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr><tr><td><a href="https://github.com/cddmp/enum4linux-ng">enum4linux-ng</a></td><td><a href="/oscp/playbook/reference/services-exploitation/139-445-smb/#smbrpc-inventory-enum4linux-ng">139, 445 - SMB</a></td></tr><tr><td><a href="https://github.com/epi052/feroxbuster">Feroxbuster</a></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/#feroxbuster-">80, 443 - HTTP/S</a></td></tr><tr><td><a href="https://github.com/danielmiessler/SecLists/blob/master/Passwords/Default-Credentials/ftp-betterdefaultpasslist.txt">SecLists</a></td><td><a href="/oscp/playbook/reference/services-exploitation/21-ftp/">21 - FTP</a></td></tr><tr><td><a href="https://www.zaproxy.org/">ZAP</a></td><td><a href="/oscp/playbook/reference/services-exploitation/80-443-http-s/">80, 443 - HTTP/S</a></td></tr></tbody></table>
+<h2 id="web-application-attacks">Web Application Attacks</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://www.mongodb.com/docs/mongodb-shell/">MongoDB shell</a></td><td><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/#mongodb">SQL Injection</a></td></tr><tr><td><a href="https://learn.microsoft.com/en-us/sql/tools/sqlcmd/sqlcmd-utility">sqlcmd</a></td><td><a href="/oscp/playbook/archive/web-application-attacks/sql-injection/">SQL Injection</a></td></tr></tbody></table>
+<h2 id="brute-forcing">Brute Forcing</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://crackstation.net/crackstation-wordlist-password-cracking-dictionary.htm">CrackStation dictionary</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td><a href="https://github.com/Mebus/cupp">CUPP</a></td><td><a href="/oscp/playbook/reference/brute-forcing/#cupp">Brute Forcing</a></td></tr><tr><td><a href="https://github.com/google/fuzzing">Google fuzzing dictionaries</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td><a href="https://gist.github.com/jhaddix/b80ea67d85c13206125806f0828f4d10">Jhaddix content-discovery list</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td><a href="https://github.com/berzerk0/Probable-Wordlists">Probable Wordlists</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td><a href="https://github.com/danielmiessler/SecLists">SecLists</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr><tr><td><a href="https://github.com/Dormidera/WordList-Compendium">WordList Compendium</a></td><td><a href="/oscp/playbook/reference/brute-forcing/">Brute Forcing</a></td></tr></tbody></table>
+<h2 id="privilege-escalation">Privilege Escalation</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/accesschk">AccessChk</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#accesschk-validate-the-exact-object">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/CsEnox/EventViewer-UACBypass">EventViewer-UACBypass</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#eventviewer-uacbypass">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/foxglovesec/Potato">Hot Potato</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#hot-potato">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/ohpe/juicy-potato">JuicyPotato</a><br><a href="https://github.com/ohpe/juicy-potato/blob/master/CLSID/README.md">JuicyPotato — source 2</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#service-accounts-rotten-potato--juicy-potato">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/jondonas/linux-exploit-suggester-2">Linux Exploit Suggester 2</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td><a href="https://github.com/diego-treitos/linux-smart-enumeration">Linux Smart Enumeration</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/">Linux Privesc</a></td></tr><tr><td><a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/scripts/ad-map">Our native AD / host helpers</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/itm4n/PrintSpoofer">PrintSpoofer</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#printspoofer---windows-10-and-server-20162019">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/itm4n/PrivescCheck">PrivescCheck</a><br><a href="https://github.com/itm4n/PrivescCheck/releases">PrivescCheck — source 2</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#privesccheck-alternative-permissionconfiguration-assessment">Windows Privesc</a></td></tr><tr><td><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/procmon">Process Monitor</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://learn.microsoft.com/en-us/sysinternals/downloads/psexec">PsExec (Sysinternals)</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/DominicBreuker/pspy">pspy</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/linux-privesc/#watch-a-recurring-process-pspy">Linux Privesc</a></td></tr><tr><td><a href="https://www.chiark.greenend.org.uk/~sgtatham/putty/">PuTTY / Plink</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/GhostPack/Seatbelt">Seatbelt</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#seatbelt-retain-focused-user-artifact-checks">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/GhostPack/SharpUp">SharpUp</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/hatRiot/token-priv">Token privilege research</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/rasta-mouse/Watson">Watson</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/bitsadmin/wesng">Windows Exploit Suggester Next Generation</a><br><a href="https://github.com/bitsadmin/wesng/blob/master/CMDLINE.md">Windows Exploit Suggester Next Generation — source 2</a><br><a href="https://github.com/bitsadmin/wesng/wiki/Eliminating-false-positives">Windows Exploit Suggester Next Generation — source 3</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/#windows-exploit-suggester">Windows Privesc</a></td></tr><tr><td><a href="https://github.com/SecWiki/windows-kernel-exploits">Windows kernel exploit collection</a><br><a href="https://github.com/SecWiki/windows-kernel-exploits/tree/master/CVE-2018-8120">Windows kernel exploit collection — source 2</a><br><a href="https://github.com/SecWiki/windows-kernel-exploits/blob/master/CVE-2018-8120/x64.exe">Windows kernel exploit collection — source 3</a></td><td><a href="/oscp/playbook/archive/privilege-escalation/windows-privesc/">Windows Privesc</a></td></tr></tbody></table>
+<h2 id="active-directory">Active Directory</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://github.com/SpecterOps/BloodHound">BloodHound</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#relationship-graph-sharphound-and-bloodhound-ce">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://github.com/dirkjanm/BloodHound.py/tree/bloodhound-ce">BloodHound.py CE</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://github.com/CravateRouge/bloodyAD">bloodyAD</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://www.freerdp.com/">FreeRDP</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-authentication/">AD Authentication</a></td></tr><tr><td><a href="https://github.com/compwiz32/PowerShell/blob/master/Get-SPN.ps1">Get-SPN.ps1</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/">AD Manual Enumeration</a></td></tr><tr><td><a href="https://github.com/nidem/kerberoast">Kerberoast scripts and tgsrepcrack</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/">AD Manual Enumeration</a></td></tr><tr><td><a href="https://github.com/ropnop/kerbrute/releases">Kerbrute</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#kerbrute">AD Attacking Kerberos</a></td></tr><tr><td><a href="https://github.com/dirkjanm/ldapdomaindump">ldapdomaindump</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#readable-inventory-from-kali-ldapdomaindump">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://github.com/decalage2/oletools">oletools: MacroRaptor</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/">AD Lateral Movement</a></td></tr><tr><td><a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/scripts/ad-map">Our native AD / host helpers</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://remmina.org/">Remmina</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-authentication/">AD Authentication</a></td></tr><tr><td><a href="https://learn.microsoft.com/en-us/powershell/module/activedirectory/">RSAT Active Directory PowerShell</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-manual-enumeration/">AD Manual Enumeration</a></td></tr><tr><td><a href="https://github.com/GhostPack/Rubeus">Rubeus</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-attacking-kerberos/#rubeus">AD Attacking Kerberos</a></td></tr><tr><td><a href="https://github.com/SpecterOps/SharpHound">SharpHound</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-automatic-enumeration/#relationship-graph-sharphound-and-bloodhound-ce">AD Automatic Enumeration</a></td></tr><tr><td><a href="https://github.com/dirkjanm/CVE-2020-1472">ZeroLogon PoC (source example)</a></td><td><a href="/oscp/playbook/archive/active-directory/ad-lateral-movement/#zerologon-vulnerability">AD Lateral Movement</a></td></tr></tbody></table>
+<h2 id="transfer-files">Transfer Files</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://github.com/g0tmi1k/exe2hex">exe2hex</a></td><td><a href="/oscp/playbook/reference/transfer-files/windows-downloads/#windows-downloads-with-exe2hex-and-powershell">Windows Downloads</a></td></tr></tbody></table>
+<h2 id="shells">Shells</h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Tool links</th><th>Used in this track</th></tr></thead><tbody><tr><td><a href="https://github.com/jpillora/chisel/releases">Chisel</a></td><td><a href="/oscp/playbook/reference/shells/reverse-bind-shells/#chisel">Reverse/Bind Shells</a></td></tr><tr><td><a href="https://github.com/LaiKash/JSP-Reverse-and-Web-Shell/blob/main/shell.jsp">JSP shells (LaiKash)</a></td><td><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></td></tr><tr><td><a href="https://github.com/threedr3am/JSP-Webshells">JSP-Webshells (threedr3am)</a></td><td><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></td></tr><tr><td><a href="https://github.com/drag0s/php-webshell">PHP web shell (drag0s)</a></td><td><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></td></tr><tr><td><a href="https://github.com/artyuum/Simple-PHP-Web-Shell">Simple PHP Web Shell</a></td><td><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></td></tr><tr><td><a href="https://github.com/tennc/webshell/blob/master/fuzzdb-webshell/jsp/cmd.jsp">Web shell collection (tennc)</a></td><td><a href="/oscp/playbook/reference/shells/web-shells/">Web Shells</a></td></tr></tbody></table>
+</details></article><footer>Adapted from <a href="https://github.com/Astaruf/OSCP-notes">NSTSec OSCP notes</a> · November 15, 2026 snapshot</footer></main><aside id="page-toc" aria-label="On this page"><strong>On this page</strong><nav aria-label="Current page contents"><a class="toc-parent" href="#1-prepare-the-workspace">1. Prepare the workspace</a><a class="toc-parent" href="#2-install-tools-used-on-kali">2. Install tools used on Kali</a><a class="toc-child" href="#check-tools-normally-bundled-with-kali">Check tools normally bundled with Kali</a><a class="toc-child" href="#autorecon">AutoRecon</a><a class="toc-child" href="#enum4linux-ng">enum4linux-ng</a><a class="toc-child" href="#seclists">SecLists</a><a class="toc-child" href="#ldapdomaindump">ldapdomaindump</a><a class="toc-child" href="#chisel">Chisel</a><a class="toc-parent" href="#3-prepare-tools-delivered-to-targets">3. Prepare tools delivered to targets</a><a class="toc-child" href="#prepare-the-packaged-peas-artifacts">Prepare the packaged PEAS artifacts</a><a class="toc-child" href="#pspy">pspy</a><a class="toc-child" href="#privesccheck">PrivescCheck</a><a class="toc-child" href="#accesschk">AccessChk</a><a class="toc-child" href="#sharphound">SharpHound</a><a class="toc-child" href="#stage-only-the-files-selected-for-a-target">Stage only the files selected for a target</a><a class="toc-parent" href="#4-optional-tools-and-configuration">4. Optional tools and configuration</a><a class="toc-child" href="#reusable-profiles-endpoints-and-packaged-files">Reusable profiles, endpoints and packaged files</a><a class="toc-child" href="#kali-alternatives">Kali alternatives</a><a class="toc-child" href="#linux-alternatives">Linux alternatives</a><a class="toc-child" href="#windows-alternatives-and-builds">Windows alternatives and builds</a><a class="toc-child" href="#local-services-and-windows-features">Local services and Windows features</a><a class="toc-child" href="#conditional-sources-and-wordlists">Conditional sources and wordlists</a><a class="toc-parent" href="#5-verify-preparation">5. Verify preparation</a><a class="toc-parent" href="#network-scan">Network Scan</a><a class="toc-parent" href="#services-exploitation">Services Exploitation</a><a class="toc-parent" href="#web-application-attacks">Web Application Attacks</a><a class="toc-parent" href="#brute-forcing">Brute Forcing</a><a class="toc-parent" href="#privilege-escalation">Privilege Escalation</a><a class="toc-parent" href="#active-directory">Active Directory</a><a class="toc-parent" href="#transfer-files">Transfer Files</a><a class="toc-parent" href="#shells">Shells</a></nav></aside><script id="notes-search-data" type="application/json">[]</script><script type="module" src="/_assets/_...slug_.astro_astro_type_script_index_0_lang.CtB7WiB5.js"></script><script type="module" src="/_assets/_...slug_.astro_astro_type_script_index_1_lang.Bi3_sV7y.js"></script><script>
+    for (const block of document.querySelectorAll('article pre')) {
+      const code = block.querySelector('code');
+      if (!code) continue;
+      const button = document.createElement('button');
+      button.className = 'copy-command';
+      button.type = 'button';
+      button.textContent = 'Copy';
+      button.setAttribute('aria-label', 'Copy command block');
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(code.innerText);
+          button.textContent = 'Copied';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+        } catch {
+          button.textContent = 'Select text';
+          window.setTimeout(() => { button.textContent = 'Copy'; }, 1600);
+        }
+      });
+      block.append(button);
+    }
+  </script></body></html>
