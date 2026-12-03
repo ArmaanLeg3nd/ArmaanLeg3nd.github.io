@@ -1,14 +1,22 @@
 const root = document.documentElement;
 const themeChoices = [...document.querySelectorAll<HTMLButtonElement>('[data-theme-choice]')];
 const themes = new Set(['original', 'hacktricks-light', 'hacktricks-dark']);
-const setTheme = (theme: string) => {
+const setTheme = (theme: string, preservePosition = false) => {
   const chosen = themes.has(theme) ? theme : 'original';
+  const line = (document.querySelector('header')?.getBoundingClientRect().bottom || 0) + 70;
+  const readingBlock = preservePosition ? document.elementFromPoint(Math.min(innerWidth / 2, innerWidth - 30), line)?.closest<HTMLElement>('article :is(h1,h2,h3,h4,p,pre,blockquote,li)') : null;
+  const previousTop = readingBlock?.getBoundingClientRect().top;
   root.dataset.playbookTheme = chosen;
   for (const button of themeChoices) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === chosen));
   try { localStorage.setItem('oscp-playbook-theme', chosen); } catch { /* Storage is optional. */ }
+  if (readingBlock && previousTop !== undefined) {
+    const restore = () => window.scrollBy(0, readingBlock.getBoundingClientRect().top - previousTop);
+    requestAnimationFrame(restore);
+    void document.fonts.ready.then(() => requestAnimationFrame(restore));
+  }
 };
 setTheme(root.dataset.playbookTheme || 'original');
-for (const button of themeChoices) button.addEventListener('click', () => setTheme(button.dataset.themeChoice || 'original'));
+for (const button of themeChoices) button.addEventListener('click', () => setTheme(button.dataset.themeChoice || 'original', true));
 
 for (const button of document.querySelectorAll<HTMLButtonElement>('.track-expander')) {
   const branch = document.getElementById(button.getAttribute('aria-controls') || '');
