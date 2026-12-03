@@ -4,7 +4,9 @@ const themes = new Set(['original', 'hacktricks-light', 'hacktricks-dark']);
 const setTheme = (theme: string, preservePosition = false) => {
   const chosen = themes.has(theme) ? theme : 'original';
   const line = (document.querySelector('header')?.getBoundingClientRect().bottom || 0) + 70;
-  const readingBlock = preservePosition ? document.elementFromPoint(Math.min(innerWidth / 2, innerWidth - 30), line)?.closest<HTMLElement>('article :is(h1,h2,h3,h4,p,pre,blockquote,li)') : null;
+  const pointBlock = document.elementFromPoint(Math.min(innerWidth / 2, innerWidth - 30), line)?.closest<HTMLElement>('article :is(h1,h2,h3,h4,p,pre,blockquote,li)');
+  const headings = [...document.querySelectorAll<HTMLElement>('article h2, article h3, article h4')];
+  const readingBlock = preservePosition ? pointBlock || headings.filter(heading => heading.getBoundingClientRect().top <= line).at(-1) || headings[0] : null;
   const previousTop = readingBlock?.getBoundingClientRect().top;
   root.dataset.playbookTheme = chosen;
   for (const button of themeChoices) button.setAttribute('aria-pressed', String(button.dataset.themeChoice === chosen));
