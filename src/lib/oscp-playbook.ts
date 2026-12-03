@@ -27,14 +27,14 @@ export const legacyPlaybookTargets: Record<string, string> = {
   'linux/writable-files-and-secrets': '/oscp/playbook/linux/#writable-files-and-secrets',
   'linux/containers-mounts-and-nfs': '/oscp/playbook/linux/#containers-mounts-and-nfs',
   'linux/software-and-kernel': '/oscp/playbook/linux/#software-and-kernel',
-  'active-directory/identity-and-directory': '/oscp/playbook/active-directory/#1-establish-identity-and-enumerate',
-  'active-directory/kerberos-credentials': '/oscp/playbook/active-directory/#2-kerberos-and-credential-checks',
-  'active-directory/directory-rights': '/oscp/playbook/active-directory/#3-verify-and-use-directory-rights',
-  'active-directory/managed-secrets': '/oscp/playbook/active-directory/#4-read-managed-secrets',
-  'active-directory/delegation': '/oscp/playbook/active-directory/#5-kerberos-delegation',
-  'active-directory/certificates': '/oscp/playbook/active-directory/#6-ad-certificate-services',
-  'active-directory/host-access': '/oscp/playbook/active-directory/#7-turn-credentials-into-host-access',
-  'active-directory/domain-control': '/oscp/playbook/active-directory/#8-trusts-and-domain-control',
+  'active-directory/identity-and-directory': '/oscp/playbook/active-directory/#domain-enumeration',
+  'active-directory/kerberos-credentials': '/oscp/playbook/active-directory/#kerberoast',
+  'active-directory/directory-rights': '/oscp/playbook/active-directory/#abusing-acls',
+  'active-directory/managed-secrets': '/oscp/playbook/active-directory/#list-and-decrypt-stored-credentials-using-mimikatz',
+  'active-directory/delegation': '/oscp/playbook/active-directory/#unconstrained-delegation',
+  'active-directory/certificates': '/oscp/playbook/active-directory/#active-directory-certificate-services',
+  'active-directory/host-access': '/oscp/playbook/active-directory/#lateral-movement',
+  'active-directory/domain-control': '/oscp/playbook/active-directory/#domain-privilege-escalation',
   'web/authentication-and-access': '/oscp/playbook/web/#authorization-idor-and-functions',
   'web/sql-injection': '/oscp/playbook/web/#sql-injection',
   'web/command-injection': '/oscp/playbook/web/#command-injection',
@@ -53,7 +53,7 @@ export function validatePlaybookTree(pages: PlaybookPage[]) {
     const [track, child, extra] = slug.split('/');
     if (!trackSlugs.includes(track) || extra !== undefined || (slug.includes('/') && !child))
       throw new Error(`Unnavigable playbook route: ${slug}`);
-    if (child && !(slug in legacyPlaybookTargets) && slug !== 'active-directory/cheatsheet') throw new Error(`Unmapped playbook child: ${slug}`);
+    if (child && !(slug in legacyPlaybookTargets)) throw new Error(`Unmapped playbook child: ${slug}`);
   }
 }
 type Heading = { depth: number; slug: string; text: string };
@@ -211,5 +211,5 @@ export async function renderPlaybook(page: PlaybookPage) {
 
 export async function playbookSearchPages() {
   const compiled = await validatedPages();
-  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug) || page.slug === 'active-directory/cheatsheet').map(page => compiled.get(page.path)!.index);
+  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
 }
