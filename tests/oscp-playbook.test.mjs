@@ -47,6 +47,9 @@ test('pinned playbook has four canonical track pages and compatible legacy route
   }
   const index = readFileSync(new URL('../dist/oscp/playbook/index.html', import.meta.url), 'utf8');
   assert.ok(index.includes('Find the next move.') && index.includes('/oscp/playbook/reference/') && index.includes('/oscp/playbook/archive/'), 'playbook home should expose current, reference and archive routes');
+  const archiveIndex = readFileSync(new URL('../dist/oscp/playbook/archive/index.html', import.meta.url), 'utf8');
+  assert.ok(archiveIndex.includes('class="no-page-toc"'), 'landing should not reserve an empty contents pane');
+  assert.ok(!archiveIndex.includes('Toggle Network Scan pages'), 'leaf reference links should not show expand controls');
   for (const [slug, target] of Object.entries(legacyPlaybookTargets)) {
     const route = `/oscp/playbook/${slug}/`;
     const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
