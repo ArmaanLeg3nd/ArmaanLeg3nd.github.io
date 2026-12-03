@@ -59,7 +59,7 @@ export function validatePlaybookTree(pages: PlaybookPage[]) {
 type Heading = { depth: number; slug: string; text: string };
 type Link = { kind: 'playbook' | 'plain' | 'nstsec' | 'self'; path: string; fragment: string };
 type Compiled = { html: string; headings: Heading[]; ids: Set<string>; links: Link[]; index: SearchPage };
-const processor = createMarkdownProcessor({ syntaxHighlight: false, smartypants: false });
+const processor = createMarkdownProcessor({ syntaxHighlight: 'shiki', shikiConfig: { theme: 'github-light', langAlias: { cmd: 'bat', conf: 'ini' } }, smartypants: false });
 const byPath = new Map(playbookPages.map(page => [page.path, page]));
 const plainByPath = new Map(plainPages.map(page => [page.path, page]));
 const allowedTags = new Set(['a','blockquote','br','code','del','details','div','em','h1','h2','h3','h4','h5','h6','hr','img','input','kbd','li','mark','ol','p','pre','s','span','strong','sub','summary','sup','table','tbody','td','th','thead','tr','ul']);
@@ -161,6 +161,8 @@ async function compile(page: PlaybookPage): Promise<Compiled> {
         !(node.tagName === 'a' && key === 'href') &&
         !(node.tagName === 'img' && ['src','alt','width','height'].includes(key)) &&
         !(node.tagName === 'input' && ['type','disabled','checked'].includes(key)) &&
+        !(node.tagName === 'pre' && ['style','tabIndex','dataLanguage'].includes(key)) &&
+        !(node.tagName === 'span' && key === 'style' && /^color:\s*#[0-9a-fA-F]{6};?$/.test(String(node.properties.style))) &&
         !(node.tagName === 'details' && key === 'open')))
         throw new Error(`Active playbook markup: ${page.path}: <${node.tagName}> ${properties.join(',')}`);
       if (node.tagName === 'a' && node.properties.href !== undefined)
