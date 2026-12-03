@@ -1,9 +1,11 @@
 ---
 import {plainPages,plainURL,renderPlain,renderIndex,renderPageIndex} from '../../lib/oscp-plain';
 import {workflows,workflowFor,startingPanel,resourceLinks} from '../../lib/oscp-workflows';
-export function getStaticPaths(){return [{params:{slug:undefined},props:{page:plainPages.find(p=>!p.slug)!,workflow:undefined}},...plainPages.map(page=>({params:{slug:page.slug||'library'},props:{page,workflow:undefined}})),...workflows.map(workflow=>({params:{slug:'workflows/'+workflow.id},props:{page:{path:'workflows/'+workflow.id,slug:'workflows/'+workflow.id,title:workflow.title,markdown:''},workflow}}))];}
-const {page,workflow}=Astro.props;
-if(!Astro.params.slug)return Astro.redirect('/oscp/nstsec/');
+import {importedPages} from '../../lib/oscp-playbook-import.ts';
+export function getStaticPaths(){return [{params:{slug:undefined},props:{legacyTarget:'/oscp/playbook/'}},{params:{slug:'nstsec'},props:{legacyTarget:'/oscp/playbook/'}},{params:{slug:'nstsec/misc'},props:{legacyTarget:'/oscp/playbook/archive/misc/'}},{params:{slug:'nstsec/automation'},props:{legacyTarget:'/oscp/playbook/'}},{params:{slug:'nstsec/ad-enumeration-manual'},props:{legacyTarget:'/oscp/playbook/active-directory/#domain-enumeration'}},...importedPages.map(page=>({params:{slug:'nstsec/'+page.slug},props:{legacyTarget:page.route}})),...plainPages.map(page=>({params:{slug:page.slug||'library'},props:{page,workflow:undefined}})),...workflows.map(workflow=>({params:{slug:'workflows/'+workflow.id},props:{page:{path:'workflows/'+workflow.id,slug:'workflows/'+workflow.id,title:workflow.title,markdown:''},workflow}}))];}
+const {page:rawPage,workflow,legacyTarget}=Astro.props;
+if(legacyTarget)return Astro.redirect(legacyTarget);
+const page=rawPage!;
 const rendered=workflow?{html:'',headings:[]}:await renderPlain(page);
 let {html}=rendered;
 const {headings}=rendered;

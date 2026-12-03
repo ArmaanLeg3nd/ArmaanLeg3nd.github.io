@@ -12,7 +12,22 @@ function setOpen(open: boolean) {
   input.setAttribute('aria-expanded', String(open));
 }
 function closeSearch() { input.focus(); setOpen(false); }
-const pages: SearchPage[] = JSON.parse(document.querySelector('#notes-search-data')?.textContent || '[]');
+let pages: SearchPage[] = JSON.parse(document.querySelector('#notes-search-data')?.textContent || '[]');
+let indexRequest: Promise<void> | undefined;
+async function loadIndex() {
+  if (pages.length || !input.dataset.searchIndexUrl) return;
+  if (!indexRequest) indexRequest = fetch(input.dataset.searchIndexUrl).then(async response => {
+    if (!response.ok) throw new Error(`Search index returned ${response.status}`);
+    pages = await response.json() as SearchPage[];
+  });
+  await indexRequest;
+}
+function refreshSearch() {
+  void loadIndex().then(update).catch(() => {
+    status.textContent = 'Search is unavailable. Use the navigation links.';
+    results.textContent = status.textContent;
+  });
+}
 function highlighted(text: string, query: string) {
   const fragment = document.createDocumentFragment();
   let cursor = 0;
@@ -69,15 +84,15 @@ function appendHelp() {
   }
   results.append(help);
 }
-input.addEventListener('input', () => { update(); setOpen(true); });
-input.addEventListener('focus', () => { update(); setOpen(true); });
+input.addEventListener('input', () => { refreshSearch(); setOpen(true); });
+input.addEventListener('focus', () => { refreshSearch(); setOpen(true); });
 backdrop.addEventListener('click', closeSearch);
 document.addEventListener('pointerdown', event => {
   const target = event.target as Node;
   if (isOpen && !input.parentElement?.contains(target) && !results.contains(target)) setOpen(false);
 });
 document.addEventListener('keydown', event => {
-  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); input.focus(); update(); setOpen(true); }
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); input.focus(); refreshSearch(); setOpen(true); }
   if (event.key === 'Escape' && isOpen) { event.preventDefault(); closeSearch(); }
 });
 document.addEventListener('focusin', event => { if (event.target !== input && !results.contains(event.target as Node)) setOpen(false); });
@@ -107,5 +122,5 @@ results.addEventListener('click', event => {
   if (link) { setOpen(false); if (new URL(link.href).pathname === location.pathname) setTimeout(revealSection, 0); }
 });
 revealSection();
-const browser = document.querySelector<HTMLDetailsElement>('#track-browser')!, narrow = matchMedia('(max-width: 760px)');
-browser.open = !narrow.matches; narrow.addEventListener('change', event => browser.open = !event.matches);
+const browser = document.querySelector<HTMLDetailsElement>('#track-browser'), narrow = matchMedia('(max-width: 760px)');
+if (browser) { browser.open = !narrow.matches; narrow.addEventListener('change', event => browser.open = !event.matches); }

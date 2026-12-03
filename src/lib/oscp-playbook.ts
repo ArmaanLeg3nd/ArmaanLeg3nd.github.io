@@ -6,6 +6,7 @@ import { toHtml } from 'hast-util-to-html';
 import type { Root, RootContent } from 'hast';
 import { plainPages, plainURL, renderPlain } from './oscp-plain.ts';
 import { prepareSearchPage } from './nstsec-search-index.ts';
+import { importedByRoute, importedSearchPages, preparedImportedPages, rebaseFormerNotesURL } from './oscp-playbook-import.ts';
 import type { SearchPage } from './nstsec-search.ts';
 
 export interface PlaybookPage { path: string; slug: string; title: string; markdown: string }
@@ -57,7 +58,7 @@ export function validatePlaybookTree(pages: PlaybookPage[]) {
   }
 }
 type Heading = { depth: number; slug: string; text: string };
-type Link = { kind: 'playbook' | 'plain' | 'nstsec' | 'self'; path: string; fragment: string };
+type Link = { kind: 'playbook' | 'plain' | 'nstsec' | 'imported' | 'self'; path: string; fragment: string };
 type Compiled = { html: string; headings: Heading[]; ids: Set<string>; links: Link[]; index: SearchPage };
 const processor = createMarkdownProcessor({ syntaxHighlight: 'shiki', shikiConfig: { theme: 'github-light', langAlias: { cmd: 'bat', conf: 'ini' } }, smartypants: false });
 const byPath = new Map(playbookPages.map(page => [page.path, page]));
@@ -102,6 +103,10 @@ function targetFor(target: string, page: PlaybookPage, links: Link[]) {
   }
   if (/^[a-z][a-z\d+.-]*:/i.test(target) || target.startsWith('//'))
     throw new Error(`Unsupported playbook link protocol: ${page.path}`);
+  if (target.startsWith('/oscp/nstsec/')) {
+    const migrated = rebaseFormerNotesURL(target);
+    if (migrated !== target) return targetFor(migrated, page, links);
+  }
   if (target.startsWith('/')) {
     if (!target.startsWith('/oscp/')) throw new Error(`Out-of-section playbook link: ${page.path}`);
     const absolute = new URL(target, 'https://playbook.invalid');
@@ -111,6 +116,11 @@ function targetFor(target: string, page: PlaybookPage, links: Link[]) {
       links.push({ kind: 'playbook', path: playbook.path, fragment: decodeURIComponent(absolute.hash.slice(1)) });
       return target;
     }
+    if (importedByRoute.has(pathname)) {
+      links.push({ kind: 'imported', path: pathname, fragment: decodeURIComponent(absolute.hash.slice(1)) });
+      return target;
+    }
+    if (pathname === '/oscp/playbook/' || pathname === '/oscp/playbook/reference/' || pathname === '/oscp/playbook/archive/' || pathname === '/oscp/playbook/archive/misc/' || pathname.startsWith('/oscp/playbook/assets/') || pathname.startsWith('/oscp/playbook/archive/misc/')) return target;
     if (pathname.startsWith('/oscp/playbook/')) throw new Error(`Missing playbook route ${target} from ${page.path}`);
     const plain = plainPages.find(candidate => plainURL(candidate) === pathname);
     if (plain) {
@@ -189,6 +199,8 @@ async function compileAll() {
       let destination: Set<string>;
       if (link.kind === 'nstsec') {
         destination = idsIn(prepareSearchPage({ title: nstsecByURL.get(link.path)!.title, url: link.path, html: nstsecByURL.get(link.path)!.html }, 'NSTSec').html, link.path);
+      } else if (link.kind === 'imported') {
+        destination = idsIn(preparedImportedPages.get(link.path)!.html, link.path);
       } else if (link.kind === 'plain') {
         if (!plainIds.has(link.path)) plainIds.set(link.path, renderPlain(plainByPath.get(link.path)!).then(rendered => idsIn(rendered.html, link.path)));
         destination = await plainIds.get(link.path)!;
@@ -211,5 +223,5 @@ export async function renderPlaybook(page: PlaybookPage) {
 
 export async function playbookSearchPages() {
   const compiled = await validatedPages();
-  return playbookPages.filter(page => trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
+  return [...playbookPages.filter(page => trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index), ...importedSearchPages];
 }

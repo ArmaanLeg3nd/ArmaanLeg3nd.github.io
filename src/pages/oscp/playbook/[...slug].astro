@@ -1,36 +1,53 @@
 ---
 import '../../../styles/oscp-notes.css';
 import '../../../styles/oscp-playbook.css';
-import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
-import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
+import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
+import { importedPages, preparedImportedPages } from '../../../lib/oscp-playbook-import.ts';
 
 export function getStaticPaths() {
+  const supportLandings = [
+    { slug: 'reference', title: 'Field reference', html: '<h1>Field reference</h1><p class="lead">Focused notes for discovery, services, shell access and file movement.</p>' },
+    { slug: 'archive', title: 'Archive', html: '<h1>Archive</h1><p class="lead">Earlier NSTSec notes preserved at their November 15, 2026 state. Use the four current playbook tracks for your main procedure.</p><p><a href="/oscp/playbook/archive/misc/">Browse standalone study guides</a></p>' },
+    { slug: 'archive/misc', title: 'Study guides', html: '<h1>Study guides</h1><p class="lead">Earlier standalone guides from the NSTSec collection.</p><ul><li><a href="/oscp/playbook/archive/misc/active-directory-oscp-speedrun.html">Active Directory speedrun</a></li><li><a href="/oscp/playbook/archive/misc/windows-privesc-oscp-speedrun.html">Windows privilege escalation speedrun</a></li><li><a href="/oscp/playbook/archive/misc/linwinpwn-quick-use.html">AD first-pass collectors</a></li></ul>' },
+  ];
   validatePlaybookTree(playbookPages);
   const canonical = playbookPages.filter(page => !page.slug.includes('/'));
   return [
     ...canonical.map(page => ({ params: { slug: page.slug || undefined }, props: { page } })),
+    ...importedPages.map(importedPage => ({ params: { slug: importedPage.route.slice('/oscp/playbook/'.length).replace(/\/$/, '') }, props: { importedPage } })),
+    ...supportLandings.map(landingPage => ({ params: { slug: landingPage.slug }, props: { landingPage } })),
     ...Object.entries(legacyPlaybookTargets).map(([slug, legacyTarget]) => ({ params: { slug }, props: { legacyTarget } })),
   ];
 }
 
 const { legacyTarget } = Astro.props;
 if (legacyTarget) return Astro.redirect(legacyTarget);
-const page = Astro.props.page!;
-const rendered = await renderPlaybook(page);
-const searchIndex = await playbookSearchPages();
+const page = Astro.props.page;
+const importedPage = Astro.props.importedPage;
+const landingPage = Astro.props.landingPage;
+const title = page?.title || importedPage?.title || landingPage?.title;
+const route = page ? playbookURL(page) : importedPage?.route || `/oscp/playbook/${landingPage?.slug || ''}/`;
+const canonicalRendered = page ? await renderPlaybook(page) : undefined;
+const rendered = canonicalRendered || (importedPage ? preparedImportedPages.get(importedPage.route)! : { html: landingPage?.html || '' });
+const headings: { depth: number; slug: string; text: string }[] = canonicalRendered?.headings || importedPage?.headings || [];
+const content = landingPage && landingPage.slug !== 'archive/misc' ? rendered.html + '<div class="collection-grid">' + importedPages.filter(item => item.slug.indexOf('/') === -1 && item.collection === landingPage.slug).map(item => `<a href="${item.route}"><strong>${item.title}</strong><span>${importedPages.filter(child => child.slug.startsWith(item.slug + '/')).length} pages</span></a>`).join('') + '</div>' : rendered.html;
 const contexts = [
   { slug: 'windows', title: 'Windows privilege escalation' },
   { slug: 'linux', title: 'Linux privilege escalation' },
   { slug: 'active-directory', title: 'Active Directory' },
   { slug: 'web', title: 'Web applications' },
 ];
-const currentContext = contexts.find(context => page.slug === context.slug);
+const currentContext = contexts.find(context => page?.slug === context.slug);
 const navTracks = await Promise.all(contexts.map(async context => {
   const landing = playbookPages.find(candidate => candidate.slug === context.slug)!;
   const headings = (await renderPlaybook(landing)).headings.filter(heading => heading.depth === 2);
   return { ...context, landing, headings };
 }));
-const pageHeadings = rendered.headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const pageHeadings = headings.filter(heading => heading.depth === 2 || heading.depth === 3);
+const collectionRoots = importedPages.filter(item => !item.slug.includes('/'));
+const importedBranches = collectionRoots.map(root => ({ ...root, children: importedPages.filter(item => item.slug.startsWith(root.slug + '/')) }));
+const currentImportedRoot = importedPage?.slug.split('/')[0];
+const currentAlternative = currentImportedRoot === 'active-directory' ? '/oscp/playbook/active-directory/' : currentImportedRoot === 'web-application-attacks' ? '/oscp/playbook/web/' : currentImportedRoot === 'privilege-escalation' ? '/oscp/playbook/windows/' : undefined;
 ---
 <!doctype html>
 <html lang="en" class="playbook-page">
@@ -39,36 +56,45 @@ const pageHeadings = rendered.headings.filter(heading => heading.depth === 2 || 
   <meta name="viewport" content="width=device-width" />
   <script is:inline>try { document.documentElement.dataset.playbookTheme = localStorage.getItem('oscp-playbook-theme') || 'original'; } catch { document.documentElement.dataset.playbookTheme = 'original'; }</script>
   <meta name="description" content="A manual OSCP exploitation playbook for Windows, Linux, Active Directory and web applications." />
-  <title>{page.title} | OSCP Playbook</title>
-  <link rel="canonical" href={new URL(playbookURL(page), Astro.site)} />
+  <title>{title} | OSCP Playbook</title>
+  <link rel="canonical" href={new URL(route, Astro.site)} />
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to playbook</a>
   <header>
     <button class="pane-toggle left-pane-toggle" type="button" aria-label="Hide track navigation" aria-controls="track-browser" aria-expanded="true">☰</button>
-    <a class="brand" href="/oscp/playbook/windows/">OSCP Playbook</a>
-    <label class="search-label"><span class="sr-only">Search playbook</span><input id="find" type="search" placeholder="Search methods and commands…" autocomplete="off" aria-controls="results" aria-expanded="false" /></label>
+    <a class="brand" href="/oscp/playbook/">OSCP Playbook</a>
+    <label class="search-label"><span class="sr-only">Search playbook</span><input id="find" type="search" placeholder="Search methods and commands…" autocomplete="off" aria-controls="results" aria-expanded="false" data-search-index-url="/oscp/playbook/search.json" /></label>
     <div class="theme-switch" role="group" aria-label="Playbook theme"><span>Theme</span><button type="button" data-theme-choice="original">Original</button><button type="button" data-theme-choice="hacktricks-light">HackTricks light</button><button type="button" data-theme-choice="hacktricks-dark">HackTricks dark</button></div>
-    <a class="library-link" href="/oscp/nstsec/">NSTSec notes</a>
+    <a class="library-link" href="/oscp/playbook/reference/">Field reference</a>
     <button class="pane-toggle right-pane-toggle" type="button" aria-label="Hide page contents" aria-controls="page-toc" aria-expanded="true">☷</button>
   </header>
   <div id="search-backdrop" hidden aria-hidden="true"></div>
   <details class="track-browser" id="track-browser" open>
     <summary class="track-toggle">Browse playbook</summary>
     <nav aria-label="Playbook tracks">
-      {navTracks.map(track => <section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label={'Toggle ' + track.title + ' sections'} aria-controls={'track-' + track.slug} aria-expanded={currentContext?.slug === track.slug ? 'true' : 'false'}>›</button><a href={playbookURL(track.landing)} aria-current={page.slug === track.slug ? 'page' : undefined}>{track.title}</a></div><div id={'track-' + track.slug} class="track-children" hidden={currentContext?.slug !== track.slug}>{track.headings.map(heading => <a href={playbookURL(track.landing) + '#' + heading.slug} data-section-link={heading.slug}>{heading.text}</a>)}</div></section>)}
+      <a class="nav-home" href="/oscp/playbook/">Overview</a>
+      <p class="nav-heading">Current playbook</p>
+      {navTracks.map(track => <section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label={'Toggle ' + track.title + ' sections'} aria-controls={'track-' + track.slug} aria-expanded={currentContext?.slug === track.slug ? 'true' : 'false'}>›</button><a href={playbookURL(track.landing)} aria-current={page?.slug === track.slug ? 'page' : undefined}>{track.title}</a></div><div id={'track-' + track.slug} class="track-children" hidden={currentContext?.slug !== track.slug}>{track.headings.map(heading => <a href={playbookURL(track.landing) + '#' + heading.slug} data-section-link={heading.slug}>{heading.text}</a>)}</div></section>)}
+      <a class="nav-heading nav-heading-link" href="/oscp/playbook/reference/">Field reference</a>
+      {importedBranches.filter(branch => branch.collection === 'reference').map(branch => <section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label={'Toggle ' + branch.title + ' pages'} aria-controls={'imported-track-' + branch.slug} aria-expanded={currentImportedRoot === branch.slug ? 'true' : 'false'}>›</button><a href={branch.route} aria-current={route === branch.route ? 'page' : undefined}>{branch.title}</a></div><div id={'imported-track-' + branch.slug} class="track-children" hidden={currentImportedRoot !== branch.slug}>{branch.children.map(child => <a class:list={{'nested-child': child.slug.split('/').length > 2}} href={child.route} aria-current={route === child.route ? 'page' : undefined}>{child.title}</a>)}</div></section>)}
+      <a class="nav-heading nav-heading-link" href="/oscp/playbook/archive/">Archive</a>
+      {importedBranches.filter(branch => branch.collection === 'archive').map(branch => <section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label={'Toggle ' + branch.title + ' pages'} aria-controls={'imported-track-' + branch.slug} aria-expanded={currentImportedRoot === branch.slug ? 'true' : 'false'}>›</button><a href={branch.route} aria-current={route === branch.route ? 'page' : undefined}>{branch.title}</a></div><div id={'imported-track-' + branch.slug} class="track-children" hidden={currentImportedRoot !== branch.slug}>{branch.children.map(child => <a class:list={{'nested-child': child.slug.split('/').length > 2}} href={child.route} aria-current={route === child.route ? 'page' : undefined}>{child.title}</a>)}</div></section>)}
+      <a class="nav-home" href="/oscp/playbook/archive/misc/">Study guides</a>
     </nav>
   </details>
   <main id="content">
     <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="results" hidden role="region" aria-label="Playbook search results"></div>
-    <p class="breadcrumb"><a href="/oscp/playbook/windows/">Playbook</a> / {page.title}</p>
+    <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a> / {importedPage ? <><a href={'/oscp/playbook/' + importedPage.collection + '/'}>{importedPage.collection === 'archive' ? 'Archive' : 'Field reference'}</a> / </> : null}{title}</p>
+    {importedPage?.collection === 'archive' && <p class="snapshot-note"><strong>Archived NSTSec note.</strong> This page preserves the November 15 version. Use the <a href={currentAlternative}>current playbook track</a> for the main procedure and current exam boundaries.{currentImportedRoot === 'privilege-escalation' && <> <a href="/oscp/playbook/linux/">Linux track</a>.</>}</p>}
+    {importedPage?.collection === 'reference' && <p class="snapshot-note"><strong>Historical field note.</strong> Preserved from the November 15 NSTSec snapshot; check current tool syntax and exam rules before use.</p>}
     <details class="mobile-page-toc"><summary>On this page</summary><nav aria-label="Current page contents">{pageHeadings.map(heading => <a class={heading.depth === 3 ? 'toc-child' : 'toc-parent'} href={'#' + heading.slug}>{heading.text}</a>)}</nav></details>
-    <article set:html={rendered.html} />
-    <footer><a href="/oscp/nstsec/">NSTSec notes</a> · <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Markdown source</a></footer>
+    <article set:html={content} />
+    <footer>{importedPage ? <>Adapted from <a href="https://github.com/Astaruf/OSCP-notes">NSTSec OSCP notes</a> · November 15, 2026 snapshot</> : <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Playbook Markdown source</a>}</footer>
   </main>
   <aside id="page-toc" aria-label="On this page"><strong>On this page</strong><nav aria-label="Current page contents">{pageHeadings.map(heading => <a class={heading.depth === 3 ? 'toc-child' : 'toc-parent'} href={'#' + heading.slug}>{heading.text}</a>)}</nav></aside>
-  <script is:inline id="notes-search-data" type="application/json" set:html={serializeSearchIndex(searchIndex)}></script>
+  <script is:inline id="notes-search-data" type="application/json">[]</script>
   <script>import '../../../scripts/nstsec-search.ts';</script>
   <script>import '../../../scripts/oscp-playbook-client.ts';</script>
   <script is:inline>

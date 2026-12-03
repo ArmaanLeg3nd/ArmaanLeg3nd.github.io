@@ -5,6 +5,7 @@ import { fromHtml } from 'hast-util-from-html';
 import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../src/lib/oscp-playbook.ts';
 import { searchNotes } from '../src/lib/nstsec-search.ts';
 import snapshot from '../src/content/oscp-plain.snapshot.json' with { type: 'json' };
+import { importedPages, historicalRevision } from '../src/lib/oscp-playbook-import.ts';
 
 function codeBlocks(html) {
   const blocks = [];
@@ -45,7 +46,7 @@ test('pinned playbook has four canonical track pages and compatible legacy route
     }
   }
   const index = readFileSync(new URL('../dist/oscp/playbook/index.html', import.meta.url), 'utf8');
-  assert.ok(index.includes('http-equiv="refresh"') && index.includes('/oscp/playbook/windows/'), 'removed index should redirect to first track');
+  assert.ok(index.includes('Find the next move.') && index.includes('/oscp/playbook/reference/') && index.includes('/oscp/playbook/archive/'), 'playbook home should expose current, reference and archive routes');
   for (const [slug, target] of Object.entries(legacyPlaybookTargets)) {
     const route = `/oscp/playbook/${slug}/`;
     const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
@@ -62,8 +63,8 @@ test('playbook rejects routes outside the navigable four-track tree', () => {
 
 test('rendered playbook retains fenced commands and resolves internal fragments', async () => {
   const search = await playbookSearchPages();
-  assert.equal(search.length, 4);
-  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['windows', 'linux', 'active-directory', 'web'].map(slug => `/oscp/playbook/${slug}/`)));
+  assert.equal(search.length, 4 + importedPages.length);
+  for (const slug of ['windows', 'linux', 'active-directory', 'web']) assert.ok(search.some(page => page.url === `/oscp/playbook/${slug}/`));
   for (const page of playbookPages) {
     const rendered = await renderPlaybook(page); // compileAll rejects missing paths and fragments.
     const actual = codeBlocks(rendered.html);
@@ -71,6 +72,51 @@ test('rendered playbook retains fenced commands and resolves internal fragments'
     for (const block of authored) assert.ok(actual.includes(block), `${page.path}: changed code block ${JSON.stringify(block.slice(0, 120))}`);
     const ids = new Set([...rendered.html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]));
     for (const heading of rendered.headings) assert.ok(ids.has(heading.slug), `${page.path}#${heading.slug}`);
+  }
+});
+
+test('November 15 NSTSec snapshot is complete under reference and archive routes', () => {
+  assert.equal(historicalRevision, '17bdd49cec585eada7c31354f7579bf60f061c93');
+  assert.equal(importedPages.length, 44);
+  const search = JSON.parse(readFileSync(new URL('../dist/oscp/playbook/search.json', import.meta.url), 'utf8'));
+  for (const page of importedPages) {
+    const file = new URL('../dist' + page.route + 'index.html', import.meta.url);
+    assert.ok(existsSync(file), page.route);
+    const html = readFileSync(file, 'utf8');
+    assert.ok(html.includes(page.title), page.route);
+    assert.ok(search.some(hit => hit.url === page.route), `${page.route}: absent from search`);
+    const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
+    assert.equal(new Set(ids).size, ids.length, `${page.route}: duplicate IDs`);
+    const redirect = new URL('../dist/oscp/nstsec/' + page.slug + '/index.html', import.meta.url);
+    assert.ok(existsSync(redirect) && readFileSync(redirect, 'utf8').includes(page.route), `${page.slug}: old route should redirect`);
+  }
+  assert.ok(existsSync(new URL('../dist/oscp/playbook/assets/image.png', import.meta.url)));
+  assert.ok(existsSync(new URL('../dist/oscp/playbook/archive/misc/linwinpwn-quick-use.html', import.meta.url)));
+});
+
+test('imported pages point to built local routes and moved assets', () => {
+  for (const page of importedPages) {
+    for (const match of page.html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const value = match[1];
+      if (!value.startsWith('/oscp/')) continue;
+      assert.ok(!value.startsWith('/oscp/nstsec/'), `${page.route}: unmigrated URL ${value}`);
+      const url = new URL(value, 'https://playbook.invalid');
+      const target = decodeURIComponent(url.pathname);
+      const file = new URL('../dist' + target + (target.endsWith('/') ? 'index.html' : ''), import.meta.url);
+      assert.ok(existsSync(file), `${page.route}: broken local link ${value}`);
+    }
+  }
+  for (const name of ['active-directory-oscp-speedrun.html', 'windows-privesc-oscp-speedrun.html', 'linwinpwn-quick-use.html']) {
+    const guide = readFileSync(new URL('../dist/oscp/playbook/archive/misc/' + name, import.meta.url), 'utf8');
+    for (const match of guide.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+      const value = match[1];
+      if (!value.startsWith('/oscp/')) continue;
+      assert.ok(!value.startsWith('/oscp/nstsec/'), `${name}: unmigrated URL ${value}`);
+      const url = new URL(value, 'https://playbook.invalid');
+      const target = decodeURIComponent(url.pathname);
+      const file = new URL('../dist' + target + (target.endsWith('/') ? 'index.html' : ''), import.meta.url);
+      assert.ok(existsSync(file), `${name}: broken local link ${value}`);
+    }
   }
 });
 
