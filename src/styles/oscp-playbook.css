@@ -1,0 +1,134 @@
+/* Playbook-only navigation and optional HackTricks-inspired appearance. */
+.playbook-page {
+  --header: 62px;
+  --sidebar: 280px;
+  --toc-width: 240px;
+  --pb-bg: #fff;
+  --pb-panel: #fafbfc;
+  --pb-hover: #eef2f7;
+  --pb-active-bg: #eaf1fc;
+  --pb-active: #174ea6;
+  color-scheme: light;
+}
+.playbook-page body { background: var(--pb-bg); }
+.playbook-page header { grid-template-columns: 34px 185px minmax(180px,1fr) auto auto 34px; gap: 12px; height: var(--header); background: var(--pb-bg); padding: 0 16px; }
+.playbook-page .brand { white-space: nowrap; }
+.playbook-page .search-label { max-width: 510px; }
+.playbook-page .pane-toggle { width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 5px; color: var(--muted); background: var(--pb-bg); cursor: pointer; font: 19px/1 system-ui,sans-serif; }
+.playbook-page .pane-toggle:hover { color: var(--pb-active); background: var(--pb-hover); }
+.playbook-page .theme-switch { display: flex; align-items: center; gap: 2px; white-space: nowrap; font: 11px/1.2 system-ui,sans-serif; }
+.playbook-page .theme-switch span { color: var(--muted); margin-right: 5px; }
+.playbook-page .theme-switch button { border: 1px solid transparent; border-radius: 5px; padding: 7px 8px; color: var(--muted); background: transparent; font: inherit; cursor: pointer; }
+.playbook-page .theme-switch button:hover { background: var(--pb-hover); color: var(--ink); }
+.playbook-page .theme-switch button[aria-pressed="true"] { color: var(--pb-active); background: var(--pb-active-bg); border-color: var(--line); font-weight: 700; }
+.playbook-page .track-browser { width: var(--sidebar); padding: 17px 10px 25px; background: var(--pb-panel); overscroll-behavior: contain; scrollbar-width: thin; }
+.playbook-page .track-browser nav { padding: 0; }
+.playbook-page .track-branch { margin: 2px 0 9px; }
+.playbook-page .track-row { display: flex; align-items: center; gap: 2px; min-height: 35px; }
+.playbook-page .track-expander { width: 23px; flex: 0 0 23px; height: 29px; border: 0; border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; font: 20px/1 system-ui,sans-serif; transition: transform .15s ease; }
+.playbook-page .track-expander[aria-expanded="true"] { transform: rotate(90deg); }
+.playbook-page .track-expander:hover { color: var(--pb-active); background: var(--pb-hover); }
+.playbook-page .track-row>a { flex: 1; padding: 7px 6px; font-weight: 600; }
+.playbook-page .track-children { border-left: 1px solid var(--line); margin-left: 11px; padding: 2px 0 3px 12px; }
+.playbook-page .track-children a { padding: 5px 7px; font-size: 12px; line-height: 1.45; }
+.playbook-page .track-browser nav a:hover { background: var(--pb-hover); color: var(--pb-active); }
+.playbook-page .track-browser nav a[aria-current] { background: var(--pb-active-bg); color: var(--pb-active); font-weight: 700; }
+.playbook-page main { margin: calc(var(--header) + 33px) calc(var(--toc-width) + 48px) 0 calc(var(--sidebar) + 42px); max-width: 920px; }
+.playbook-page #page-toc { top: calc(var(--header) + 20px); right: 16px; bottom: 20px; width: var(--toc-width); padding: 8px 5px 8px 12px; scrollbar-width: thin; overscroll-behavior: contain; }
+.playbook-page #page-toc strong { display: block; padding: 0 6px 8px; }
+.playbook-page #page-toc nav { padding: 0; }
+.playbook-page #page-toc nav a { display: block; margin: 0; padding: 5px 8px; border-radius: 4px; color: var(--muted); font-size: 12px; line-height: 1.4; overflow-wrap: anywhere; }
+.playbook-page #page-toc nav a.toc-parent { font-weight: 600; }
+.playbook-page #page-toc nav a.toc-child { padding-left: 22px; }
+.playbook-page #page-toc nav a:hover { color: var(--pb-active); background: var(--pb-hover); text-decoration: none; }
+.playbook-page #page-toc nav a[aria-current] { color: var(--pb-active); background: var(--pb-active-bg); font-weight: 700; }
+.playbook-page .mobile-page-toc nav { padding: 6px 0; }
+.playbook-page .mobile-page-toc nav a { padding: 5px 8px; }
+.playbook-page .mobile-page-toc nav a.toc-child { margin: 0; padding-left: 24px; }
+.playbook-page body.nav-left-hidden .track-browser,
+.playbook-page body.nav-right-hidden #page-toc { display: none; }
+.playbook-page body.nav-left-hidden main { margin-left: 42px; }
+.playbook-page body.nav-right-hidden main { margin-right: 48px; }
+.playbook-page body.nav-left-hidden .left-pane-toggle,
+.playbook-page body.nav-right-hidden .right-pane-toggle { color: var(--pb-active); background: var(--pb-active-bg); }
+
+@font-face { font-family: "Playbook Open Sans"; src: url('/oscp/playbook/fonts/open-sans-regular.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Playbook Open Sans"; src: url('/oscp/playbook/fonts/open-sans-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Playbook Source Code Pro"; src: url('/oscp/playbook/fonts/source-code-pro-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+.playbook-page[data-playbook-theme^="hacktricks"] { --sidebar: 300px; --toc-width: 250px; --header: 53px; --pb-active: #496dff; --pb-active-bg: rgb(73 109 255 / .13); font-family: "Playbook Open Sans", "Segoe UI", sans-serif; }
+.playbook-page[data-playbook-theme^="hacktricks"] body { font-family: "Playbook Open Sans", "Segoe UI", sans-serif; font-size: 14px; line-height: 1.75; }
+.playbook-page[data-playbook-theme^="hacktricks"] code,
+.playbook-page[data-playbook-theme^="hacktricks"] pre { font-family: "Playbook Source Code Pro", Consolas, monospace; }
+.playbook-page[data-playbook-theme^="hacktricks"] header { box-shadow: 0 1px 0 var(--line); }
+.playbook-page[data-playbook-theme^="hacktricks"] .track-browser { padding-top: 18px; }
+.playbook-page[data-playbook-theme^="hacktricks"] #page-toc { border-radius: 10px; }
+.playbook-page[data-playbook-theme^="hacktricks"] .track-browser nav a,
+.playbook-page[data-playbook-theme^="hacktricks"] #page-toc nav a { border-radius: 4px; }
+
+.playbook-page[data-playbook-theme="hacktricks-light"] { --ink: #171717; --muted: #606060; --link: #3158c8; --line: #ededed; --soft: #f7f7f8; --pb-bg: #fff; --pb-panel: #fff; --pb-hover: #f6f6f6; color-scheme: light; }
+.playbook-page[data-playbook-theme="hacktricks-light"] h1,
+.playbook-page[data-playbook-theme="hacktricks-light"] h2,
+.playbook-page[data-playbook-theme="hacktricks-light"] h3,
+.playbook-page[data-playbook-theme="hacktricks-light"] h4 { color: #171717; }
+.playbook-page[data-playbook-theme="hacktricks-light"] .track-browser { border-right-color: #eee; }
+
+.playbook-page[data-playbook-theme="hacktricks-dark"] { --ink: #f7f7f7; --muted: #b8b8b8; --link: #7f9aff; --line: #353535; --soft: #252525; --pb-bg: #1c1c1c; --pb-panel: #1c1c1c; --pb-hover: #2f2f2f; color-scheme: dark; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] h1,
+.playbook-page[data-playbook-theme="hacktricks-dark"] h2,
+.playbook-page[data-playbook-theme="hacktricks-dark"] h3,
+.playbook-page[data-playbook-theme="hacktricks-dark"] h4 { color: #fff; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] .brand,
+.playbook-page[data-playbook-theme="hacktricks-dark"] .breadcrumb,
+.playbook-page[data-playbook-theme="hacktricks-dark"] .track-browser nav a { color: #d0d0d0; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] .track-browser nav a[aria-current] { color: #91a6ff; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] input,
+.playbook-page[data-playbook-theme="hacktricks-dark"] input:focus,
+.playbook-page[data-playbook-theme="hacktricks-dark"] .copy-command,
+.playbook-page[data-playbook-theme="hacktricks-dark"] #results { background: #232323; color: var(--ink); border-color: var(--line); }
+.playbook-page[data-playbook-theme="hacktricks-dark"] .search-help,
+.playbook-page[data-playbook-theme="hacktricks-dark"] .search-summary { background: #292929; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] .search-occurrence:hover { background: #303030; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] :not(pre)>code { background: #333; color: #f3f3f3; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] blockquote { background: #252d40; border-left-color: #496dff; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] article details { background: #222; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] article details>summary { color: #d2d9ec; }
+.playbook-page[data-playbook-theme="hacktricks-dark"] pre.astro-code code { filter: invert(1) hue-rotate(180deg); }
+.playbook-page[data-playbook-theme="hacktricks-dark"] mark,
+.playbook-page[data-playbook-theme="hacktricks-dark"] mark[style] { color: #312301 !important; }
+
+@media(max-width:1150px) {
+  .playbook-page .right-pane-toggle { display: none; }
+  .playbook-page main { margin-right: 40px; }
+  .playbook-page header { grid-template-columns: 34px 185px minmax(130px,1fr) auto auto; }
+}
+@media(max-width:900px) {
+  .playbook-page { --header: 105px; }
+  .playbook-page[data-playbook-theme^="hacktricks"] { --header: 105px; }
+  .playbook-page header { grid-template-columns: 34px minmax(0,1fr) auto; grid-template-rows: 40px 40px; gap: 4px 10px; padding: 8px 14px; }
+  .playbook-page .left-pane-toggle { grid-column: 1; grid-row: 1; }
+  .playbook-page .brand { grid-column: 2; grid-row: 1; }
+  .playbook-page .library-link { grid-column: 3; grid-row: 1; }
+  .playbook-page .search-label { grid-column: 1/3; grid-row: 2; max-width: none; }
+  .playbook-page .theme-switch { grid-column: 3; grid-row: 2; }
+  .playbook-page .theme-switch span { display: none; }
+  .playbook-page .theme-switch button { padding: 6px 5px; font-size: 10px; }
+}
+@media(max-width:760px) {
+  .playbook-page { --header: 128px; }
+  .playbook-page[data-playbook-theme^="hacktricks"] { --header: 128px; }
+  .playbook-page header { grid-template-columns: 1fr auto; grid-template-rows: 31px 34px 34px; padding: 7px 14px; }
+  .playbook-page .left-pane-toggle { display: none; }
+  .playbook-page .brand { grid-column: 1; grid-row: 1; }
+  .playbook-page .library-link { grid-column: 2; grid-row: 1; }
+  .playbook-page .search-label { grid-column: 1/3; grid-row: 2; }
+  .playbook-page .theme-switch { grid-column: 1/3; grid-row: 3; justify-self: start; }
+  .playbook-page .theme-switch span { display: inline; }
+  .playbook-page .theme-switch button { font-size: 11px; }
+  .playbook-page .track-browser { position: relative; top: auto; bottom: auto; width: 100%; margin-top: var(--header); padding: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .playbook-page .track-browser nav { max-height: 55vh; padding: 6px 14px 14px; }
+  .playbook-page main,
+  .playbook-page body.nav-left-hidden main,
+  .playbook-page body.nav-right-hidden main { margin: 28px 20px 0; }
+}
+@media print { .playbook-page .theme-switch,.playbook-page .pane-toggle { display: none; } }

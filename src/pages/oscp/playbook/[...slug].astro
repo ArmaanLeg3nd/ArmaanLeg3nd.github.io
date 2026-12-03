@@ -1,11 +1,12 @@
 ---
 import '../../../styles/oscp-notes.css';
+import '../../../styles/oscp-playbook.css';
 import { playbookPages, playbookURL, legacyPlaybookTargets, renderPlaybook, playbookSearchPages, validatePlaybookTree } from '../../../lib/oscp-playbook.ts';
 import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
 
 export function getStaticPaths() {
   validatePlaybookTree(playbookPages);
-  const canonical = playbookPages.filter(page => !page.slug || !page.slug.includes('/'));
+  const canonical = playbookPages.filter(page => !page.slug.includes('/'));
   return [
     ...canonical.map(page => ({ params: { slug: page.slug || undefined }, props: { page } })),
     ...Object.entries(legacyPlaybookTargets).map(([slug, legacyTarget]) => ({ params: { slug }, props: { legacyTarget } })),
@@ -24,19 +25,19 @@ const contexts = [
   { slug: 'web', title: 'Web applications' },
 ];
 const currentContext = contexts.find(context => page.slug === context.slug);
-const trackSections = currentContext ? rendered.headings.filter(heading => heading.depth === 2) : [];
-const tocGroups: { heading: (typeof rendered.headings)[number]; children: (typeof rendered.headings)[number][] }[] = [];
-for (const heading of rendered.headings) {
-  if (heading.depth === 2) tocGroups.push({ heading, children: [] });
-  else if (heading.depth === 3 && tocGroups.length) tocGroups.at(-1)!.children.push(heading);
-}
+const navTracks = await Promise.all(contexts.map(async context => {
+  const landing = playbookPages.find(candidate => candidate.slug === context.slug)!;
+  const headings = (await renderPlaybook(landing)).headings.filter(heading => heading.depth === 2);
+  return { ...context, landing, headings };
+}));
+const pageHeadings = rendered.headings.filter(heading => heading.depth === 2 || heading.depth === 3);
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" class="playbook-page">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width" />
-  <meta name="color-scheme" content="light" />
+  <script is:inline>try { document.documentElement.dataset.playbookTheme = localStorage.getItem('oscp-playbook-theme') || 'original'; } catch { document.documentElement.dataset.playbookTheme = 'original'; }</script>
   <meta name="description" content="A manual OSCP exploitation playbook for Windows, Linux, Active Directory and web applications." />
   <title>{page.title} | OSCP Playbook</title>
   <link rel="canonical" href={new URL(playbookURL(page), Astro.site)} />
@@ -44,32 +45,32 @@ for (const heading of rendered.headings) {
 <body>
   <a class="skip-link" href="#content">Skip to playbook</a>
   <header>
-    <a class="brand" href="/oscp/playbook/">OSCP Playbook</a>
+    <button class="pane-toggle left-pane-toggle" type="button" aria-label="Hide track navigation" aria-controls="track-browser" aria-expanded="true">☰</button>
+    <a class="brand" href="/oscp/playbook/windows/">OSCP Playbook</a>
     <label class="search-label"><span class="sr-only">Search playbook</span><input id="find" type="search" placeholder="Search methods and commands…" autocomplete="off" aria-controls="results" aria-expanded="false" /></label>
+    <div class="theme-switch" role="group" aria-label="Playbook theme"><span>Theme</span><button type="button" data-theme-choice="original">Original</button><button type="button" data-theme-choice="hacktricks-light">HackTricks light</button><button type="button" data-theme-choice="hacktricks-dark">HackTricks dark</button></div>
     <a class="library-link" href="/oscp/nstsec/">NSTSec notes</a>
+    <button class="pane-toggle right-pane-toggle" type="button" aria-label="Hide page contents" aria-controls="page-toc" aria-expanded="true">☷</button>
   </header>
   <div id="search-backdrop" hidden aria-hidden="true"></div>
   <details class="track-browser" id="track-browser" open>
     <summary class="track-toggle">Browse playbook</summary>
     <nav aria-label="Playbook tracks">
-      <a class="start-link" href="/oscp/playbook/" aria-current={!page.slug ? 'page' : undefined}>Start here</a>
-      {contexts.map(context => {
-        const landing = playbookPages.find(candidate => candidate.slug === context.slug);
-        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Full track and checklist</a>{currentContext?.slug === context.slug && trackSections.map(heading => <a href={playbookURL(landing) + '#' + heading.slug}>{heading.text}</a>)}</details></section>;
-      })}
+      {navTracks.map(track => <section class="track-branch"><div class="track-row"><button class="track-expander" type="button" aria-label={'Toggle ' + track.title + ' sections'} aria-controls={'track-' + track.slug} aria-expanded={currentContext?.slug === track.slug ? 'true' : 'false'}>›</button><a href={playbookURL(track.landing)} aria-current={page.slug === track.slug ? 'page' : undefined}>{track.title}</a></div><div id={'track-' + track.slug} class="track-children" hidden={currentContext?.slug !== track.slug}>{track.headings.map(heading => <a href={playbookURL(track.landing) + '#' + heading.slug} data-section-link={heading.slug}>{heading.text}</a>)}</div></section>)}
     </nav>
   </details>
   <main id="content">
     <div id="search-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
     <div id="results" hidden role="region" aria-label="Playbook search results"></div>
-    <p class="breadcrumb"><a href="/oscp/playbook/">Playbook</a>{currentContext && <> / <a href={'/oscp/playbook/' + currentContext.slug + '/'}>{currentContext.title}</a></>}{currentContext && page.slug !== currentContext.slug && <> / {page.title}</>}</p>
-    <details class="mobile-page-toc"><summary>On this page</summary><nav aria-label="Current page contents">{tocGroups.map(group => <div class="toc-group"><a href={'#' + group.heading.slug}>{group.heading.text}</a>{group.children.map(child => <a class="toc-child" href={'#' + child.slug}>{child.text}</a>)}</div>)}</nav></details>
+    <p class="breadcrumb"><a href="/oscp/playbook/windows/">Playbook</a> / {page.title}</p>
+    <details class="mobile-page-toc"><summary>On this page</summary><nav aria-label="Current page contents">{pageHeadings.map(heading => <a class={heading.depth === 3 ? 'toc-child' : 'toc-parent'} href={'#' + heading.slug}>{heading.text}</a>)}</nav></details>
     <article set:html={rendered.html} />
     <footer><a href="/oscp/nstsec/">NSTSec notes</a> · <a href="https://github.com/ArmaanLeg3nd/OSCP-Exploitation-Reference/tree/main/playbook">Markdown source</a></footer>
   </main>
-  <aside aria-label="On this page"><strong>On this page</strong>{tocGroups.map(group => <details class="toc-group"><summary>{group.heading.text}</summary><a href={'#' + group.heading.slug}>Overview<span class="sr-only">: {group.heading.text}</span></a>{group.children.map(child => <a class="toc-child" href={'#' + child.slug}>{child.text}</a>)}</details>)}</aside>
+  <aside id="page-toc" aria-label="On this page"><strong>On this page</strong><nav aria-label="Current page contents">{pageHeadings.map(heading => <a class={heading.depth === 3 ? 'toc-child' : 'toc-parent'} href={'#' + heading.slug}>{heading.text}</a>)}</nav></aside>
   <script is:inline id="notes-search-data" type="application/json" set:html={serializeSearchIndex(searchIndex)}></script>
   <script>import '../../../scripts/nstsec-search.ts';</script>
+  <script>import '../../../scripts/oscp-playbook-client.ts';</script>
   <script is:inline>
     for (const block of document.querySelectorAll('article pre')) {
       const code = block.querySelector('code');

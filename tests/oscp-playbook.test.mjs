@@ -22,12 +22,13 @@ function codeBlocks(html) {
 
 test('pinned playbook has four canonical track pages and compatible legacy routes', () => {
   assert.match(snapshot.sourceRevision, /^[0-9a-f]{40}$/);
-  assert.ok(playbookPages.length >= 5, 'sync the committed source before accepting the site');
+  assert.ok(playbookPages.length >= 4, 'sync the committed source before accepting the site');
   validatePlaybookTree(playbookPages);
   const slugs = new Set(playbookPages.map(page => page.slug));
   const tracks = ['windows', 'linux', 'active-directory', 'web'];
   const trackTitles = { windows: 'Windows privilege escalation', linux: 'Linux privilege escalation', 'active-directory': 'Active Directory', web: 'Web applications' };
-  for (const slug of ['', ...tracks]) assert.ok(slugs.has(slug), slug);
+  assert.ok(!slugs.has(''), 'Start here is no longer a document');
+  for (const slug of tracks) assert.ok(slugs.has(slug), slug);
   for (const page of playbookPages.filter(page => !page.slug.includes('/'))) {
     const route = playbookURL(page);
     const file = new URL('../dist' + route + 'index.html', import.meta.url);
@@ -38,10 +39,13 @@ test('pinned playbook has four canonical track pages and compatible legacy route
       const track = page.slug;
       const nav = html.match(/<nav aria-label="Playbook tracks">([\s\S]*?)<\/nav>/)?.[1] || '';
       assert.ok(nav.includes(`href="${route}" aria-current="page"`), `${route}: inactive canonical link`);
-      assert.ok(nav.includes(`<summary>${trackTitles[track]}</summary>`), `${route}: missing track toggle`);
+      assert.ok(nav.includes(`>${trackTitles[track]}</a>`), `${route}: missing track link`);
       assert.ok(html.includes(`href="${route}#`), `${route}: no same-file section navigation`);
+      assert.ok(html.includes('data-theme-choice="hacktricks-dark"'), `${route}: missing theme switch`);
     }
   }
+  const index = readFileSync(new URL('../dist/oscp/playbook/index.html', import.meta.url), 'utf8');
+  assert.ok(index.includes('http-equiv="refresh"') && index.includes('/oscp/playbook/windows/'), 'removed index should redirect to first track');
   for (const [slug, target] of Object.entries(legacyPlaybookTargets)) {
     const route = `/oscp/playbook/${slug}/`;
     const html = readFileSync(new URL('../dist' + route + 'index.html', import.meta.url), 'utf8');
@@ -58,8 +62,8 @@ test('playbook rejects routes outside the navigable four-track tree', () => {
 
 test('rendered playbook retains fenced commands and resolves internal fragments', async () => {
   const search = await playbookSearchPages();
-  assert.equal(search.length, 5);
-  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['', 'windows', 'linux', 'active-directory', 'web'].map(slug => `/oscp/playbook/${slug ? slug + '/' : ''}`)));
+  assert.equal(search.length, 4);
+  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['windows', 'linux', 'active-directory', 'web'].map(slug => `/oscp/playbook/${slug}/`)));
   for (const page of playbookPages) {
     const rendered = await renderPlaybook(page); // compileAll rejects missing paths and fragments.
     const actual = codeBlocks(rendered.html);
@@ -82,13 +86,12 @@ test('canonical track heading search links and current-page TOC agree', async ()
     const builtIds = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert.equal(new Set(builtIds).size, builtIds.length, `${route}: duplicate built-page IDs`);
     for (const heading of headings) assert.ok(builtIds.includes(heading.slug), `${route}: missing TOC target #${heading.slug}`);
-    const aside = html.match(/<aside aria-label="On this page">([\s\S]*?)<\/aside>/)?.[1] || '';
-    const toc = [...aside.matchAll(/<a(?: class="toc-child")? href="#([^"]+)">/g)].map(match => match[1]);
+    const aside = html.match(/<aside id="page-toc" aria-label="On this page">([\s\S]*?)<\/aside>/)?.[1] || '';
+    const toc = [...aside.matchAll(/<a class="toc-(?:parent|child)" href="#([^"]+)">/g)].map(match => match[1]);
     assert.deepEqual(toc, headings.map(heading => heading.slug), `${route}: wrong page TOC`);
-    const namedOverviews = [...aside.matchAll(/<a href="#([^"]+)">Overview<span class="sr-only">: [\s\S]*?<\/span><\/a>/g)].map(match => match[1]);
-    assert.deepEqual(namedOverviews, headings.filter(heading => heading.depth === 2).map(heading => heading.slug), `${route}: unnamed desktop section link`);
+    assert.ok(!aside.includes('<details'), `${route}: desktop TOC should be a flat visible tree`);
     const mobile = html.match(/<details class="mobile-page-toc">([\s\S]*?)<\/details>/)?.[1] || '';
-    const mobileToc = [...mobile.matchAll(/<a(?: class="toc-child")? href="#([^"]+)">/g)].map(match => match[1]);
+    const mobileToc = [...mobile.matchAll(/<a class="toc-(?:parent|child)" href="#([^"]+)">/g)].map(match => match[1]);
     assert.deepEqual(mobileToc, headings.map(heading => heading.slug), `${route}: wrong mobile page TOC`);
     assert.ok(headings.some(heading => {
       const result = searchNotes(search, heading.text, search.length).results.find(hit => hit.page.url === route);

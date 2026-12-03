@@ -46,7 +46,7 @@ export const legacyPlaybookTargets: Record<string, string> = {
 };
 export function validatePlaybookTree(pages: PlaybookPage[]) {
   const slugs = new Set(pages.map(page => page.slug));
-  if (slugs.size !== pages.length || !slugs.has('')) throw new Error('Invalid playbook index or duplicate route');
+  if (slugs.size !== pages.length || slugs.has('')) throw new Error('Unexpected playbook index or duplicate route');
   for (const track of trackSlugs) if (!slugs.has(track)) throw new Error(`Missing playbook track landing: ${track}`);
   for (const slug of slugs) {
     if (!slug) continue;
@@ -211,5 +211,5 @@ export async function renderPlaybook(page: PlaybookPage) {
 
 export async function playbookSearchPages() {
   const compiled = await validatedPages();
-  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
+  return playbookPages.filter(page => trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
 }
