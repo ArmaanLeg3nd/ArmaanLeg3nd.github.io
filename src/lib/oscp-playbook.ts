@@ -53,7 +53,7 @@ export function validatePlaybookTree(pages: PlaybookPage[]) {
     const [track, child, extra] = slug.split('/');
     if (!trackSlugs.includes(track) || extra !== undefined || (slug.includes('/') && !child))
       throw new Error(`Unnavigable playbook route: ${slug}`);
-    if (child && !(slug in legacyPlaybookTargets)) throw new Error(`Unmapped playbook child: ${slug}`);
+    if (child && !(slug in legacyPlaybookTargets) && slug !== 'active-directory/cheatsheet') throw new Error(`Unmapped playbook child: ${slug}`);
   }
 }
 type Heading = { depth: number; slug: string; text: string };
@@ -211,5 +211,5 @@ export async function renderPlaybook(page: PlaybookPage) {
 
 export async function playbookSearchPages() {
   const compiled = await validatedPages();
-  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug)).map(page => compiled.get(page.path)!.index);
+  return playbookPages.filter(page => !page.slug || trackSlugs.includes(page.slug) || page.slug === 'active-directory/cheatsheet').map(page => compiled.get(page.path)!.index);
 }

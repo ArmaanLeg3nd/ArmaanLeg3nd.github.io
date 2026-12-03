@@ -5,7 +5,7 @@ import { serializeSearchIndex } from '../../../lib/nstsec-search.ts';
 
 export function getStaticPaths() {
   validatePlaybookTree(playbookPages);
-  const canonical = playbookPages.filter(page => !page.slug || !page.slug.includes('/'));
+  const canonical = playbookPages.filter(page => !page.slug || !page.slug.includes('/') || page.slug === 'active-directory/cheatsheet');
   return [
     ...canonical.map(page => ({ params: { slug: page.slug || undefined }, props: { page } })),
     ...Object.entries(legacyPlaybookTargets).map(([slug, legacyTarget]) => ({ params: { slug }, props: { legacyTarget } })),
@@ -23,8 +23,8 @@ const contexts = [
   { slug: 'active-directory', title: 'Active Directory' },
   { slug: 'web', title: 'Web applications' },
 ];
-const currentContext = contexts.find(context => page.slug === context.slug);
-const trackSections = currentContext ? rendered.headings.filter(heading => heading.depth === 2) : [];
+const currentContext = contexts.find(context => page.slug === context.slug || page.slug.startsWith(context.slug + '/'));
+const trackSections = currentContext && page.slug === currentContext.slug ? rendered.headings.filter(heading => heading.depth === 2) : [];
 const tocGroups: { heading: (typeof rendered.headings)[number]; children: (typeof rendered.headings)[number][] }[] = [];
 for (const heading of rendered.headings) {
   if (heading.depth === 2) tocGroups.push({ heading, children: [] });
@@ -55,7 +55,8 @@ for (const heading of rendered.headings) {
       <a class="start-link" href="/oscp/playbook/" aria-current={!page.slug ? 'page' : undefined}>Start here</a>
       {contexts.map(context => {
         const landing = playbookPages.find(candidate => candidate.slug === context.slug);
-        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Full track and checklist</a>{currentContext?.slug === context.slug && trackSections.map(heading => <a href={playbookURL(landing) + '#' + heading.slug}>{heading.text}</a>)}</details></section>;
+        const companion = context.slug === 'active-directory' && playbookPages.find(candidate => candidate.slug === 'active-directory/cheatsheet');
+        return landing && <section><details open={currentContext?.slug === context.slug}><summary>{context.title}</summary><a class="track-checklist" href={playbookURL(landing)} aria-current={page.slug === context.slug ? 'page' : undefined}>Full track and checklist</a>{companion && <a href={playbookURL(companion)} aria-current={page.slug === companion.slug ? 'page' : undefined}>Quick attack sheet</a>}{currentContext?.slug === context.slug && trackSections.map(heading => <a href={playbookURL(landing) + '#' + heading.slug}>{heading.text}</a>)}</details></section>;
       })}
     </nav>
   </details>

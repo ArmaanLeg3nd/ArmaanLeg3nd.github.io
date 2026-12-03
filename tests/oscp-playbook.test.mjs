@@ -22,7 +22,7 @@ function codeBlocks(html) {
 
 test('pinned playbook has four canonical track pages and compatible legacy routes', () => {
   assert.match(snapshot.sourceRevision, /^[0-9a-f]{40}$/);
-  assert.ok(playbookPages.length >= 5, 'sync the committed source before accepting the site');
+  assert.ok(playbookPages.length >= 6, 'sync the committed source before accepting the site');
   validatePlaybookTree(playbookPages);
   const slugs = new Set(playbookPages.map(page => page.slug));
   const tracks = ['windows', 'linux', 'active-directory', 'web'];
@@ -58,8 +58,8 @@ test('playbook rejects routes outside the navigable four-track tree', () => {
 
 test('rendered playbook retains fenced commands and resolves internal fragments', async () => {
   const search = await playbookSearchPages();
-  assert.equal(search.length, 5);
-  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['', 'windows', 'linux', 'active-directory', 'web'].map(slug => `/oscp/playbook/${slug ? slug + '/' : ''}`)));
+  assert.equal(search.length, 6);
+  assert.deepEqual(new Set(search.map(page => page.url)), new Set(['', 'windows', 'linux', 'active-directory', 'active-directory/cheatsheet', 'web'].map(slug => `/oscp/playbook/${slug ? slug + '/' : ''}`)));
   for (const page of playbookPages) {
     const rendered = await renderPlaybook(page); // compileAll rejects missing paths and fragments.
     const actual = codeBlocks(rendered.html);
