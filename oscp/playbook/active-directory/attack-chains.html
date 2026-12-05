@@ -12,8 +12,8 @@
 </style></head><body>
 <a class="skip" href="#content">Skip to study guide</a>
 <header class="topbar"><a class="brand" href="#top"><span class="brand-mark">&gt;_</span> FIELDNOTES <small>/ AD Attack Chains</small></a><div class="tools"><button class="menu-btn" id="menu" aria-expanded="false" aria-controls="navigation">Contents</button><button id="theme" aria-label="Switch color theme">Light mode</button><button id="print">Print / PDF</button></div><div class="progress" id="progress"></div></header>
-<aside class="sidebar" id="navigation"><div class="sidebar-label">THE STUDY MAP</div><nav aria-label="Table of contents"><a class="nav-top" href="#overview">Overview &amp; workflow</a><a class="nav-part" href="#part-1-understand-the-ad-boundary-in-five-minutes">Part 1 — Understand the AD boundary in five minutes</a><a class="nav-part" href="#part-2-enumeration-workflow">Part 2 — Enumeration workflow</a><a class="nav-part" href="#part-3-high-yield-attack-patterns">Part 3 — High-yield attack patterns</a><a class="nav-attack" href="#attack-1-description-or-share-leak-valid-domain-user">Attack 1: description or share leak → valid domain user</a><a class="nav-attack" href="#attack-2-readable-backup-offline-directory-secrets-scoped-hash-login">Attack 2: readable backup → offline directory secrets → scoped hash login</a><a class="nav-attack" href="#attack-3-user-backed-spn-tgs-offline-password-recovery">Attack 3: user-backed SPN → TGS → offline password recovery</a><a class="nav-attack" href="#attack-4-application-foothold-domain-credential-local-token-right">Attack 4: application foothold → domain credential → local token right</a><a class="nav-attack" href="#attack-5-service-or-group-right-readable-gmsa-material">Attack 5: service or group right → readable gMSA material</a><a class="nav-attack" href="#attack-6-laps-read-right-host-specific-administrator-credential">Attack 6: LAPS read right → host-specific administrator credential</a><a class="nav-attack" href="#attack-7-computer-object-control-resource-based-constrained-delegation">Attack 7: computer-object control → resource-based constrained delegation</a><a class="nav-attack" href="#attack-8-writable-gpo-privileged-group-membership">Attack 8: writable GPO → privileged group membership</a><a class="nav-attack" href="#attack-9-replication-rights-targeted-dcsync">Attack 9: replication rights → targeted DCSync</a><a class="nav-attack" href="#attack-10-authentication-coercion-cracked-password-new-identity">Attack 10: authentication coercion → cracked password → new identity</a><a class="nav-part" href="#part-4-turn-a-credential-into-lateral-access">Part 4 — Turn a credential into lateral access</a><a class="nav-part" href="#part-5-choose-the-shortest-domain-escalation-path">Part 5 — Choose the shortest domain escalation path</a><a class="nav-part" href="#part-6-five-observed-end-to-end-chains">Part 6 — Five observed end-to-end chains</a><a class="nav-attack" href="#chain-a-hutch-anonymous-ldap-to-host-administrator">Chain A: Hutch — anonymous LDAP to host administrator</a><a class="nav-attack" href="#chain-b-resourced-description-to-backup-hashes-to-rbcd">Chain B: Resourced — description to backup hashes to RBCD</a><a class="nav-attack" href="#chain-c-vault-share-access-to-policy-change-and-replication">Chain C: Vault — share access to policy change and replication</a><a class="nav-attack" href="#chain-d-heist-application-capture-to-gmsa-backed-host-privilege">Chain D: Heist — application capture to gMSA-backed host privilege</a><a class="nav-attack" href="#chain-e-access-web-foothold-to-service-account-and-host-right">Chain E: Access — web foothold to service account and host right</a><a class="nav-part" href="#part-7-when-the-path-stalls">Part 7 — When the path stalls</a><a class="nav-part" href="#part-8-compact-field-checklist">Part 8 — Compact field checklist</a><a class="nav-part" href="#sources-and-command-references">Sources and command references</a></nav><div class="side-foot">OSCP PREPARATION<br>AD attack chains · works offline<br>Use in authorized labs.</div></aside>
-<main id="top"><div class="hero"><div class="eyebrow">Security fieldnotes / AD chains</div><h1>Active Directory<br>attack chains.<br><span>From clue to control.</span></h1><p class="lead">Follow observed clues through identity, host access, and directory rights. Verify every transition before choosing the next move.</p><div class="meta"><span class="pill">10 attack patterns</span><span class="pill">5 source boxes</span><span class="pill">5 worked chains</span><span class="pill">Offline ready</span></div><div class="route" aria-label="Five-step workflow"><div><span>01</span>Place yourself</div><div><span>02</span>Find a clue</div><div><span>03</span>Test a right</div><div><span>04</span>Advance</div><div><span>05</span>Verify &amp; re-enumerate</div></div><div class="searchbox"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search chapters, commands, or concepts…" autocomplete="off"><button id="clear" type="button">Clear</button></div><div class="searchstatus" id="searchstatus" aria-live="polite">Search filters whole chapters. Use your browser’s Find for individual matches.</div><noscript><p class="no-js">The complete guide is available below. Theme switching, search, and copy buttons require JavaScript.</p></noscript><p class="print-note">Active Directory Attack Chains — OSCP study edition, December 2026.</p></div>
+<aside class="sidebar" id="navigation"><div class="sidebar-label">THE STUDY MAP</div><nav aria-label="Table of contents"><a class="nav-top" href="#overview">Overview &amp; workflow</a><a class="nav-part" href="#part-1-understand-the-ad-boundary-in-five-minutes">Part 1 — Understand the AD boundary in five minutes</a><a class="nav-part" href="#part-2-enumeration-workflow">Part 2 — Enumeration workflow</a><a class="nav-attack" href="#windows-ad-credential-location-checks">Windows/AD credential-location checks</a><a class="nav-part" href="#part-3-high-yield-attack-patterns">Part 3 — High-yield attack patterns</a><a class="nav-attack" href="#attack-1-description-or-share-leak-valid-domain-user">Attack 1: description or share leak → valid domain user</a><a class="nav-attack" href="#attack-2-readable-backup-offline-directory-secrets-scoped-hash-login">Attack 2: readable backup → offline directory secrets → scoped hash login</a><a class="nav-attack" href="#attack-3-user-backed-spn-tgs-offline-password-recovery">Attack 3: user-backed SPN → TGS → offline password recovery</a><a class="nav-attack" href="#attack-4-application-foothold-domain-credential-local-token-right">Attack 4: application foothold → domain credential → local token right</a><a class="nav-attack" href="#attack-5-service-or-group-right-readable-gmsa-material">Attack 5: service or group right → readable gMSA material</a><a class="nav-attack" href="#attack-6-laps-read-right-host-specific-administrator-credential">Attack 6: LAPS read right → host-specific administrator credential</a><a class="nav-attack" href="#attack-7-computer-object-control-resource-based-constrained-delegation">Attack 7: computer-object control → resource-based constrained delegation</a><a class="nav-attack" href="#attack-8-writable-gpo-privileged-group-membership">Attack 8: writable GPO → privileged group membership</a><a class="nav-attack" href="#attack-9-replication-rights-targeted-dcsync">Attack 9: replication rights → targeted DCSync</a><a class="nav-attack" href="#attack-10-authentication-coercion-cracked-password-new-identity">Attack 10: authentication coercion → cracked password → new identity</a><a class="nav-part" href="#part-4-turn-a-credential-into-lateral-access">Part 4 — Turn a credential into lateral access</a><a class="nav-part" href="#part-5-choose-the-shortest-domain-escalation-path">Part 5 — Choose the shortest domain escalation path</a><a class="nav-part" href="#part-6-five-observed-end-to-end-chains">Part 6 — Five observed end-to-end chains</a><a class="nav-attack" href="#chain-a-hutch-anonymous-ldap-to-host-administrator">Chain A: Hutch — anonymous LDAP to host administrator</a><a class="nav-attack" href="#chain-b-resourced-description-to-backup-hashes-to-rbcd">Chain B: Resourced — description to backup hashes to RBCD</a><a class="nav-attack" href="#chain-c-vault-share-access-to-policy-change-and-replication">Chain C: Vault — share access to policy change and replication</a><a class="nav-attack" href="#chain-d-heist-application-capture-to-gmsa-backed-host-privilege">Chain D: Heist — application capture to gMSA-backed host privilege</a><a class="nav-attack" href="#chain-e-access-web-foothold-to-service-account-and-host-right">Chain E: Access — web foothold to service account and host right</a><a class="nav-part" href="#part-7-when-the-path-stalls">Part 7 — When the path stalls</a><a class="nav-part" href="#part-8-compact-field-checklist">Part 8 — Compact field checklist</a><a class="nav-part" href="#sources-and-command-references">Sources and command references</a></nav><div class="side-foot">OSCP PREPARATION<br>AD attack chains · works offline<br>Use in authorized labs.</div></aside>
+<main id="top"><div class="hero"><div class="eyebrow">Security fieldnotes / AD chains</div><h1>Active Directory<br>attack chains.<br><span>From clue to control.</span></h1><p class="lead">Follow observed clues through identity, host access, and directory rights. Verify every transition before choosing the next move.</p><div class="meta"><span class="pill">10 attack patterns</span><span class="pill">21 Windows boxes checked</span><span class="pill">5 worked chains</span><span class="pill">Offline ready</span></div><div class="route" aria-label="Five-step workflow"><div><span>01</span>Place yourself</div><div><span>02</span>Find a clue</div><div><span>03</span>Test a right</div><div><span>04</span>Advance</div><div><span>05</span>Verify &amp; re-enumerate</div></div><div class="searchbox"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search chapters, commands, or concepts…" autocomplete="off"><button id="clear" type="button">Clear</button></div><div class="searchstatus" id="searchstatus" aria-live="polite">Search filters whole chapters. Use your browser’s Find for individual matches.</div><noscript><p class="no-js">The complete guide is available below. Theme switching, search, and copy buttons require JavaScript.</p></noscript><p class="print-note">Active Directory Attack Chains — OSCP study edition, December 2026.</p></div>
 <div id="content"><section class="chapter intro" id="overview"><p>This companion guide turns Proving Grounds walkthrough observations into an end-to-end AD investigation. It is a study synthesis, not a claim that every branch appears in every domain. The five observed AD chains are <strong>Access, Hutch, Resourced, Heist, and Vault</strong> in the <a href="https://github.com/pika5164/Offsec_Proving_Grounds">PG walkthrough technique atlas</a>. Commands use <code>DC_IP</code>, <code>DOMAIN</code>, <code>DC_FQDN</code>, <code>TARGET</code>, <code>USER</code>, <code>PASSWORD</code>, <code>HASH</code>, and <code>SPN</code> as placeholders. Replace them only for an authorized lab.</p>
 <p class="callout"><strong>Objective:</strong> move from an exposed service or one low-privilege identity to a verified new identity, host, or domain right. Record each transition as <strong>observation → prerequisite → test → output → interpretation → next action</strong>. A reachable port, graph edge, or recovered string is a lead; an authenticated session, effective directory write, usable ticket, or verified privilege is the result.</p>
 
@@ -78,6 +78,106 @@ nxc ldap DC_IP -d DOMAIN -u USER -p 'PASSWORD' -M get-desc-users
 nxc smb DC_IP -d DOMAIN -u USER -p 'PASSWORD' --shares
 </code></pre></div>
 <p><strong>Look for:</strong> a password hint with a named account; readable audit or backup shares; SYSVOL/NETLOGON scripts, configuration, or policy files; a share with a real <code>READ</code> or <code>WRITE</code> result. Read permission must be tested against a file, and a candidate secret must be tested in its likely account context. <strong>Resourced</strong> joined an account-description password to a readable Password Audit share; <strong>Vault</strong> began with an empty-password account that could write to DocumentsShare. Do not treat an empty password on one account as a domain-wide condition.</p>
+<h3 id="windows-ad-credential-location-checks" tabindex="-1">Windows/AD credential-location checks<a class="permalink" href="#windows-ad-credential-location-checks" aria-label="Link to this heading">#</a></h3>
+<p>An audit of the <a href="https://github.com/pika5164/Offsec_Proving_Grounds">source repository</a> covers its 21 Windows walkthroughs: 11 report 18 credential-bearing findings. Use the table as a <strong>where-to-look sequence</strong>, based on your present access. A location is a box observation, not a claim that every Windows or AD target exposes it. Validate the account and service before treating a string, hash, or key as usable.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th>Access you have</th><th>Check this exact surface</th><th>What appeared and how it became useful</th><th>Box</th></tr></thead><tbody><tr><td>Anonymous LDAP or SMB enumeration</td><td>LDAP user <code>description</code> or SMB account-description field</td><td>Password reminders for named users; subsequent authenticated LDAP/SMB proved the context.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Hutch.md">Hutch</a>, <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Resourced.md">Resourced</a></td></tr><tr><td>Guest SMB read</td><td>Share file <code>passwords.txt</code> (XAMPP note)</td><td>A WordPress administrator pair was in the file; the site login worked.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Shenzi.md">Shenzi</a></td></tr><tr><td>An exposed process-list page</td><td>The linked management API on port 33333; POST rather than GET</td><td>A running command line carried a base64-encoded SSH password; decoding and SSH login validated it. The port is this box's clue, not a default Windows port.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Nickel.md">Nickel</a></td></tr><tr><td>A proven arbitrary file read</td><td>Argus DVR <code>WEBACCOUNT.CGI</code> traversal to <code>/Users/USER/.ssh/id_rsa</code></td><td>The viewer's private key worked over SSH; the administrator-key path did not. Test only a path justified by the account and file-read evidence.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/DVR4.md">DVR4</a></td></tr><tr><td>An exposed encrypted web value</td><td>Page source and the <code>c</code> ciphertext parameter</td><td>Distinct padding responses let an AES-CBC oracle recover a user password; RDP confirmed it. The page comment alone was only a lead.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Vector.md">Vector</a></td></tr><tr><td>Authenticated FTP read</td><td><code>C:\wamp\www\.htpasswd</code> with adjacent <code>.htaccess</code></td><td>The Apache password hash was cracked offline and the Basic Auth login worked; the FTP administrator login itself was a published default.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/AuthBy.md">AuthBy</a></td></tr><tr><td>A low-privilege domain login</td><td>The named computer's LAPS password attribute, <strong>if the account has read rights</strong></td><td>A host-specific local-administrator password was read and validated by SMB and a remote shell.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Hutch.md">Hutch</a></td></tr><tr><td>A low-privilege domain login</td><td>The <code>Password Audit</code> SMB share: <code>Active Directory/ntds.dit</code> and <code>registry/SYSTEM</code></td><td>Matching backups yielded NT hashes offline; one account hash worked with WinRM. Share listing alone did not prove file read.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Resourced.md">Resourced</a></td></tr><tr><td>A low-privilege domain login with a managed-secret edge</td><td>Named gMSA password attribute, <strong>if <code>ReadGMSAPassword</code> is effective</strong></td><td>Current managed-service key material supplied an NT hash; WinRM validated the gMSA identity.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Heist.md">Heist</a></td></tr><tr><td>A domain-connected foothold</td><td>User-backed MSSQL SPN and requested TGS</td><td>Offline recovery of the service ticket yielded a password. RunasCs proved local use; WinRM, PsExec, and RDP did not work.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Access.md">Access</a></td></tr><tr><td>Viewer foothold in Argus DVR</td><td>DVR <code>Password</code> fields</td><td>Weak reversible encoding yielded an administrator password, validated by SMB but not by WinRM or PsExec.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/DVR4.md">DVR4</a></td></tr><tr><td>Viewer foothold on Windows</td><td>Existing <code>runas /savecred</code> context</td><td>A saved Administrator credential launched an Administrator process; no plaintext was recovered, and the relation to the DVR password is unproven.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/DVR4.md">DVR4</a></td></tr><tr><td>User desktop or file read</td><td><code>C:\Users\USER\Downloads\backup.rar</code> → <code>backup.txt</code></td><td>The user's password opened the RAR; its base64 text decoded to an administrator credential, validated by RDP.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Vector.md">Vector</a></td></tr><tr><td>Confirmed domain replication right</td><td>Domain naming context through DRSUAPI</td><td>After the GPO-derived administrator grant, targeted replication returned an administrator hash that worked with WinRM. This is a late-stage right, not an anonymous check.</td><td><a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Vault.md">Vault</a></td></tr></tbody></table></div>
+<p><strong>Active-capture branches, not passive location checks:</strong> <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Craft2.md">Craft2</a> obtained a NetNTLMv2 response when a submitted ODT was processed; <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Heist.md">Heist</a> used an application's outbound web fetch; <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Vault.md">Vault</a> used a shortcut in a writable SMB share. Each required a separate target action, offline recovery, and login validation. Treat spoofing-based capture as a lab-only branch under the current exam guide. A NetNTLM response is not an NT hash for pass-the-hash.</p>
+<p>The other ten Windows writeups in this source set did not report a recovered credential location in their documented route; several used public defaults or direct exploit paths. That observation does not establish that their hosts contained no secrets. Re-run this sweep after every new identity or host foothold.</p>
 <h3 id="step-3-map-effective-rights-with-the-current-identity" tabindex="-1">Step 3: map effective rights with the current identity<a class="permalink" href="#step-3-map-effective-rights-with-the-current-identity" aria-label="Link to this heading">#</a></h3>
 <p>Inspect group membership, service accounts/SPNs, computer objects, and selected DACLs. BloodHound is a candidate graph: confirm each edge's principal, target object, inherited scope, and action before using it. A new shell or credential calls for a fresh collection or at least a focused recheck.</p>
 <div class="codebox"><div class="codebar"><span>powershell</span><button class="copy" type="button" aria-label="Copy code block 4">Copy</button></div><pre tabindex="0"><code>whoami /groups
