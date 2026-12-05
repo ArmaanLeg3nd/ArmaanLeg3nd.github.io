@@ -10,7 +10,8 @@ The active learner-facing notes live under `/oscp/playbook/`. `/oscp/` redirects
 | `/oscp/playbook/windows/`, `/linux/`, `/active-directory/`, `/web/` | Committed `OSCP-Exploitation-Reference/playbook/*.md`, pinned by `scripts/sync-oscp-plain.mjs` | Four current exploitation procedures. Preserve these URLs and their existing anchors. |
 | `/oscp/playbook/reference/` | Historical NSTSec snapshot | Network scan, services, brute forcing, transfers, shells, extra tools and public exploit finder. |
 | `/oscp/playbook/archive/` | Historical NSTSec snapshot | Overlapping AD, Windows/Linux privilege escalation and web notes. They are preserved for comparison, not the current procedures. |
-| `/oscp/playbook/archive/misc/` | Historical standalone HTML guides | Three earlier speedrun/collector guides. |
+| `/oscp/playbook/archive/misc/` | Historical standalone HTML guides plus link to current AD companion | Three earlier speedrun/collector guides and the current AD attack-chain guide. |
+| `/oscp/playbook/active-directory/attack-chains.html` | `OSCP-Exploitation-Reference/playbook/ad-attack-chains.md`, rendered by `scripts/build-ad-attack-chains.mjs` | Current AD attack-chain study guide in the Windows speedrun visual format; linked from Study guides. |
 
 The imported snapshot is `src/content/oscp-nstsec-2026-11-15.snapshot.json`, taken from website source commit `17bdd49cec585eada7c31354f7579bf60f061c93` on November 14, 2026. No NSTSec page changed on November 15. It contains 44 rendered pages and 20 source assets. Keep its prose and commands fixed; route and asset rebasing and duplicate-anchor repair are the only import transformations. `src/lib/oscp-playbook-import.ts` owns the route map. The later NSTSec working checkout and `src/content/oscp-nstsec.snapshot.json` are historical build data, not an active publishing source.
 

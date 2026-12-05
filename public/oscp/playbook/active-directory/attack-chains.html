@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark light"><meta name="description" content="An Active Directory attack-chain study guide built from Proving Grounds walkthrough patterns: enumeration, credential transitions, lateral movement, and domain escalation."><title>Active Directory Attack Chains — OSCP Study Guide</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem('ad-chain-theme')||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<style>
+:root{--bg:#0b1119;--panel:#101a26;--surface:#162331;--text:#dce5ee;--muted:#9bafc3;--line:#293b4e;--accent:#69e1c3;--accent-wash:#112e2d;--gold:#f4bf71;--code:#080e16;--shadow:0 18px 60px #0003;--heading:#f6f8fb;--sidebar:290px}
+[data-theme=light]{--bg:#f4f6f8;--panel:#fff;--surface:#eaf0f4;--text:#293c4d;--muted:#5c6e7f;--line:#ced9e2;--accent:#087b65;--accent-wash:#e5f5ef;--gold:#93601b;--code:#eef3f6;--shadow:0 18px 60px #1c33450b;--heading:#122538}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:92px}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.8 "Segoe UI",system-ui,-apple-system,sans-serif}a{color:var(--accent);text-underline-offset:4px;overflow-wrap:anywhere}a:hover{text-decoration-thickness:2px}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,pre:focus-visible,.table-scroll:focus-visible{outline:3px solid var(--accent);outline-offset:4px}button{background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px 13px;font-size:13px;font-weight:600}button:hover{border-color:var(--accent)}.skip{position:fixed;top:-80px;left:16px;z-index:20;background:var(--panel);padding:10px}.skip:focus{top:12px}.topbar{height:66px;position:fixed;inset:0 0 auto;z-index:10;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 28px;gap:12px}.brand{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--heading);font-size:14px;font-weight:700;letter-spacing:.03em}.brand-mark{display:grid;place-items:center;background:var(--accent-wash);color:var(--accent);border:1px solid var(--accent);width:32px;height:32px;border-radius:8px;font-family:Consolas,monospace}.brand small{color:var(--muted);font-weight:400}.tools{display:flex;gap:8px}.menu-btn{display:none}.progress{height:2px;position:absolute;bottom:-1px;left:0;background:var(--accent);width:0}.sidebar{width:var(--sidebar);position:fixed;top:66px;bottom:0;left:0;border-right:1px solid var(--line);background:var(--panel);padding:24px 18px;overflow:auto;z-index:9;scrollbar-width:thin;scrollbar-color:var(--line) transparent}.sidebar-label{font-size:10px;font-weight:800;letter-spacing:.18em;color:var(--muted);padding:0 12px;margin-bottom:14px}.sidebar a{display:block;text-decoration:none;font-size:12px;line-height:1.55;color:var(--muted);padding:8px 12px;border-radius:6px;margin:3px 0;border-left:2px solid transparent}.sidebar .nav-part{font-weight:650;color:var(--text);margin-top:9px}.sidebar .nav-attack{padding:5px 12px 5px 25px;font-size:11.5px}.sidebar a:hover,.sidebar a.active{background:var(--accent-wash);color:var(--accent);border-left-color:var(--accent)}.side-foot{border-top:1px solid var(--line);margin:24px 12px 0;padding-top:16px;font-size:11px;color:var(--muted)}main{margin-left:var(--sidebar);padding:106px clamp(24px,5vw,84px) 70px;max-width:1560px}.hero{max-width:1000px;margin:0 auto 32px}.eyebrow{font-size:11px;letter-spacing:.18em;font-weight:800;color:var(--accent);text-transform:uppercase;margin-bottom:20px}.hero h1{font-size:clamp(36px,4.3vw,64px);line-height:1.08;letter-spacing:-.045em;color:var(--heading);font-weight:750;margin:0 0 22px}.hero h1 span{color:var(--accent)}.hero .lead{max-width:680px;font-size:18px;color:var(--muted);line-height:1.7}.meta{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0}.pill{border:1px solid var(--line);border-radius:30px;font-size:11px;padding:4px 12px;letter-spacing:.02em}.pill:first-child{color:var(--accent);border-color:var(--accent)}.route{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:30px 0;background:var(--panel)}.route div{padding:16px;border-right:1px solid var(--line);font-size:12px;font-weight:650}.route div:last-child{border:0}.route span{display:block;color:var(--accent);font-size:10px;letter-spacing:.12em;margin-bottom:4px}.searchbox{display:flex;align-items:center;gap:12px;background:var(--panel);padding:12px 16px;border:1px solid var(--line);border-radius:10px;margin:28px 0 10px}.searchbox label{font-size:13px;color:var(--muted)}.searchbox input{width:100%;min-width:0;border:0;background:transparent;color:var(--text);padding:4px;font-size:14px;outline-offset:0}.searchstatus{font-size:12px;color:var(--muted);min-height:24px}.chapter{max-width:1000px;margin:0 auto 30px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(22px,3.3vw,48px);box-shadow:var(--shadow)}.chapter[hidden]{display:none}.intro{border-top:3px solid var(--accent)}h2,h3,h4{color:var(--heading);line-height:1.35;position:relative;overflow-wrap:anywhere}h2{font-size:27px;letter-spacing:-.025em;padding-bottom:22px;border-bottom:1px solid var(--line);margin:0 0 30px}h3{font-size:21px;margin:48px 0 20px;padding-top:10px}h4{font-size:17px;margin:28px 0 15px}p{margin:16px 0}strong{color:var(--heading)}ul,ol{padding-left:24px}li{margin:7px 0}li>p{margin:8px 0}hr{border:0;border-top:1px solid var(--line);margin:40px 0}.permalink{font-size:.7em;opacity:0;margin-left:10px;text-decoration:none;font-weight:400}h2:hover .permalink,h3:hover .permalink,h4:hover .permalink,.permalink:focus{opacity:1}.callout{border-left:3px solid var(--gold);background:var(--surface);padding:16px 20px;border-radius:0 8px 8px 0}code{font-family:"Cascadia Code",Consolas,"Courier New",monospace;font-size:.86em}p code,li code,td code{color:var(--accent);background:var(--surface);padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}.codebox{margin:22px 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--code)}.codebar{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;background:var(--surface);border-bottom:1px solid var(--line);gap:12px}.codebar span{font:10px/1.4 Consolas,monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}.copy{padding:3px 10px;font-size:11px;min-width:58px;background:var(--panel)}pre{margin:0;padding:20px;overflow-x:auto;line-height:1.7;tab-size:4;color:var(--text);scrollbar-width:thin}pre code{font-size:12.5px;white-space:pre;display:block}.table-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:9px;margin:24px 0;scrollbar-width:thin}table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.65}th{text-align:left;background:var(--surface);color:var(--heading);font-size:11px;text-transform:uppercase;letter-spacing:.04em;white-space:normal}th,td{padding:13px 16px;border-bottom:1px solid var(--line);vertical-align:top;min-width:140px}tr:last-child td{border-bottom:0}tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface) 35%,transparent)}blockquote{border-left:3px solid var(--accent);margin:20px 0;padding:0 20px;color:var(--muted)}.sources{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}.sources li{border:1px solid var(--line);padding:14px;margin:0;border-radius:8px;font-size:13px}.sources span{display:block;font-size:10px;color:var(--muted);margin-top:4px}.editorial{font-size:13px;color:var(--muted);padding:16px 20px;border:1px solid var(--line);border-radius:10px;margin-top:24px}.page-end{max-width:1000px;margin:30px auto 0;font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:16px}.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:30;padding:10px 20px;border:1px solid var(--accent);border-radius:10px;color:var(--text);background:var(--panel);box-shadow:var(--shadow);font-size:13px}.toast:empty{display:none}.no-js{color:var(--gold);font-size:13px}.print-note{display:none}
+@media(min-width:1600px){main{margin-right:auto}}@media(max-width:1050px){:root{--sidebar:245px}.sidebar{padding:20px 12px}main{padding-left:28px;padding-right:28px}.route div{padding:12px 10px}.brand small{display:none}}
+@media(max-width:780px){:root{--sidebar:0px}.topbar{padding:0 16px}.brand{font-size:12px}.brand-mark{display:none}.menu-btn{display:block}.sidebar{width:290px;transform:translateX(-100%);transition:transform .2s;box-shadow:var(--shadow)}body.nav-open .sidebar{transform:translateX(0)}main{padding:94px 18px 40px}.hero h1{font-size:43px}.hero .lead{font-size:16px}.route{grid-template-columns:1fr 1fr}.route div{border-bottom:1px solid var(--line)}.route div:last-child{grid-column:1/-1}.chapter{padding:24px 20px;border-radius:10px}h2{font-size:23px}h3{font-size:19px}.sources{grid-template-columns:1fr}.tools button{padding:6px 9px;font-size:11px}.searchbox{flex-wrap:wrap}.searchbox input{flex:1}.searchbox label{display:none}.page-end{flex-direction:column}.permalink{opacity:.6}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.sidebar{transition:none}}
+@media print{@page{margin:17mm 15mm}html{scroll-behavior:auto}body{background:white!important;color:#18222c!important;font:10pt/1.5 "Segoe UI",sans-serif}.topbar,.sidebar,.searchbox,.searchstatus,.copy,.permalink,.page-end button,.route,.toast,.meta,.editorial button{display:none!important}main{margin:0;max-width:none;padding:0}.hero{margin-bottom:24px}.hero h1{font-size:30pt;color:#102b3f!important}.hero h1 span{color:#075d50!important}.hero .lead{font-size:11pt;color:#44515c!important}.eyebrow{color:#075d50!important}.chapter,.chapter[hidden]{display:block!important;max-width:none;background:white!important;border:0;border-radius:0;box-shadow:none;padding:0;margin:24px 0}.chapter:not(.intro){break-before:page}h2,h3,h4,strong{color:#102b3f!important}h2{font-size:18pt}h3{font-size:14pt;break-after:avoid}h4{font-size:11pt;break-after:avoid}a{color:#075d50!important;text-decoration:underline}.codebox{background:#f5f7f8!important;border:1px solid #bdc7ce;break-inside:avoid}.codebar,th{background:#eef1f3!important;color:#253b4b!important}.codebar span{color:#253b4b!important}pre{color:#172936!important;overflow:visible;padding:10px;white-space:pre-wrap}pre code{font-size:8pt;white-space:pre-wrap;overflow-wrap:anywhere}p code,li code,td code{color:#075d50!important;background:#f1f3f5!important}.table-scroll{overflow:visible;border-color:#bdc7ce}table{font-size:8.5pt}th,td{padding:7px;border-color:#cbd2d8;min-width:0}thead{display:table-header-group}tr{break-inside:avoid}.callout{background:#f5f7f8!important;border-left-color:#9a6a26}.sources{display:block}.sources li{break-inside:avoid;border:0;border-bottom:1px solid #ddd}.sources li a:after{content:" — " attr(href);font-size:8pt;word-break:break-all}.editorial{color:#44515c;border-color:#ccc}.print-note{display:block;font-size:9pt;color:#44515c}.page-end{display:block;color:#44515c}}
+</style></head><body>
+<a class="skip" href="#content">Skip to study guide</a>
+<header class="topbar"><a class="brand" href="#top"><span class="brand-mark">&gt;_</span> FIELDNOTES <small>/ AD Attack Chains</small></a><div class="tools"><button class="menu-btn" id="menu" aria-expanded="false" aria-controls="navigation">Contents</button><button id="theme" aria-label="Switch color theme">Light mode</button><button id="print">Print / PDF</button></div><div class="progress" id="progress"></div></header>
+<aside class="sidebar" id="navigation"><div class="sidebar-label">THE STUDY MAP</div><nav aria-label="Table of contents"><a class="nav-top" href="#overview">Overview &amp; workflow</a><a class="nav-part" href="#part-1-understand-the-ad-boundary-in-five-minutes">Part 1 — Understand the AD boundary in five minutes</a><a class="nav-part" href="#part-2-enumeration-workflow">Part 2 — Enumeration workflow</a><a class="nav-part" href="#part-3-high-yield-attack-patterns">Part 3 — High-yield attack patterns</a><a class="nav-attack" href="#attack-1-description-or-share-leak-valid-domain-user">Attack 1: description or share leak → valid domain user</a><a class="nav-attack" href="#attack-2-readable-backup-offline-directory-secrets-scoped-hash-login">Attack 2: readable backup → offline directory secrets → scoped hash login</a><a class="nav-attack" href="#attack-3-user-backed-spn-tgs-offline-password-recovery">Attack 3: user-backed SPN → TGS → offline password recovery</a><a class="nav-attack" href="#attack-4-application-foothold-domain-credential-local-token-right">Attack 4: application foothold → domain credential → local token right</a><a class="nav-attack" href="#attack-5-service-or-group-right-readable-gmsa-material">Attack 5: service or group right → readable gMSA material</a><a class="nav-attack" href="#attack-6-laps-read-right-host-specific-administrator-credential">Attack 6: LAPS read right → host-specific administrator credential</a><a class="nav-attack" href="#attack-7-computer-object-control-resource-based-constrained-delegation">Attack 7: computer-object control → resource-based constrained delegation</a><a class="nav-attack" href="#attack-8-writable-gpo-privileged-group-membership">Attack 8: writable GPO → privileged group membership</a><a class="nav-attack" href="#attack-9-replication-rights-targeted-dcsync">Attack 9: replication rights → targeted DCSync</a><a class="nav-attack" href="#attack-10-authentication-coercion-cracked-password-new-identity">Attack 10: authentication coercion → cracked password → new identity</a><a class="nav-part" href="#part-4-turn-a-credential-into-lateral-access">Part 4 — Turn a credential into lateral access</a><a class="nav-part" href="#part-5-choose-the-shortest-domain-escalation-path">Part 5 — Choose the shortest domain escalation path</a><a class="nav-part" href="#part-6-five-observed-end-to-end-chains">Part 6 — Five observed end-to-end chains</a><a class="nav-attack" href="#chain-a-hutch-anonymous-ldap-to-host-administrator">Chain A: Hutch — anonymous LDAP to host administrator</a><a class="nav-attack" href="#chain-b-resourced-description-to-backup-hashes-to-rbcd">Chain B: Resourced — description to backup hashes to RBCD</a><a class="nav-attack" href="#chain-c-vault-share-access-to-policy-change-and-replication">Chain C: Vault — share access to policy change and replication</a><a class="nav-attack" href="#chain-d-heist-application-capture-to-gmsa-backed-host-privilege">Chain D: Heist — application capture to gMSA-backed host privilege</a><a class="nav-attack" href="#chain-e-access-web-foothold-to-service-account-and-host-right">Chain E: Access — web foothold to service account and host right</a><a class="nav-part" href="#part-7-when-the-path-stalls">Part 7 — When the path stalls</a><a class="nav-part" href="#part-8-compact-field-checklist">Part 8 — Compact field checklist</a><a class="nav-part" href="#sources-and-command-references">Sources and command references</a></nav><div class="side-foot">OSCP PREPARATION<br>AD attack chains · works offline<br>Use in authorized labs.</div></aside>
+<main id="top"><div class="hero"><div class="eyebrow">Security fieldnotes / AD chains</div><h1>Active Directory<br>attack chains.<br><span>From clue to control.</span></h1><p class="lead">Follow observed clues through identity, host access, and directory rights. Verify every transition before choosing the next move.</p><div class="meta"><span class="pill">10 attack patterns</span><span class="pill">5 source boxes</span><span class="pill">5 worked chains</span><span class="pill">Offline ready</span></div><div class="route" aria-label="Five-step workflow"><div><span>01</span>Place yourself</div><div><span>02</span>Find a clue</div><div><span>03</span>Test a right</div><div><span>04</span>Advance</div><div><span>05</span>Verify &amp; re-enumerate</div></div><div class="searchbox"><label for="search">Find a topic</label><input id="search" type="search" placeholder="Search chapters, commands, or concepts…" autocomplete="off"><button id="clear" type="button">Clear</button></div><div class="searchstatus" id="searchstatus" aria-live="polite">Search filters whole chapters. Use your browser’s Find for individual matches.</div><noscript><p class="no-js">The complete guide is available below. Theme switching, search, and copy buttons require JavaScript.</p></noscript><p class="print-note">Active Directory Attack Chains — OSCP study edition, December 2026.</p></div>
+<div id="content"><section class="chapter intro" id="overview"><p>This companion guide turns Proving Grounds walkthrough observations into an end-to-end AD investigation. It is a study synthesis, not a claim that every branch appears in every domain. The five observed AD chains are <strong>Access, Hutch, Resourced, Heist, and Vault</strong> in the <a href="https://github.com/pika5164/Offsec_Proving_Grounds">PG walkthrough technique atlas</a>. Commands use <code>DC_IP</code>, <code>DOMAIN</code>, <code>DC_FQDN</code>, <code>TARGET</code>, <code>USER</code>, <code>PASSWORD</code>, <code>HASH</code>, and <code>SPN</code> as placeholders. Replace them only for an authorized lab.</p>
+<p class="callout"><strong>Objective:</strong> move from an exposed service or one low-privilege identity to a verified new identity, host, or domain right. Record each transition as <strong>observation → prerequisite → test → output → interpretation → next action</strong>. A reachable port, graph edge, or recovered string is a lead; an authenticated session, effective directory write, usable ticket, or verified privilege is the result.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th>If you have</th><th>First useful question</th><th>Decisive next observation</th></tr></thead><tbody><tr><td>No credential</td><td>Can LDAP, SMB, or a web application reveal a principal or secret?</td><td>A readable object, share, or application response with a testable lead</td></tr><tr><td>One domain identity</td><td>Which shares, groups, service accounts, managed secrets, and object rights does it actually reach?</td><td>An effective read/write right or a service that accepts the identity</td></tr><tr><td>A host foothold</td><td>What token, local right, process, or stored material becomes accessible?</td><td>A new credential or privilege validated under the new context</td></tr><tr><td>An apparent domain-control path</td><td>Which exact object or replication right grants the next action?</td><td>Successful targeted write, service ticket, or directory replication result</td></tr></tbody></table></div></section>
+<section class="chapter" id="chapter-1" data-chapter="1"><h2 id="part-1-understand-the-ad-boundary-in-five-minutes" tabindex="-1">Part 1 — Understand the AD boundary in five minutes<a class="permalink" href="#part-1-understand-the-ad-boundary-in-five-minutes" aria-label="Link to this heading">#</a></h2>
+<h3 id="identity-host-access-and-directory-control-are-different" tabindex="-1">Identity, host access, and directory control are different<a class="permalink" href="#identity-host-access-and-directory-control-are-different" aria-label="Link to this heading">#</a></h3>
+<p><code>DOMAIN\USER</code> names a principal. A password, NT hash, Kerberos ticket, and NetNTLM challenge response are different artifacts. A password may be tried against a service; an NT hash can authenticate through compatible NTLM paths; a ticket is scoped to a realm, service, and lifetime; a captured NetNTLM response must not be treated as a reusable NT hash. A successful SMB login does not imply WinRM, remote command execution, local administrator, or Domain Admin.</p>
+<p>Directory rights also have a target: a <code>GenericAll</code> edge over one <strong>computer object</strong> is not full control of the domain. A GPO edit right concerns a linked policy and its affected computers or users. <code>GetChanges</code> and <code>GetChangesAll</code> on the domain naming context can support DCSync; local administrator on a workstation by itself cannot.</p>
+<h3 id="the-five-step-workflow" tabindex="-1">The five-step workflow<a class="permalink" href="#the-five-step-workflow" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Place yourself:</strong> identify domain, DC, DNS, time, current token, and routes.</li>
+<li><strong>Map evidence:</strong> query only reachable services and objects; record which identity performed each read.</li>
+<li><strong>Choose a path:</strong> credential reuse, a readable managed secret, a host right, or a directory object right.</li>
+<li><strong>Prove the transition:</strong> authenticate, inspect the new token, or read back the changed object.</li>
+<li><strong>Re-enumerate:</strong> a new identity or host changes which earlier leads are actionable.</li>
+</ol></section>
+<section class="chapter" id="chapter-2" data-chapter="2"><h2 id="part-2-enumeration-workflow" tabindex="-1">Part 2 — Enumeration workflow<a class="permalink" href="#part-2-enumeration-workflow" aria-label="Link to this heading">#</a></h2>
+<h3 id="step-1-establish-domain-and-dc-truth" tabindex="-1">Step 1: establish domain and DC truth<a class="permalink" href="#step-1-establish-domain-and-dc-truth" aria-label="Link to this heading">#</a></h3>
+<p>From Kali, LDAP rootDSE can disclose the naming context even when a full anonymous directory search is denied. From a Windows foothold, compare the logon identity with the machine's domain and DC.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 1">Copy</button></div><pre tabindex="0"><code>ldapsearch -x -H ldap://DC_IP -s base -b '' defaultNamingContext dnsHostName
+</code></pre></div>
+<div class="codebox"><div class="codebar"><span>powershell</span><button class="copy" type="button" aria-label="Copy code block 2">Copy</button></div><pre tabindex="0"><code>whoami /all
+hostname
+ipconfig /all
+nltest /dsgetdc:DOMAIN
+</code></pre></div>
+<p><strong>Look for:</strong> domain naming context, DC FQDN, the actual security principal, DNS server, and whether the shell is local or domain-backed. If Kerberos reports clock skew or an SPN cannot resolve, correct name resolution and time before changing attack hypotheses. In <strong>Hutch</strong>, anonymous LDAP identified the domain and returned a useful account description; the description was only a credential candidate until a later authenticated query worked.</p>
+<h3 id="step-2-look-for-identity-and-secret-locations" tabindex="-1">Step 2: look for identity and secret locations<a class="permalink" href="#step-2-look-for-identity-and-secret-locations" aria-label="Link to this heading">#</a></h3>
+<p>Use the naming context returned above; <code>DC=EXAMPLE,DC=LOCAL</code> is illustrative. Anonymous LDAP often fails; repeat with a valid account after you get one. Query descriptions, groups, service accounts, and computer names with the narrowest useful scope.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 3">Copy</button></div><pre tabindex="0"><code>ldapsearch -x -H ldap://DC_IP -b 'DC=EXAMPLE,DC=LOCAL' \
+  '(&#x26;(objectCategory=person)(objectClass=user))' sAMAccountName description memberOf
+nxc ldap DC_IP -d DOMAIN -u USER -p 'PASSWORD' -M get-desc-users
+nxc smb DC_IP -d DOMAIN -u USER -p 'PASSWORD' --shares
+</code></pre></div>
+<p><strong>Look for:</strong> a password hint with a named account; readable audit or backup shares; SYSVOL/NETLOGON scripts, configuration, or policy files; a share with a real <code>READ</code> or <code>WRITE</code> result. Read permission must be tested against a file, and a candidate secret must be tested in its likely account context. <strong>Resourced</strong> joined an account-description password to a readable Password Audit share; <strong>Vault</strong> began with an empty-password account that could write to DocumentsShare. Do not treat an empty password on one account as a domain-wide condition.</p>
+<h3 id="step-3-map-effective-rights-with-the-current-identity" tabindex="-1">Step 3: map effective rights with the current identity<a class="permalink" href="#step-3-map-effective-rights-with-the-current-identity" aria-label="Link to this heading">#</a></h3>
+<p>Inspect group membership, service accounts/SPNs, computer objects, and selected DACLs. BloodHound is a candidate graph: confirm each edge's principal, target object, inherited scope, and action before using it. A new shell or credential calls for a fresh collection or at least a focused recheck.</p>
+<div class="codebox"><div class="codebar"><span>powershell</span><button class="copy" type="button" aria-label="Copy code block 4">Copy</button></div><pre tabindex="0"><code>whoami /groups
+net user USER /domain
+net group 'Domain Admins' /domain
+Get-ADUser USER -Properties MemberOf,Description,ServicePrincipalName |
+  Select-Object SamAccountName,Description,MemberOf,ServicePrincipalName
+Get-ADComputer TARGET -Properties msDS-AllowedToActOnBehalfOfOtherIdentity |
+  Select-Object Name,msDS-AllowedToActOnBehalfOfOtherIdentity
+</code></pre></div>
+<p>The PowerShell <code>Get-AD*</code> commands require the AD module and a suitable directory context. If they are absent, use LDAP or the current playbook's authenticated enumeration route. <strong>Heist</strong> used group membership plus <code>ReadGMSAPassword</code>; <strong>Resourced</strong> used <code>GenericAll</code> on a target computer object. Neither graph edge alone was the exploit outcome.</p></section>
+<section class="chapter" id="chapter-3" data-chapter="3"><h2 id="part-3-high-yield-attack-patterns" tabindex="-1">Part 3 — High-yield attack patterns<a class="permalink" href="#part-3-high-yield-attack-patterns" aria-label="Link to this heading">#</a></h2>
+<h3 id="attack-1-description-or-share-leak-valid-domain-user" tabindex="-1">Attack 1: description or share leak → valid domain user<a class="permalink" href="#attack-1-description-or-share-leak-valid-domain-user" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> an LDAP description, SMB user comment, SYSVOL script, application config, or backup contains a plausible account/password pair. <strong>Prerequisite:</strong> anonymous or authenticated read of that exact object or file. Test the specific identity once against a likely service and record whether the login is domain or local.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 5">Copy</button></div><pre tabindex="0"><code>nxc smb DC_IP -d DOMAIN -u USER -p 'PASSWORD'
+nxc smb DC_IP -d DOMAIN -u USER -p 'PASSWORD' --shares READ
+</code></pre></div>
+<p><strong>Decisive output:</strong> authentication success and then a readable share or another specific permission. A hint alone is inconclusive. <strong>Observed:</strong> Hutch's LDAP description led to authenticated LAPS retrieval; Resourced's description led to Password Audit share access.</p>
+<h3 id="attack-2-readable-backup-offline-directory-secrets-scoped-hash-login" tabindex="-1">Attack 2: readable backup → offline directory secrets → scoped hash login<a class="permalink" href="#attack-2-readable-backup-offline-directory-secrets-scoped-hash-login" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> a share contains <code>ntds.dit</code> plus a matching binary <code>SYSTEM</code> hive. <strong>Prerequisite:</strong> actual read of both files; the hive supplies the boot key required to decrypt NTDS material. Treat copies as highly sensitive lab artifacts.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 6">Copy</button></div><pre tabindex="0"><code>impacket-secretsdump -ntds ntds.dit -system SYSTEM LOCAL
+nxc smb TARGET -d DOMAIN -u USER -H HASH
+nxc winrm TARGET -d DOMAIN -u USER -H HASH
+</code></pre></div>
+<p><strong>Decisive output:</strong> extracted account material followed by login under a selected account and service. SMB success does not imply remote execution. <strong>Observed:</strong> Resourced obtained a user shell through hash-based WinRM after SMB validation; PsExec was unsuccessful. The offline backup route is different from DCSync.</p>
+<h3 id="attack-3-user-backed-spn-tgs-offline-password-recovery" tabindex="-1">Attack 3: user-backed SPN → TGS → offline password recovery<a class="permalink" href="#attack-3-user-backed-spn-tgs-offline-password-recovery" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> an SPN belongs to a user service account that may have useful local or domain rights. <strong>Prerequisite:</strong> a valid domain account or another supported TGS request context, and a service ticket encrypted under a recoverable service password. Select a promising account rather than treating every SPN as equal.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 7">Copy</button></div><pre tabindex="0"><code>impacket-GetUserSPNs DOMAIN/USER:PASSWORD -dc-ip DC_IP -request -outputfile tgs.txt
+</code></pre></div>
+<p><strong>Decisive output:</strong> a crackable ticket and a recovered password that authenticates as the intended service account. Ticket collection is not password recovery. <strong>Observed:</strong> Access cracked an MSSQL service ticket, then used the resulting credential with RunasCs for a local identity change; WinRM, PsExec, and RDP attempts failed there.</p>
+<h3 id="attack-4-application-foothold-domain-credential-local-token-right" tabindex="-1">Attack 4: application foothold → domain credential → local token right<a class="permalink" href="#attack-4-application-foothold-domain-credential-local-token-right" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> web or application code execution lands on a domain-connected Windows host. <strong>Prerequisite:</strong> the foothold can query the directory or reach a usable credential. Test <code>whoami /all</code> after changing identity, then inspect local privileges before assuming the domain account is the final goal.</p>
+<div class="codebox"><div class="codebar"><span>cmd</span><button class="copy" type="button" aria-label="Copy code block 8">Copy</button></div><pre tabindex="0"><code>whoami /all
+cmdkey /list
+net user USER /domain
+</code></pre></div>
+<p><strong>Decisive output:</strong> a new process under the service account and a specific right in its token. <strong>Observed:</strong> Access used its Apache upload foothold to roast a service account, then found <code>SeManageVolumePrivilege</code>. The walkthrough verified expanded file access; it did not demonstrate a new Domain Admin context.</p>
+<h3 id="attack-5-service-or-group-right-readable-gmsa-material" tabindex="-1">Attack 5: service or group right → readable gMSA material<a class="permalink" href="#attack-5-service-or-group-right-readable-gmsa-material" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> a graph edge or group membership indicates <code>ReadGMSAPassword</code> for a managed service account. <strong>Prerequisite:</strong> the <em>current</em> identity is in the effective reader set; LDAPS and a compatible reader may be needed. A gMSA password rotates, so use current material.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 9">Copy</button></div><pre tabindex="0"><code>nxc ldap DC_IP -d DOMAIN -u USER -p 'PASSWORD' --gmsa
+</code></pre></div>
+<p><strong>Decisive output:</strong> current gMSA material and a successful authentication as that exact account. <strong>Observed:</strong> Heist used the current gMSA NT hash over WinRM, then saw <code>SeRestorePrivilege</code> in the new token. The graph edge did not itself prove the hash would work.</p>
+<h3 id="attack-6-laps-read-right-host-specific-administrator-credential" tabindex="-1">Attack 6: LAPS read right → host-specific administrator credential<a class="permalink" href="#attack-6-laps-read-right-host-specific-administrator-credential" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> a computer object grants the current account read access to its LAPS secret. <strong>Prerequisite:</strong> effective read permission for that particular computer and, for encrypted Windows LAPS data, the required decryption right. Do not assume an old <code>ms-Mcs-AdmPwd</code> value exists on every host.</p>
+<div class="codebox"><div class="codebar"><span>powershell</span><button class="copy" type="button" aria-label="Copy code block 10">Copy</button></div><pre tabindex="0"><code>Get-LapsADPassword -Identity TARGET -AsPlainText
+</code></pre></div>
+<p><strong>Decisive output:</strong> a usable credential for the managed host, then successful local-administrator authentication or a verified shell there. <strong>Observed:</strong> Hutch read a password from the DC's LAPS attribute and validated administrative access and remote execution. The box's account naming is a lab observation, not a rule that LAPS reveals a domain-wide administrator password.</p>
+<h3 id="attack-7-computer-object-control-resource-based-constrained-delegation" tabindex="-1">Attack 7: computer-object control → resource-based constrained delegation<a class="permalink" href="#attack-7-computer-object-control-resource-based-constrained-delegation" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> the current user has effective <code>GenericAll</code>/equivalent write control over <strong>TARGET$</strong> and can create or control another account with an SPN. <strong>Prerequisites:</strong> a controlled service principal, a writable <code>msDS-AllowedToActOnBehalfOfOtherIdentity</code> on TARGET$, reachable KDC, a matching service SPN, and Kerberos-compatible target access. Check machine-account quota before attempting creation; write operations change AD state.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 11">Copy</button></div><pre tabindex="0"><code>impacket-addcomputer DOMAIN/USER:PASSWORD -dc-ip DC_IP \
+  -computer-name CONTROLLED$ -computer-pass 'CONTROLLED_PASSWORD'
+impacket-rbcd DOMAIN/USER:PASSWORD -dc-ip DC_IP \
+  -delegate-from CONTROLLED$ -delegate-to TARGET$ -action write
+impacket-rbcd DOMAIN/USER:PASSWORD -dc-ip DC_IP -delegate-to TARGET$ -action read
+impacket-getST DOMAIN/CONTROLLED$:CONTROLLED_PASSWORD -dc-ip DC_IP \
+  -spn cifs/TARGET.DOMAIN -impersonate ADMINISTRATOR
+</code></pre></div>
+<p><strong>Decisive output:</strong> the target object's readback contains the controlled account, <code>getST</code> writes a ticket, and a Kerberos-enabled connection to the target accepts it. A ticket file alone is not host access. <strong>Observed:</strong> Resourced created a machine account, changed the target computer's delegation attribute, requested a service ticket, and reached the target using that ticket. Use the FQDN and actual service SPN from the lab, not the literal placeholders above.</p>
+<h3 id="attack-8-writable-gpo-privileged-group-membership" tabindex="-1">Attack 8: writable GPO → privileged group membership<a class="permalink" href="#attack-8-writable-gpo-privileged-group-membership" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> the current principal can edit a GPO linked to the target computer or OU. <strong>Prerequisites:</strong> an effective GPO edit right, correct link and security filtering, a reachable policy path, and a policy refresh or logon that applies the change. This alters domain state; record the exact object and expected affected scope before acting.</p>
+<div class="codebox"><div class="codebar"><span>powershell</span><button class="copy" type="button" aria-label="Copy code block 12">Copy</button></div><pre tabindex="0"><code>Get-GPO -All | Select-Object DisplayName,Id
+Get-GPInheritance -Target 'OU=TARGET_OU,DC=EXAMPLE,DC=LOCAL'
+SharpGPOAbuse.exe --AddLocalAdmin --UserAccount USER --GPOName 'GPO_NAME'
+gpupdate /force
+whoami /groups
+</code></pre></div>
+<p>The first two checks need the GroupPolicy module. Substitute the specific writable, linked policy and intended account before running SharpGPOAbuse. Its upstream help warns that <code>--AddLocalAdmin</code> can replace existing local-administrator entries; inspect the policy and affected scope first. <code>gpupdate</code> and <code>whoami</code> validate application after the edit. <strong>Observed:</strong> Vault used SharpGPOAbuse against a linked policy to add its user to Administrators, forced policy refresh, and confirmed the membership. A GPO edit tool reporting success is not enough; check effective membership on the target.</p>
+<h3 id="attack-9-replication-rights-targeted-dcsync" tabindex="-1">Attack 9: replication rights → targeted DCSync<a class="permalink" href="#attack-9-replication-rights-targeted-dcsync" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> the current principal holds effective replication rights on the <strong>domain naming context</strong>. <strong>Prerequisites:</strong> at least the rights needed for the requested secret type, a reachable DC, and an account with those rights after group/token refresh. Domain Admin membership is one route to those rights; a local administrator token on a member host is not.</p>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 13">Copy</button></div><pre tabindex="0"><code>impacket-secretsdump -just-dc-user Administrator DOMAIN/USER:PASSWORD@DC_IP
+</code></pre></div>
+<p><strong>Decisive output:</strong> a returned secret for the selected account, then a <em>separate</em> successful authentication using that material. <strong>Observed:</strong> after Vault confirmed its administrator grant, secretsdump used DRSUAPI and a recovered administrator hash worked with WinRM. Do not label an offline <code>ntds.dit</code> parse as DCSync.</p>
+<h3 id="attack-10-authentication-coercion-cracked-password-new-identity" tabindex="-1">Attack 10: authentication coercion → cracked password → new identity<a class="permalink" href="#attack-10-authentication-coercion-cracked-password-new-identity" aria-label="Link to this heading">#</a></h3>
+<p><strong>Recognition:</strong> an application fetches attacker-supplied URLs, or a writable share can hold a shortcut that makes a user or service connect outward. The outbound NTLM challenge response is <em>not</em> an NT hash; offline recovery may yield a password, which still needs a service test. <strong>Observed:</strong> Heist used a web fetch endpoint; Vault used a share shortcut. Both continued only after recovering and validating a password. This is a lab branch: the current OffSec exam guide prohibits spoofing, so do not transfer a spoofing-based capture procedure into an exam workflow.</p></section>
+<section class="chapter" id="chapter-4" data-chapter="4"><h2 id="part-4-turn-a-credential-into-lateral-access" tabindex="-1">Part 4 — Turn a credential into lateral access<a class="permalink" href="#part-4-turn-a-credential-into-lateral-access" aria-label="Link to this heading">#</a></h2>
+<p>Choose the service that accepts the material and the permission it grants. Validate one target at a time; avoid broad spraying when the password policy or account-lockout behavior is unknown.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th>Material</th><th>First check</th><th>What success proves</th><th>What it does not prove</th></tr></thead><tbody><tr><td>Password</td><td>SMB or LDAP login to the named host</td><td>The identity and secret are accepted there</td><td>Local admin or WinRM access</td></tr><tr><td>NT hash</td><td>Compatible NTLM login to a named service</td><td>The hash is usable for that protocol</td><td>The cleartext password or a Kerberos ticket</td></tr><tr><td>Service ticket</td><td>Kerberos login for its SPN and host</td><td>Service-scoped authentication</td><td>A different host or service right</td></tr><tr><td>NetNTLM response</td><td>Offline password recovery, if feasible</td><td>Only a crack yields a candidate password</td><td>Direct pass-the-hash capability</td></tr></tbody></table></div>
+<div class="codebox"><div class="codebar"><span>bash</span><button class="copy" type="button" aria-label="Copy code block 14">Copy</button></div><pre tabindex="0"><code>nxc smb TARGET -d DOMAIN -u USER -p 'PASSWORD' --shares
+nxc winrm TARGET -d DOMAIN -u USER -p 'PASSWORD'
+nxc smb TARGET -d DOMAIN -u USER -H HASH
+</code></pre></div>
+<p><strong>WinRM</strong> requires authorization to remote management, not just open TCP 5985/5986. <strong>SMB</strong> share access is distinct from service-control and remote execution rights. <strong>RDP</strong> may accept a user yet deny an interactive desktop. <strong>WMI/SMB execution</strong> needs administrative rights and its output channel may fail separately from process creation. <strong>Access</strong> illustrates valid credentials with failed remote logons but a successful local <code>RunasCs</code> pivot; <strong>Resourced</strong> illustrates hash-based WinRM success after PsExec failed. After every session, run <code>hostname</code> and <code>whoami /all</code>, then inspect shares, token privileges, routes, and locally stored credentials again.</p></section>
+<section class="chapter" id="chapter-5" data-chapter="5"><h2 id="part-5-choose-the-shortest-domain-escalation-path" tabindex="-1">Part 5 — Choose the shortest domain escalation path<a class="permalink" href="#part-5-choose-the-shortest-domain-escalation-path" aria-label="Link to this heading">#</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th>Observed right or artifact</th><th>Target of the right</th><th>Next test</th><th>Box example</th></tr></thead><tbody><tr><td>Password in description</td><td>Named user account</td><td>Authenticate that user, then enumerate its actual rights</td><td>Hutch, Resourced</td></tr><tr><td>Readable NTDS backup + SYSTEM hive</td><td>Backup files</td><td>Offline extraction; test one selected hash</td><td>Resourced</td></tr><tr><td>User-backed SPN</td><td>Service account</td><td>Request TGS, recover password, test service account</td><td>Access</td></tr><tr><td>ReadGMSAPassword</td><td>Named gMSA</td><td>Read current secret and authenticate as gMSA</td><td>Heist</td></tr><tr><td>LAPS read</td><td>Named computer</td><td>Retrieve and test that host's managed local credential</td><td>Hutch</td></tr><tr><td>GenericAll on computer</td><td>Named computer object</td><td>Check quota/SPN, set RBCD, request and use service ticket</td><td>Resourced</td></tr><tr><td>GPO edit</td><td>Linked policy and affected scope</td><td>Make scoped change, refresh policy, verify membership</td><td>Vault</td></tr><tr><td>Domain replication rights</td><td>Domain naming context</td><td>Targeted DCSync, then validate resulting credential</td><td>Vault</td></tr></tbody></table></div>
+<p>Other branches—AS-REP roasting, AD CS, delegation variants, password reset rights, and trust abuse—belong to the <a href="/oscp/playbook/active-directory/">current AD playbook</a>. Investigate them when a specific account flag, certificate template, delegation configuration, ACL, or trust supplies the prerequisite. Their presence in a tool menu is not evidence that a box uses them.</p></section>
+<section class="chapter" id="chapter-6" data-chapter="6"><h2 id="part-6-five-observed-end-to-end-chains" tabindex="-1">Part 6 — Five observed end-to-end chains<a class="permalink" href="#part-6-five-observed-end-to-end-chains" aria-label="Link to this heading">#</a></h2>
+<h3 id="chain-a-hutch-anonymous-ldap-to-host-administrator" tabindex="-1">Chain A: Hutch — anonymous LDAP to host administrator<a class="permalink" href="#chain-a-hutch-anonymous-ldap-to-host-administrator" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Observation:</strong> LDAP rootDSE identified the domain; an anonymous subtree response included a user description with a password reminder.</li>
+<li><strong>Hypothesis/test:</strong> try the candidate for that user in a narrow authenticated LDAP context.</li>
+<li><strong>Result:</strong> authentication succeeded and the new identity could query a LAPS secret for the DC computer object.</li>
+<li><strong>Transition:</strong> use that host-specific secret to test administrative access, then enter the host with an accepted remote method.</li>
+<li><strong>Verify:</strong> confirm the remote identity and privileges. The description, LAPS value, and resulting shell are three different evidence points. <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Hutch.md">Walkthrough</a>.</li>
+</ol>
+<h3 id="chain-b-resourced-description-to-backup-hashes-to-rbcd" tabindex="-1">Chain B: Resourced — description to backup hashes to RBCD<a class="permalink" href="#chain-b-resourced-description-to-backup-hashes-to-rbcd" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Observation:</strong> an account description yielded a candidate password; SMB login exposed a Password Audit share.</li>
+<li><strong>Resource:</strong> the share held <code>ntds.dit</code> and its matching SYSTEM hive. Offline extraction produced account hashes.</li>
+<li><strong>Lateral move:</strong> a selected hash worked over SMB and WinRM, while PsExec did not; the WinRM shell established a new identity.</li>
+<li><strong>Directory right:</strong> that identity had <code>GenericAll</code> on a target computer object and could create a controlled machine account. The writer set RBCD and requested a service ticket.</li>
+<li><strong>Verify:</strong> read back the delegation value, obtain the service ticket, and prove access to the target host. Do not collapse offline backup extraction, pass-the-hash, and RBCD into one finding. <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Resourced.md">Walkthrough</a>.</li>
+</ol>
+<h3 id="chain-c-vault-share-access-to-policy-change-and-replication" tabindex="-1">Chain C: Vault — share access to policy change and replication<a class="permalink" href="#chain-c-vault-share-access-to-policy-change-and-replication" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Observation:</strong> an empty-password identity could write to DocumentsShare. A shortcut caused another user's NTLM authentication; offline recovery produced a candidate password. This coercion branch is lab-specific and conflicts with the exam's spoofing restriction.</li>
+<li><strong>Validation:</strong> the recovered password worked through WinRM, creating a new user session.</li>
+<li><strong>Privilege:</strong> the session exposed a path to edit a linked GPO; a scoped policy change added the user to Administrators. Policy refresh and membership inspection validated the change.</li>
+<li><strong>Domain transition:</strong> with effective high privilege, a DRSUAPI secretsdump returned domain credential material. The recovered administrator hash worked through WinRM.</li>
+<li><strong>Verify:</strong> distinguish the coerced challenge response, recovered password, changed group membership, replicated hash, and final administrator session. <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Vault.md">Walkthrough</a>.</li>
+</ol>
+<h3 id="chain-d-heist-application-capture-to-gmsa-backed-host-privilege" tabindex="-1">Chain D: Heist — application capture to gMSA-backed host privilege<a class="permalink" href="#chain-d-heist-application-capture-to-gmsa-backed-host-privilege" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Observation:</strong> a web fetch function could reach an attacker-chosen endpoint and induced a user's NTLM response. This capture branch is specific to an authorized lab; spoofing-based capture conflicts with the exam restriction.</li>
+<li><strong>Credential:</strong> offline recovery yielded a candidate cleartext password. A WinRM login confirmed the user and supplied a new shell.</li>
+<li><strong>Directory right:</strong> re-enumeration under that user showed <code>ReadGMSAPassword</code> on a named gMSA. The account's current material was read and its hash was tested over WinRM.</li>
+<li><strong>Host transition:</strong> the gMSA session had <code>SeRestorePrivilege</code>; the next task was a local privilege path, with its own host-specific prerequisite and outcome.</li>
+<li><strong>Verify:</strong> distinguish the captured NetNTLM response from the recovered password, the gMSA hash, and the new host token. None alone proves Domain Admin. <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Heist.md">Walkthrough</a>.</li>
+</ol>
+<h3 id="chain-e-access-web-foothold-to-service-account-and-host-right" tabindex="-1">Chain E: Access — web foothold to service account and host right<a class="permalink" href="#chain-e-access-web-foothold-to-service-account-and-host-right" aria-label="Link to this heading">#</a></h3>
+<ol>
+<li><strong>Observation:</strong> Apache upload handling accepted a <code>.htaccess</code> mapping that made an uploaded file executable, giving a shell on a domain-connected host.</li>
+<li><strong>Directory clue:</strong> the foothold could query a user-backed MSSQL SPN; a requested service ticket exposed an offline password-recovery opportunity.</li>
+<li><strong>Identity:</strong> the recovered service-account password did not yield WinRM, PsExec, or RDP access, but <code>RunasCs</code> started a local process under the account.</li>
+<li><strong>Host right:</strong> the new token exposed <code>SeManageVolumePrivilege</code>, leading to host file access.</li>
+<li><strong>Verify:</strong> <code>whoami /all</code> proved the local identity change; the walkthrough did not show a domain administrator transition. <a href="https://github.com/pika5164/Offsec_Proving_Grounds/blob/32540a5f6fae53b0cae2c911339b9785f64f0a19/PG_Practice/Windows/Access.md">Walkthrough</a>.</li>
+</ol></section>
+<section class="chapter" id="chapter-7" data-chapter="7"><h2 id="part-7-when-the-path-stalls" tabindex="-1">Part 7 — When the path stalls<a class="permalink" href="#part-7-when-the-path-stalls" aria-label="Link to this heading">#</a></h2>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="table-scroll" tabindex="0" role="region" aria-label="Reference table"><table><thead><tr><th>Failure cue</th><th>Check before trying another attack</th></tr></thead><tbody><tr><td>LDAP returns nothing</td><td>Base DN, bind identity, filter, anonymous-read policy, and whether the attribute is readable</td></tr><tr><td>A description looks like a password</td><td>Named account, exact service, login result, and lockout policy</td></tr><tr><td>A share is listed but file read fails</td><td>Share permission <strong>and</strong> file ACL, plus the identity used to connect</td></tr><tr><td>Roast material will not crack</td><td>Ticket format, account value, candidate quality, and alternate rights</td></tr><tr><td>WinRM denies a working SMB credential</td><td>Remote-management authorization, host scope, local/domain context, and endpoint</td></tr><tr><td>A BloodHound edge fails</td><td>Effective ACL, object target, inherited scope, group refresh, and account restrictions</td></tr><tr><td>RBCD ticket exists but access fails</td><td>SPN/FQDN match, time/DNS, ticket cache, service, and target authorization</td></tr><tr><td>GPO edit appears accepted but rights do not change</td><td>Link, security filtering, policy refresh, replication, and new logon token</td></tr><tr><td>DCSync returns access denied</td><td>Rights on domain root, selected DC, identity, and refreshed group membership</td></tr></tbody></table></div>
+<p>Stop repeating an unchanged test. Record which prerequisite failed, change one condition, and rerun the smallest decisive check.</p></section>
+<section class="chapter" id="chapter-8" data-chapter="8"><h2 id="part-8-compact-field-checklist" tabindex="-1">Part 8 — Compact field checklist<a class="permalink" href="#part-8-compact-field-checklist" aria-label="Link to this heading">#</a></h2>
+<div class="codebox"><div class="codebar"><span>text</span><button class="copy" type="button" aria-label="Copy code block 15">Copy</button></div><pre tabindex="0"><code>[ ] Confirm scope, DC, domain, DNS, time, and current identity.
+[ ] Query LDAP rootDSE; inspect only readable anonymous data.
+[ ] Inspect named SMB shares and likely secret files; validate file reads.
+[ ] Validate a discovered credential against one appropriate service.
+[ ] Re-enumerate users, groups, SPNs, computers, managed secrets, and object rights.
+[ ] Pick the shortest right-to-target chain; verify every graph edge manually.
+[ ] After each login, record hostname, whoami /all, routes, local rights, and new files.
+[ ] Distinguish backup extraction, local secrets, service tickets, and DCSync.
+[ ] Verify final identity and capability; stop when the lab objective is met.
+</code></pre></div>
+<p>The guide is for authorized preparation. The <a href="https://help.offsec.com/hc/en-us/articles/360040165632-OSCP-Exam-Guide">current OffSec exam guide</a> controls exam rules, including its ban on spoofing and automatic exploitation and its prohibition on AI chatbots during the exam. Recheck that guide before an exam; do not use AI on an actual exam target.</p></section>
+<section class="chapter" id="chapter-9" data-chapter="9"><h2 id="sources-and-command-references" tabindex="-1">Sources and command references<a class="permalink" href="#sources-and-command-references" aria-label="Link to this heading">#</a></h2>
+<ul>
+<li><a href="https://github.com/pika5164/Offsec_Proving_Grounds">Proving Grounds walkthrough technique atlas</a> — box observations synthesized here; the five linked walkthroughs above provide the primary case evidence.</li>
+<li><a href="/oscp/playbook/active-directory/">Current AD playbook</a> — broader conditional methods and variants.</li>
+<li><a href="https://www.netexec.wiki/smb-protocol/enumeration/enumerate-shares-and-access">NetExec SMB share access</a>, <a href="https://www.netexec.wiki/ldap-protocol/get-user-descriptions">LDAP descriptions</a>, and <a href="https://www.netexec.wiki/ldap-protocol/dump-gmsa">gMSA reads</a> — current command syntax.</li>
+<li><a href="https://github.com/fortra/impacket/blob/master/examples/GetUserSPNs.py">Impacket GetUserSPNs</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/secretsdump.py">secretsdump</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/addcomputer.py">addcomputer</a>, <a href="https://github.com/fortra/impacket/blob/master/examples/rbcd.py">rbcd</a>, and <a href="https://github.com/fortra/impacket/blob/master/examples/getST.py">getST</a> — upstream example argument definitions. Installed command names vary by distribution; check <code>-h</code> locally.</li>
+<li><a href="https://learn.microsoft.com/en-us/powershell/module/laps/get-lapsadpassword">Microsoft Get-LapsADPassword</a> — Windows LAPS retrieval and decryption context.</li>
+<li><a href="https://github.com/ReversecLabs/SharpGPOAbuse/blob/master/SharpGPOAbuse/Program.cs">SharpGPOAbuse upstream source and help</a> — GPO edit syntax and side effect.</li>
+</ul>
+<p>The atlas is a private synthesis of public walkthroughs. This page uses original explanatory prose, generic placeholders, and attributed box references. It does not publish their passwords, hashes, flags, or target addresses.</p></section></div><footer class="page-end"><span>AD ATTACK CHAINS / OSCP STUDY EDITION · 2026</span><a href="#top">Back to top ↑</a></footer></main><div class="toast" id="toast" role="status" aria-live="polite"></div><script>(()=>{'use strict';
+const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
+const theme=$('#theme');
+function updateTheme(){theme.textContent=document.documentElement.dataset.theme==='dark'?'Light mode':'Dark mode';theme.setAttribute('aria-label','Switch to '+theme.textContent.toLowerCase())}
+theme.addEventListener('click',()=>{const next=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=next;try{localStorage.setItem('ad-chain-theme',next)}catch(e){}updateTheme()});updateTheme();
+$('#menu').addEventListener('click',()=>{const open=document.body.classList.toggle('nav-open');$('#menu').setAttribute('aria-expanded',String(open))});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){document.body.classList.remove('nav-open');$('#menu').setAttribute('aria-expanded','false')}});
+let toastTimer;function toast(text){$('#toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').textContent='',2400)}
+function legacyCopy(text){const box=document.createElement('textarea');box.value=text;box.style.cssText='position:fixed;opacity:0';document.body.append(box);box.select();const ok=document.execCommand('copy');box.remove();if(!ok)throw Error('Copy unavailable')}
+$$('.copy').forEach(button=>button.addEventListener('click',async()=>{const text=button.closest('.codebox').querySelector('code').textContent;try{try{if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(text)}catch(e){legacyCopy(text)}button.textContent='Copied!';toast('Code copied to clipboard');setTimeout(()=>button.textContent='Copy',1800)}catch(e){const range=document.createRange();range.selectNodeContents(button.closest('.codebox').querySelector('code'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);toast('Code selected — press Ctrl+C or ⌘C')}}));
+const chapters=$$('#content .chapter'), search=$('#search'), status=$('#searchstatus');
+const index=chapters.map(el=>({el,text:el.textContent.toLowerCase()}));
+function filter(){const query=search.value.trim().toLowerCase();let matches=0;index.forEach(({el,text})=>{el.hidden=!!query&&!text.includes(query);if(!el.hidden)matches++});status.textContent=query?(matches?matches+' matching chapter'+(matches===1?'':'s')+' — clear to show the complete guide.':'No chapters match. Try a shorter term or command name.'):'Search filters whole chapters. Use your browser’s Find for individual matches.'}
+search.addEventListener('input',filter);$('#clear').addEventListener('click',()=>{search.value='';filter();search.focus()});
+function closeNav(){document.body.classList.remove('nav-open');$('#menu').setAttribute('aria-expanded','false')}
+$$('a[href^="#"]').forEach(link=>link.addEventListener('click',()=>{const target=document.getElementById(decodeURIComponent(link.hash.slice(1)));if(target){search.value='';filter();closeNav();requestAnimationFrame(()=>{target.scrollIntoView();if(target.matches('h2,h3,h4'))target.focus({preventScroll:true})})}}));
+function revealHash(){const id=decodeURIComponent(location.hash.slice(1));const target=document.getElementById(id);if(target){const chapter=target.closest('.chapter');if(chapter)chapter.hidden=false}}window.addEventListener('hashchange',revealHash);revealHash();
+$('#print').addEventListener('click',()=>window.print());
+const navLinks=$$('.sidebar nav a');let ticking=false;
+function track(){const height=document.documentElement.scrollHeight-innerHeight;$('#progress').style.width=(height>0?Math.min(100,scrollY/height*100):100)+'%';let active=null;navLinks.forEach(link=>{const target=document.getElementById(link.hash.slice(1));if(target&&target.getBoundingClientRect().top<=130&&!target.closest('[hidden]'))active=link});navLinks.forEach(link=>{link.classList.toggle('active',link===active);if(link===active)link.setAttribute('aria-current','location');else link.removeAttribute('aria-current')});ticking=false}
+addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(track);ticking=true}},{passive:true});track();
+})();</script></body></html>

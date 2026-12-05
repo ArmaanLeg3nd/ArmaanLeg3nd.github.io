@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:ad-chains": "node scripts/build-ad-attack-chains.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test:tools": "node --experimental-strip-types --test tests/tools.test.mjs",
